@@ -71,7 +71,7 @@ const roomData = {
                 directionFn: ({idx, lifePct}) => [0,1],
                 audioFilter: {band:"all", threshold:0.3},
                 posOffsetFn: () => [0.0, 0.25],
-                sizeFn: ({idx, lifePct}) => [0.05, 0.05],
+                sizeFn: ({idx, lifePct}) => [float(1).add(sin(idx)).mul(0.51), float(1).add(lifePct).mul(float(0.6).sub((hash(idx).mul(.09))))],
             },
         ]
     },
@@ -97,7 +97,7 @@ const roomData = {
                 directionFn: ({idx, lifePct}) => [hash(int(idx)), hash(int(idx).add(lifePct))],
                 audioFilter: { band: "mid-high", threshold: 0.1 },
                 posOffsetFn: () => [0.0, 0.5],
-                sizeFn: ({idx, lifePct}) => [float(idx).div(int(20)), float(.1).add(float(lifePct).oneMinus().div(int(10)))],
+                sizeFn: ({idx, lifePct}) => [float(idx).div(int(23)), float(.1).add(float(lifePct).oneMinus().div(int(22)))],
             }
         ]
     },
@@ -116,14 +116,25 @@ const roomData = {
         "particles":[
             {
                 shape: "circle",
-                maxParticles: 8,
+                maxParticles: 12,
                 initialSpawnCount:0,
                 initialEnergy:0,
                 lifespan: 0,
                 directionFn: ({idx, lifePct}) => [hash(int(idx)).add(sin(time)).div(2), hash(int(idx).add(lifePct)).add(cos(time)).div(2)],
-                audioFilter: { band: "all", threshold: 0.1 },
-                posOffsetFn: () => [0.0, 0.5, 0, 0.88],
-                sizeFn: ({idx, lifePct}) => [hash(int(idx)).add(sin(time)).div(67), hash(int(idx).add(lifePct)).add(cos(time)).div(67)],
+                audioFilter: { band: "all", threshold: 0.3 },
+                posOffsetFn: () => [0.5, 0.5, 0, 0.88],
+                sizeFn: ({idx, lifePct}) => [hash(int(idx)).add(sin(time)).div(60), hash(int(idx).add(lifePct)).add(cos(time)).div(20)],
+            },
+            {
+                shape: "square",
+                maxParticles: 12,
+                initialSpawnCount:0,
+                initialEnergy:0,
+                lifespan: 99,
+                directionFn: ({idx, lifePct}) => [hash(int(idx).sub(1)).add(sin(time)).div(-2), hash(int(idx).add(lifePct).sub(1)).add(sin(time)).div(-2)],
+                audioFilter: { band: "all", threshold: 0.2 },
+                posOffsetFn: () => [0, 0.5, 0, 0.88],
+                sizeFn: ({idx, lifePct}) => [hash(int(idx).sub(1)).add(sin(time)).div(20), hash(int(idx).add(lifePct).sub(1)).add(sin(time)).div(20)],
             }
         ]
     },
