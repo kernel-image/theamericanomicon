@@ -4,6 +4,7 @@ import { metal } from './mat-metal';
 import { dirt } from './mat-dirt';
 import { simpleBoxes } from './mat-pattern-simpleBox';
 import { getPartiMat } from './mat-parti-proto';
+import { ceilingMat } from './mat-ceiling';
 
 function matLookup(key){
     switch(key){
@@ -19,6 +20,8 @@ function matLookup(key){
             return simpleBoxes;
         case "particle":
             return getPartiMat();
+        case "ceiling":
+            return ceilingMat;
         default:
             return matWireframe;
     }

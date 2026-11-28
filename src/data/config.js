@@ -145,7 +145,7 @@ const roomData = {
         "materials":{
             "walls":"simpleBoxes",
             "floor":"dirt",
-            "ceiling":"metal",
+            "ceiling":"ceiling",
             "gate":"wireframe",
             "portal1":"wireframe",
             "portal2":"wireframe",

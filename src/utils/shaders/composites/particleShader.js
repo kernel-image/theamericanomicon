@@ -46,7 +46,6 @@ const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, direct
 
 const getPartiShaders = (bands) => {
     return bands.map((band)=>{
-        console.log(band);
         return particleShader({
             spawnDataUniform: band.spawnDataUniform,
             posFn: getBehavior("movement"),
