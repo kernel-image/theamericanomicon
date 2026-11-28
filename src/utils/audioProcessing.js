@@ -29,7 +29,7 @@ function updateAudioSignal(analyser, freqData, elapsedTime, particleBands) {
     });
 }
 
-const analysisFilter = (startBin, endBin, threshold = 0.75, cooldown = 0.1, method='max') => {
+const analysisFilter = (startBin, endBin, threshold = 0.75, method='max', cooldown = 0.1) => {
 
     const sampleFrequencies = (freqData, binIdxStart, binIdxEnd) => {
         if (freqData?.length < 1) {
@@ -69,21 +69,21 @@ const analysisFilter = (startBin, endBin, threshold = 0.75, cooldown = 0.1, meth
 };
 
 //presets assuming 16 band analyzer
-const getAudioFilter = (key) => {
-    switch (key.toLowerCase()){
+const getAudioFilter = ({band, threshold = 0.75, method='max'}) => {
+    switch (band.toLowerCase()){
         case 'low':
-            return analysisFilter(0,3);
+            return analysisFilter(0,3, threshold, method);
         case 'mid-low':
-            return analysisFilter(4,7);
+            return analysisFilter(4,7, threshold, method);
         case 'mid-high':
-            return analysisFilter(8,11);
+            return analysisFilter(8,11, threshold, method);
         case 'high':
-            return analysisFilter(12,15);
+            return analysisFilter(12,15, threshold, method);
         case 'none':
             return null;
         case 'all':
         default:
-            return analysisFilter(0,15);
+            return analysisFilter(0,15, threshold, method);
     }
 }
 

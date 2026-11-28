@@ -1,17 +1,17 @@
-import {float, int, sin, cos, atan, TWO_PI, reciprocal, inverse, hash} from 'three/tsl';
+import {float, int, sin, cos, TWO_PI, HALF_PI, hash, time} from 'three/tsl';
 
 const roomData = {
     "1":{
         "audio":"mp3/845950.mp3",
         "materials":{
             "walls":"particle",
-            "floor":"wireframe",
+            "floor":"dirt",
             "ceiling":"wireframe",
             "gate":"wireframe",
             "portal1":"wireframe",
             "portal2":"wireframe",
-            "abyss1":"wireframe",
-            "abyss2":"wireframe"
+            "abyss1":"uv",
+            "abyss2":"uv"
         },
         "particles":[
             {
@@ -21,7 +21,7 @@ const roomData = {
                 initialEnergy:0.1,
                 lifespan: -1,
                 directionFn: () => [-1, 0],
-                audioFilter: "none",
+                audioFilter: {band:"none"},
                 posOffsetFn: () => [0.2, 0.5],
                 sizeFn: () => [0.1/2.5, 0.1],
             },
@@ -32,8 +32,8 @@ const roomData = {
                 initialEnergy:1,
                 lifespan: 4,
                 directionFn: () => [0, -1],
-                audioFilter: "low",
-                posOffsetFn: () => [0.0, 0.5],
+                audioFilter: {band:"mid-low", threshold: 0.1, method:"max"},
+                posOffsetFn: () => [0.0, 0.5,1,1],
                 sizeFn: () => [0.005, 0.01],
             },
             {
@@ -43,9 +43,9 @@ const roomData = {
                 initialEnergy:1,
                 lifespan: 6,
                 directionFn: ({idx}) => [float(sin(idx)).mul(float(TWO_PI)), float(cos(idx)).div(TWO_PI)],
-                audioFilter: "mid-low",
-                posOffsetFn: () => [0.0, 0.5],
-                sizeFn: ({idx, lifePct}) => [float(lifePct).mul(float(0.1)), int(idx).mul(float(0.1))],
+                audioFilter: {band:"mid-high", threshold: 0.1, method:"max"},
+                posOffsetFn: () => [0.0, 0, 0, 1],
+                sizeFn: ({idx, lifePct}) => [float(lifePct).mul(float(0.1)), int(idx).mul(float(0.2))],
             }
         ]
     },
@@ -53,64 +53,79 @@ const roomData = {
         "audio":"mp3/845942.mp3",
         "materials":{
             "walls":"particle",
-            "floor":"wireframe",
+            "floor":"dirt",
             "ceiling":"wireframe",
             "gate":"wireframe",
             "portal1":"wireframe",
             "portal2":"wireframe",
-            "abyss1":"wireframe",
-            "abyss2":"wireframe"
+            "abyss1":"uv",
+            "abyss2":"uv"
         },
         "particles":[
             {
                 shape: "circle",
-                maxParticles: 32,
+                maxParticles: 6,
                 initialSpawnCount:0,
                 initialEnergy:1,
-                lifespan: 8,
-                directionFn: ({idx, lifePct}) => [atan(int(idx)).mul(TWO_PI).mul(float(lifePct)), atan(int(idx)).mul(TWO_PI).mul(-1)],
-                audioFilter: "high",
-                posOffsetFn: () => [0.0, 0.5],
-                sizeFn: ({idx, lifePct}) => [reciprocal(float(lifePct)).mul(sin(int(idx))).div(TWO_PI), reciprocal(float(lifePct))],
+                lifespan: 0,
+                directionFn: ({idx, lifePct}) => [0,1],
+                audioFilter: {band:"all", threshold:0.3},
+                posOffsetFn: () => [0.0, 0.25],
+                sizeFn: ({idx, lifePct}) => [0.05, 0.05],
             },
-            {
-                shape: "circle",
-                maxParticles: 64,
-                initialSpawnCount:0,
-                initialEnergy:1,
-                lifespan: 2,
-                directionFn: ({idx, lifePct}) => [hash(int(idx)).mul(float(lifePct)), hash(int(idx)).mul(float(lifePct))],
-                audioFilter: "low",
-                posOffsetFn: () => [0.0, 0.5],
-                sizeFn: ({idx, lifePct}) => [float(lifePct).oneMinus().div(int(10)), float(lifePct).oneMinus().div(int(10))],
-            }
         ]
     },
     "3":{
         "audio":"mp3/845943.mp3",
         "materials":{
-            "walls":"uv",
+            "walls":"particle",
             "floor":"dirt",
-            "ceiling":"metal",
+            "ceiling":"wireframe",
             "gate":"wireframe",
             "portal1":"wireframe",
             "portal2":"wireframe",
             "abyss1":"uv",
             "abyss2":"uv"
         },
+        "particles":[
+            {
+                shape: "circle",
+                maxParticles: 8,
+                initialSpawnCount:0,
+                initialEnergy:0,
+                lifespan: 0,
+                directionFn: ({idx, lifePct}) => [hash(int(idx)), hash(int(idx).add(lifePct))],
+                audioFilter: { band: "mid-high", threshold: 0.1 },
+                posOffsetFn: () => [0.0, 0.5],
+                sizeFn: ({idx, lifePct}) => [float(idx).div(int(20)), float(.1).add(float(lifePct).oneMinus().div(int(10)))],
+            }
+        ]
     },
     "4":{
         "audio":"mp3/845944.mp3",
         "materials":{
-            "walls":"wireframe",
+            "walls":"particle",
             "floor":"dirt",
-            "ceiling":"metal",
+            "ceiling":"wireframe",
             "gate":"wireframe",
             "portal1":"wireframe",
             "portal2":"wireframe",
             "abyss1":"uv",
             "abyss2":"uv"
         },
+        "particles":[
+            {
+                shape: "circle",
+                maxParticles: 8,
+                initialSpawnCount:0,
+                initialEnergy:0,
+                lifespan: 0,
+                directionFn: ({idx, lifePct}) => [hash(int(idx)).add(sin(time)).div(2), hash(int(idx).add(lifePct)).add(cos(time)).div(2)],
+                audioFilter: { band: "all", threshold: 0.1 },
+                posOffsetFn: () => [0.0, 0.5, 0, 0.88],
+                sizeFn: ({idx, lifePct}) => [hash(int(idx)).add(sin(time)).div(67), hash(int(idx).add(lifePct)).add(cos(time)).div(67)],
+            }
+        ]
     },
     "5":{
         "audio":"",
@@ -142,8 +157,8 @@ const roomData = {
         "audio":"",
         "materials":{
             "walls":"wireframe",
-            "floor":"wireframe",
-            "ceiling":"wireframe",
+            "floor":"dirt",
+            "ceiling":"metal",
             "gate":"wireframe",
             "portal1":"wireframe",
             "portal2":"wireframe",

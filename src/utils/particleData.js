@@ -4,16 +4,15 @@ import { getAudioFilter } from './audioProcessing';
 
 
 const loadPartileConfig = (partiConfigData) => {
-
-    return partiConfigData.map((el)=> { 
+    return partiConfigData.map((el)=> {
+        const filter = el.audioFilter;
         return {
+            audioFilter: getAudioFilter({band: filter?.band, threshold: filter?.threshold, method: filter?.method}),
             shape: el.shape,
             maxParticles: el.maxParticles,
             initialSpawnCount: el.initialSpawnCount,
             initialEnergy: el.initialEnergy,
             lifespan: el.lifespan,
-            audioFilter: getAudioFilter(el.audioFilter),
-            // posFn: el.posFn,
             posOffsetFn: el.posOffsetFn,
             sizeFn: el.sizeFn,
             directionFn: el.directionFn,
@@ -38,8 +37,7 @@ const particleSystemMan = (bandConfiguarationObjects = [{ maxParticles: 100, ini
     bandConfiguarationObjects.forEach((config) => {
 
         const spawnData = createSpawnData(config.maxParticles, config.initialSpawnCount, config.initialEnergy);
-        console.log(`spawnData length: ${spawnData.length}`); // 6
-        console.log(`initial spawn count: ${config.initialSpawnCount}`); // 0
+
         bands.push({
             shape: config.shape,
             //maxParticles: spawnData.length,
@@ -55,7 +53,6 @@ const particleSystemMan = (bandConfiguarationObjects = [{ maxParticles: 100, ini
         });
 
     });
-    console.log(bands); // bands[1].nextSlot = NaN !?
     return bands;
 
 }
