@@ -1,4 +1,4 @@
-import {float, int, sin, cos, TWO_PI, HALF_PI, hash, time} from 'three/tsl';
+import {float, int, sin, cos, mod, TWO_PI, HALF_PI, hash, time} from 'three/tsl';
 
 const roomData = {
     "1":{
@@ -15,7 +15,9 @@ const roomData = {
         },
         "particles":[
             {
-                shape: "circle",
+                draw: {
+                    shape: "circle", 
+                },
                 maxParticles: 6,
                 initialSpawnCount:6,
                 initialEnergy:0.1,
@@ -26,7 +28,7 @@ const roomData = {
                 sizeFn: () => [0.1/2.5, 0.1],
             },
             {
-                shape: "circle",
+                draw: { shape: "circle"},
                 maxParticles: 16,
                 initialSpawnCount:0,
                 initialEnergy:1,
@@ -37,7 +39,7 @@ const roomData = {
                 sizeFn: () => [0.005, 0.01],
             },
             {
-                shape: "circle",
+                draw: { shape: "circle"},
                 maxParticles: 32,
                 initialSpawnCount:0,
                 initialEnergy:1,
@@ -63,7 +65,7 @@ const roomData = {
         },
         "particles":[
             {
-                shape: "circle",
+                draw: { shape: "circle", expantionFn: ({idx}) => (float(0.009).mul(idx).add(.001)), outlineFn: ({idx}) => (int(idx).mod(2).equal(1))},
                 maxParticles: 6,
                 initialSpawnCount:0,
                 initialEnergy:1,
@@ -71,7 +73,7 @@ const roomData = {
                 directionFn: ({idx, lifePct}) => [0,1],
                 audioFilter: {band:"all", threshold:0.3},
                 posOffsetFn: () => [0.0, 0.25],
-                sizeFn: ({idx, lifePct}) => [float(1).add(sin(idx)).mul(0.51), float(1).add(lifePct).mul(float(0.6).sub((hash(idx).mul(.09))))],
+                sizeFn: ({idx, lifePct}) => [float(1).add(sin(idx)).mul(0.03), float(100)],
             },
         ]
     },
@@ -89,7 +91,7 @@ const roomData = {
         },
         "particles":[
             {
-                shape: "circle",
+                draw: { shape: "circle"},
                 maxParticles: 8,
                 initialSpawnCount:0,
                 initialEnergy:0,
@@ -115,7 +117,7 @@ const roomData = {
         },
         "particles":[
             {
-                shape: "circle",
+                draw: {shape: "circle"},
                 maxParticles: 12,
                 initialSpawnCount:0,
                 initialEnergy:0,
@@ -126,7 +128,7 @@ const roomData = {
                 sizeFn: ({idx, lifePct}) => [hash(int(idx)).add(sin(time)).div(60), hash(int(idx).add(lifePct)).add(cos(time)).div(20)],
             },
             {
-                shape: "square",
+                draw: {shape: "square"},
                 maxParticles: 12,
                 initialSpawnCount:0,
                 initialEnergy:0,

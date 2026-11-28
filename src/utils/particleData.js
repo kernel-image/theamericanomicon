@@ -8,7 +8,7 @@ const loadPartileConfig = (partiConfigData) => {
         const filter = el.audioFilter;
         return {
             audioFilter: getAudioFilter({band: filter?.band, threshold: filter?.threshold, method: filter?.method}),
-            shape: el.shape,
+            draw: el.draw,
             maxParticles: el.maxParticles,
             initialSpawnCount: el.initialSpawnCount,
             initialEnergy: el.initialEnergy,
@@ -39,7 +39,7 @@ const particleSystemMan = (bandConfiguarationObjects = [{ maxParticles: 100, ini
         const spawnData = createSpawnData(config.maxParticles, config.initialSpawnCount, config.initialEnergy);
 
         bands.push({
-            shape: config.shape,
+            draw: config.draw,
             //maxParticles: spawnData.length,
             particleData: spawnData,
             spawnDataUniform: uniformArray(spawnData, 'vec2'),

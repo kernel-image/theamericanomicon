@@ -3,12 +3,12 @@ import { getBehavior } from '../behaviorNodes/getBehavior.js';
 import { getPartiSystem } from '../../../sceneLoader';
 import { drawBox, drawCircle } from '../index.js';
 
-const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, directionFn, drawFn, maxShapes = 6, lifespan = 2.0, compMode = 0}) => {
+const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, directionFn, drawFn, drawOptions, maxShapes = 6, lifespan = 2.0, compMode = 0}) => {
   const out = vec3(compMode).toVar();
   const st = uv().mod(1);
   const maxSpeed = 1;
-  const comp = (pos, size) => {
-    const color = drawFn(pos, size);
+  const comp = (pos, size, expantion, outline) => {
+    const color = drawFn(pos, size, expantion, outline);
     if (compMode === 1) {
       out.mulAssign(color);
     } else {
@@ -26,13 +26,17 @@ const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, direct
     If(float(lifespan).equal(0).and(float(spawnTime).greaterThanEqual(0.0)), () => {
       const pos = posFn({posOffsetFn, idx: i, lifePct: 1, maxShapes, st, speed, directionFn, age});
       const size = sizeFn({ idx: i, lifePct: 1});
-      comp(pos, size);
+      const expantion = drawOptions.expantionFn({idx: i, lifePct: 1});
+      const outline = drawOptions.outlineFn({idx: i, lifePct: 1});
+      comp(pos, size, expantion, outline);
 
     }).ElseIf((age.greaterThanEqual(0.0).and(age.lessThan(lifespan))).or(float(lifespan).equal(-1)), () => {
       const lifePct = age.div(lifespan);
       const pos = posFn({posOffsetFn, idx: i, lifePct, maxShapes, st, speed, directionFn, age});
       const size = sizeFn({ idx: i, lifePct});
-      comp(pos, size);
+      const expantion = drawOptions.expantionFn({idx: i, lifePct});
+      const outline = drawOptions.outlineFn({idx: i, lifePct});
+      comp(pos, size, expantion, outline);
     });
   });
 
@@ -42,16 +46,21 @@ const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, direct
 
 const getPartiShaders = (bands) => {
     return bands.map((band)=>{
-        // console.log(band);
+        console.log(band);
         return particleShader({
             spawnDataUniform: band.spawnDataUniform,
             posFn: getBehavior("movement"),
             posOffsetFn: getBehavior("layout", band.posOffsetFn),
             sizeFn: getBehavior("size", band.sizeFn),
             directionFn: getBehavior("direction", band.directionFn),
-            drawFn: getDrawFn(band.shape),
+            drawFn: getDrawFn(band.draw.shape),
+            drawOptions: {
+              expantionFn: getBehavior("expantion", band.draw.expantionFn),
+              outlineFn: getBehavior("outline", band.draw.outlineFn)
+            },
             maxShapes: band.particleData.length || 10,
             lifespan: uniform(band.lifespan ?? 0.0),
+            compMode: band.draw.compMode ?? 0
         })
     });
 };
