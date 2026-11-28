@@ -1,7 +1,8 @@
 
-const _stateMan = () => {
+const stateMan = (() => {
     let currentScene;
-    const sceneIds = ["1","2","3"];
+    // define sequence here
+    const sceneIds = ["1","2","3","4","5","6","7","8"];
     const getNextSceneId = () => {
         if (sceneIds?.length > 0){
             const idx = sceneIds.indexOf(currentScene);
@@ -50,8 +51,8 @@ const _stateMan = () => {
         nextScene,
         prevScene,
     }
-}
+})();
 
-const stateMan = _stateMan();
+// const stateMan = _stateMan();
 
 export { stateMan }
