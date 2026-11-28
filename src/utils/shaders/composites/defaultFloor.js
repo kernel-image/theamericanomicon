@@ -9,5 +9,6 @@ export const defaultFloorShader = /*@__PURE__*/ Fn(()=>{
     const highNoise = mix(baseColor, highlightColor, mixedNoise);
     const ramp = rampr(0.5, 0.5, 0.3).oneMinus();
     const colorRamp = highNoise.mul(smoothstep(0.0, 0.5, ramp));
-    return colorRamp;
+    const toneMapped = mix(colorRamp, color(0x110000), 0.666);
+    return toneMapped;
 });
