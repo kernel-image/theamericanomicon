@@ -1,31 +1,43 @@
-import {Fn, Loop, vec3, uv, time, If, float} from 'three/tsl';
+import {Fn, Loop, vec3, uv, time, If, float, debug, uniform} from 'three/tsl';
 import { getBehavior } from '../behaviorNodes/getBehavior.js';
 import { getPartiSystem } from '../../../sceneLoader';
 import { drawBox, drawCircle } from '../index.js';
 
-const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, directionFn, drawFn, maxShapes = 6, lifespan = 2.0}) => {
-  // Fn (() => {
+const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, directionFn, drawFn, maxShapes = 6, lifespan = 2.0, compMode = 0}) => {
+  const out = vec3(compMode).toVar();
   const st = uv().mod(1);
-  const out = vec3(0).toVar();
   const maxSpeed = 1;
+  const comp = (pos, size) => {
+    const color = drawFn(pos, size);
+    if (compMode === 1) {
+      out.mulAssign(color);
+    } else {
+      out.addAssign(color);
+    }
+  };
 
   Loop(maxShapes, ({ i }) => {
     const particleData = spawnDataUniform.element(i);
     const spawnTime = particleData.x;
     const spawnEnergy = particleData.y;
-    const age = time.sub(spawnTime);
+    const age = time.sub(spawnTime).add(1);
     const speed = spawnEnergy.mul(maxSpeed) ;
+    
+    If(float(lifespan).equal(0).and(float(spawnTime).greaterThanEqual(0.0)), () => {
+      const pos = posFn({posOffsetFn, idx: i, lifePct: 1, maxShapes, st, speed, directionFn, age});
+      const size = sizeFn({ idx: i, lifePct: 1});
+      comp(pos, size);
 
-    If((age.greaterThanEqual(0.0).and(age.lessThan(lifespan))).or(float(lifespan).equal(-1)), () => {
+    }).ElseIf((age.greaterThanEqual(0.0).and(age.lessThan(lifespan))).or(float(lifespan).equal(-1)), () => {
       const lifePct = age.div(lifespan);
-      const pos = posFn({posOffsetFn, idx: i, lifePct, maxShapes, st, speed, directionFn});
+      const pos = posFn({posOffsetFn, idx: i, lifePct, maxShapes, st, speed, directionFn, age});
       const size = sizeFn({ idx: i, lifePct});
-      out.addAssign(drawFn(pos, size));
+      comp(pos, size);
     });
   });
 
   return out;
-  });
+});
 
 
 const getPartiShaders = (bands) => {
@@ -39,7 +51,7 @@ const getPartiShaders = (bands) => {
             directionFn: getBehavior("direction", band.directionFn),
             drawFn: getDrawFn(band.shape),
             maxShapes: band.particleData.length || 10,
-            lifespan: band.lifespan || 2,
+            lifespan: uniform(band.lifespan ?? 0.0),
         })
     });
 };
