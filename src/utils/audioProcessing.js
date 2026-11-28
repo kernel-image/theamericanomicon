@@ -1,13 +1,21 @@
 
 function updateAudioSignal(analyser, freqData, elapsedTime, particleBands) {
 
-  analyser.getByteFrequencyData(freqData);
+    analyser.getByteFrequencyData(freqData);
 
     particleBands.forEach(band => {
         const audioFilter = band?.audioFilter;
         if (audioFilter) {
 
             const energy = audioFilter.sampleFrequencies(freqData, audioFilter.startBin, audioFilter.endBin);
+            if (band.lifespan === 0){
+                const isOn = energy > audioFilter.threshold;
+                const spawnTime = isOn ? elapsedTime : -999;
+                const spawnEnergy = isOn ? energy : 0;
+                for (let i = 0; i < band.particleData.length; i++){
+                    band.particleData[i].set(spawnTime, spawnEnergy);
+                }
+            }
             // console.log(`bins ${audioFilter.startBin} - ${audioFilter.endBin}:  energy ${energy} > threshold ${audioFilter.threshold} ? ${energy > audioFilter.threshold}`);
             // console.log(`elapsed time: ${elapsedTime} - last trigger: ${band.lastTriggerTime} > ${audioFilter.cooldown} ? ${(elapsedTime - band.lastTriggerTime) > audioFilter.cooldown}`)
             if (energy > audioFilter.threshold && (elapsedTime - band.lastTriggerTime) > audioFilter.cooldown) {
@@ -21,7 +29,7 @@ function updateAudioSignal(analyser, freqData, elapsedTime, particleBands) {
     });
 }
 
-const analysisFilter = (startBin, endBin, threshold = 0.1, cooldown = 0.2, method='avg') => {
+const analysisFilter = (startBin, endBin, threshold = 0.75, cooldown = 0.1, method='max') => {
 
     const sampleFrequencies = (freqData, binIdxStart, binIdxEnd) => {
         if (freqData?.length < 1) {
