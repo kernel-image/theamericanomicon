@@ -66,6 +66,7 @@ const getPartiShaders = (bands) => {
 
 const getDrawFn = (key) => {
     switch(key){
+        case "square":
         case "box":
             return drawBox;
         case "circle":
