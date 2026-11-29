@@ -3,6 +3,7 @@ import { initScene } from "./sceneLoader";
 import { fadeIn, fadeOut } from "./utils/fadeInOut";
 import { resetPosition, animateCam2Portal } from "./animator";
 import { cancelAudioTrackProgressCapture, fadeOutAudio, startSceneAudio } from "./audioMan";
+import { compileShaders, startRenderLoop, stopRenderLoop } from "./renderer";
 
 let selectedPortal = null;
 const portalIds = ['abyss1', 'abyss2'];
@@ -28,13 +29,16 @@ function swapScenes() {
     fadeOut();
     fadeOutAudio();
     setTimeout(() => { 
+        stopRenderLoop();
         initScene();
         resetPosition();
         startScene();
     }, 1200);
 }
 
-function startScene() {
+async function startScene() {
+    await compileShaders();
+    startRenderLoop();
     fadeIn();
     startSceneAudio();
 }
