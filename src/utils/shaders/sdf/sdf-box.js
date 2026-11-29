@@ -8,7 +8,7 @@ const box = /*@__PURE__@*/ Fn(([p=vec2(0.5), b=vec2(0.5)])=>{
 }, {p: 'vec2', b: 'vec2', return: 'float'});
 
 const drawBox = /*@__PURE__*/ Fn(([ p, b = vec2(0.5),  expantion = 0.001, outline= false]) => {
-    const d = box(p, b);
+    const d = box(p.sub(vec2(0.5)), b);
     const domain = select(outline, abs(d), d);
     return vec3(smoothstep(0, expantion, domain).oneMinus());
 }, {p:'vec2', b:'vec2', expantion:'float', outline: 'bool', return:'vec3'});
