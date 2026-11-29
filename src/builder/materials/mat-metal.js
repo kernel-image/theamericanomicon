@@ -1,4 +1,6 @@
-import * as THREE from 'three';
+import * as THREE from 'three/webgpu';
+import { unlitMetal } from '../../utils/shaders/composites/defaultCeiling';
+
 
 const material = new THREE.MeshPhysicalMaterial({
   color: 0x575757,
@@ -10,5 +12,15 @@ const material = new THREE.MeshPhysicalMaterial({
 });
 
 
+const unlitMetalMat = (() => {
+    const mat = new THREE.MeshStandardNodeMaterial();
+    const albedo = unlitMetal();
+    // mat.colorNode = albedo;
+    mat.emissiveNode = albedo;
+    // mat.metallic = ceilingAlbedo().oneMinus();
+    return mat;
+})();
 
-export {material as metal}
+
+
+export {material as metal, unlitMetalMat}

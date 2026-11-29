@@ -1,4 +1,4 @@
-import {float, int, sin, cos, mod, TWO_PI, HALF_PI, hash, time} from 'three/tsl';
+import {float, int, sin, cos, atan, TWO_PI, HALF_PI, hash, time, pow2, negate} from 'three/tsl';
 
 const roomData = {
     "1":{
@@ -6,8 +6,8 @@ const roomData = {
         "materials":{
             "walls":"particle",
             "floor":"dirt",
-            "ceiling":"wireframe",
-            "gate":"wireframe",
+            "ceiling":"ceiling",
+            "gate":"metal",
             "portal1":"wireframe",
             "portal2":"wireframe",
             "abyss1":"uv",
@@ -56,8 +56,8 @@ const roomData = {
         "materials":{
             "walls":"particle",
             "floor":"dirt",
-            "ceiling":"wireframe",
-            "gate":"wireframe",
+            "ceiling":"ceiling",
+            "gate":"metal",
             "portal1":"wireframe",
             "portal2":"wireframe",
             "abyss1":"uv",
@@ -82,8 +82,8 @@ const roomData = {
         "materials":{
             "walls":"particle",
             "floor":"dirt",
-            "ceiling":"wireframe",
-            "gate":"wireframe",
+            "ceiling":"ceiling",
+            "gate":"metal",
             "portal1":"wireframe",
             "portal2":"wireframe",
             "abyss1":"uv",
@@ -108,8 +108,8 @@ const roomData = {
         "materials":{
             "walls":"particle",
             "floor":"dirt",
-            "ceiling":"wireframe",
-            "gate":"wireframe",
+            "ceiling":"ceiling",
+            "gate":"metal",
             "portal1":"wireframe",
             "portal2":"wireframe",
             "abyss1":"uv",
@@ -146,7 +146,7 @@ const roomData = {
             "walls":"simpleBoxes",
             "floor":"dirt",
             "ceiling":"ceiling",
-            "gate":"wireframe",
+            "gate":"metal",
             "portal1":"wireframe",
             "portal2":"wireframe",
             "abyss1":"uv",
@@ -156,27 +156,51 @@ const roomData = {
     "6":{
         "audio":"mp3/845946.mp3",
         "materials":{
-            "walls":"wireframe",
+            "walls":"colors",
             "floor":"dirt",
-            "ceiling":"metal",
-            "gate":"wireframe",
+            "ceiling":"ceiling",
+            "gate":"metal",
             "portal1":"wireframe",
             "portal2":"wireframe",
             "abyss1":"uv",
             "abyss2":"uv"
         },
+        "particles":[
+            {
+                draw: { shape: "box", expantionFn: ({idx}) => float(idx).mul(0.01) },
+                maxParticles: 8,
+                initialSpawnCount:0,
+                initialEnergy:0,
+                lifespan: 0,
+                directionFn: ({idx, lifePct}) => [atan(idx), atan(pow2(idx))],
+                audioFilter: { band: "mid-low", threshold: 0.5 },
+                posOffsetFn: () => [0, 0.5],
+                sizeFn: ({idx, lifePct}) => [0.01, 0.2],
+            },
+            {
+                draw: { shape: "circle", expantionFn: ({idx}) => float(idx).mul(0.005) },
+                maxParticles: 4,
+                initialSpawnCount:0,
+                initialEnergy:0,
+                lifespan: 0,
+                directionFn: ({idx, lifePct}) => [cos(idx), sin(pow2(idx)).negate()],
+                audioFilter: { band: "mid-high", threshold: 0.05 },
+                posOffsetFn: () => [0, 0.5],
+                sizeFn: ({idx, lifePct}) => [0.02, 0.01],
+            }
+        ]
     },
     "7":{
         "audio":"",
         "materials":{
             "walls":"wireframe",
-            "floor":"dirt",
-            "ceiling":"metal",
+            "floor":"wireframe",
+            "ceiling":"wireframe",
             "gate":"wireframe",
             "portal1":"wireframe",
             "portal2":"wireframe",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "abyss1":"wireframe",
+            "abyss2":"wireframe"
         },
     },
     "8":{
