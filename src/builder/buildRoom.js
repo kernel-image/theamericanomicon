@@ -108,7 +108,7 @@ export function buildGeo(){
     data['gate'] = buildBackWallGeo();
     data['portal1'] = buildPortalGeo(0.25).translate(roomScale/-4, roomScale/-3.7, roomScale/-2);
     data['portal2'] = buildPortalGeo(-0.25).translate(roomScale/4, roomScale/-3.7, roomScale/-2);
-    data['abyss1'] = buildAbyss(0.25).translate(roomScale/-4, roomScale/-3.7, roomScale/-2);
-    data['abyss2'] = buildAbyss(-0.25).translate(roomScale/4, roomScale/-3.7, roomScale/-2);
+    data['abyss1'] = buildAbyss(0.25).translate(roomScale/-4, roomScale/-3.7, roomScale/-2+0.01);
+    data['abyss2'] = buildAbyss(-0.25).translate(roomScale/4, roomScale/-3.7, roomScale/-2+0.01);
     return data;
 }

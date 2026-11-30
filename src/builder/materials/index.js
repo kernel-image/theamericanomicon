@@ -6,6 +6,8 @@ import { simpleBoxes } from './mat-pattern-simpleBox';
 import { getPartiMat } from './mat-parti-proto';
 import { getPartiMat as colorMask} from './mat-parti-mask'
 import { ceilingMat } from './mat-ceiling';
+import { getOscMat } from './mat-osc';
+import { getNoiseMat } from './mat-noise';
 
 function matLookup(key){
     switch(key){
@@ -25,6 +27,10 @@ function matLookup(key){
             return ceilingMat;
         case "colors":
             return colorMask({});
+        case "osc":
+            return getOscMat();
+        case "noise":
+            return getNoiseMat();
         default:
             return matWireframe;
     }

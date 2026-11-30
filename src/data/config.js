@@ -4,7 +4,7 @@ const roomData = {
     "1":{
         "audio":"mp3/845950.mp3",
         "materials":{
-            "walls":"particle",
+            "walls":"noise",
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
@@ -80,7 +80,7 @@ const roomData = {
     "3":{
         "audio":"mp3/845943.mp3",
         "materials":{
-            "walls":"particle",
+            "walls":"osc",
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
