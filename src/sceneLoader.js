@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { getCameraData, getSceneData } from './data/config'
 import { roomBuilder } from './builder/room'
 import { stateMan } from './state';
-import { particleSystemMan, loadPartileConfig } from './utils/particleData';
+import { particleSystemMan, loadParticleConfig } from './utils/particleData';
 
 let activeCam;
 let activeScene;
@@ -18,7 +18,7 @@ function sceneLoader(sceneData){
     const scene = new THREE.Scene();
     if (sceneData.particles){
         // must precede material assignment in roomBuilder
-        const partiConfig = loadPartileConfig(sceneData.particles);
+        const partiConfig = loadParticleConfig(sceneData.particles);
         partiSystem = particleSystemMan(partiConfig);
     }
     //add base objects

@@ -3,7 +3,7 @@ import { uniformArray } from 'three/tsl';
 import { getAudioFilter } from './audioProcessing';
 
 
-const loadPartileConfig = (partiConfigData) => {
+const loadParticleConfig = (partiConfigData) => {
     return partiConfigData.map((el)=> {
         const filter = el.audioFilter;
         return {
@@ -57,4 +57,4 @@ const particleSystemMan = (bandConfiguarationObjects = [{ maxParticles: 100, ini
 
 }
 
-export { particleSystemMan, loadPartileConfig }
+export { particleSystemMan, loadParticleConfig }
