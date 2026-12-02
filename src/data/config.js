@@ -22,6 +22,7 @@ const roomData = {
                     directionFn: () => [-1, 0],
                     posOffsetFn: () => [0.2, 0.5],
                     sizeFn: () => [0.1/2.5, 0.1],
+                    expantionFn: () => 0.075
                 },
                 data: {
                     memory: 6,
@@ -33,9 +34,10 @@ const roomData = {
                 audioFilter: {band:"mid-low", threshold: 0.1, method:"max"},
                 draw: { shape: "circle",
                     lifespan: 4,
-                    directionFn: () => [0, -1],
+                    directionFn: ({idx, speed}) => [0, float(-1).mul(speed ?? 1)],
                     posOffsetFn: () => [0.0, 0.5,1,1],
-                    sizeFn: () => [0.005, 0.01],
+                    sizeFn: ({speed}) => [float(0.01).mul(speed), 0.01],
+                    expantionFn: ({speed}) => float(speed).mul(.15)
                 },
                 data: {
                     memory: 16,
@@ -105,13 +107,29 @@ const roomData = {
         },
         "layers":[
             {
-                audioFilter: { band: "mid-high", threshold: 0.2 },
+                audioFilter: { band: "mid-high", threshold: 0.15 },
                 draw: {
                     shape: "osc",
                     lifespan: 0,
                     outlineFn: () => false, // maps to osc direction param
                     expantionFn: () => fract(time), // maps to osc offset
                     sizeFn: () => [sin(time).add(1), sin(time).add(1)],
+                    directionFn: () => [0,0]
+                },
+                data: {
+                    memory: 1,
+                    initialCount: 0,
+                    initialEnergy: 0,
+                },
+            },
+                        {
+                audioFilter: { band: "low", threshold: 0.95 },
+                draw: {
+                    shape: "osc",
+                    lifespan: 0,
+                    outlineFn: () => true, // maps to osc direction param
+                    expantionFn: () => 0, // maps to osc offset
+                    sizeFn: ({speed}) => [float(speed).mul(20), float(speed).mul(100)],
                     directionFn: () => [0,0]
                 },
                 data: {

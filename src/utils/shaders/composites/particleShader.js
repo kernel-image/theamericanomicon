@@ -27,16 +27,16 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
     
     If(float(lifespan).equal(0).and(float(spawnTime).greaterThanEqual(0.0)), () => {
       const pos = posFn({posOffsetFn, idx: i, lifePct: 1, maxShapes, st, speed, directionFn, age});
-      const size = sizeFn({ idx: i, lifePct: 1});
-      const expantion = drawOptions.expantionFn({idx: i, lifePct: 1});
+      const size = sizeFn({ idx: i, lifePct: 1, speed});
+      const expantion = drawOptions.expantionFn({idx: i, lifePct: 1, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct: 1});
       comp(pos, size, expantion, outline);
 
     }).ElseIf((age.greaterThanEqual(0.0).and(age.lessThan(lifespan))).or(float(lifespan).equal(-1)), () => {
       const lifePct = age.div(lifespan);
       const pos = posFn({posOffsetFn, idx: i, lifePct, maxShapes, st, speed, directionFn, age});
-      const size = sizeFn({ idx: i, lifePct});
-      const expantion = drawOptions.expantionFn({idx: i, lifePct});
+      const size = sizeFn({ idx: i, lifePct, speed});
+      const expantion = drawOptions.expantionFn({idx: i, lifePct, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct});
       comp(pos, size, expantion, outline);
     });
