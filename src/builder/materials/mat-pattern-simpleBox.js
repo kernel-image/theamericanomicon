@@ -8,7 +8,7 @@ const simpleBoxes = (() => {
     const albedo = mix(color(0x111111), color(0x332233), depthFactor);
     mat.colorNode = albedo;
     mat.emissiveNode = albedo;
-    const displaceAmount = defaultWallShader().x.mul(0.2);
+    const displaceAmount = defaultWallShader().x.clamp().mul(0.2);
     mat.positionNode = positionLocal.add(normalLocal.mul(displaceAmount));
     return mat;
 })();
