@@ -4,7 +4,7 @@ const roomData = {
     "1":{
         "audio":"mp3/845950.mp3",
         "materials":{
-            "walls":"noise",
+            "walls":"particle",
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
@@ -13,41 +13,50 @@ const roomData = {
             "abyss1":"uv",
             "abyss2":"uv"
         },
-        "particles":[
+        "layers":[
             {
+                audioFilter: {band:"none"},
                 draw: {
                     shape: "circle", 
+                    lifespan: -1,
+                    directionFn: () => [-1, 0],
+                    posOffsetFn: () => [0.2, 0.5],
+                    sizeFn: () => [0.1/2.5, 0.1],
                 },
-                maxParticles: 6,
-                initialSpawnCount:6,
-                initialEnergy:0.1,
-                lifespan: -1,
-                directionFn: () => [-1, 0],
-                audioFilter: {band:"none"},
-                posOffsetFn: () => [0.2, 0.5],
-                sizeFn: () => [0.1/2.5, 0.1],
+                data: {
+                    memory: 6,
+                    initialCount:6,
+                    initialEnergy:0.1,
+                },
             },
             {
-                draw: { shape: "circle"},
-                maxParticles: 16,
-                initialSpawnCount:0,
-                initialEnergy:1,
-                lifespan: 4,
-                directionFn: () => [0, -1],
                 audioFilter: {band:"mid-low", threshold: 0.1, method:"max"},
-                posOffsetFn: () => [0.0, 0.5,1,1],
-                sizeFn: () => [0.005, 0.01],
+                draw: { shape: "circle",
+                    lifespan: 4,
+                    directionFn: () => [0, -1],
+                    posOffsetFn: () => [0.0, 0.5,1,1],
+                    sizeFn: () => [0.005, 0.01],
+                },
+                data: {
+                    memory: 16,
+                    initialCount:0,
+                    initialEnergy:1,
+                }
             },
             {
-                draw: { shape: "circle"},
-                maxParticles: 32,
-                initialSpawnCount:0,
-                initialEnergy:1,
-                lifespan: 6,
-                directionFn: ({idx}) => [float(sin(idx)).mul(float(TWO_PI)), float(cos(idx)).div(TWO_PI)],
                 audioFilter: {band:"mid-high", threshold: 0.1, method:"max"},
-                posOffsetFn: () => [0.0, 0, 0, 1],
-                sizeFn: ({idx, lifePct}) => [float(lifePct).mul(float(0.1)), int(idx).mul(float(0.2))],
+                draw: { 
+                    shape: "circle",
+                    lifespan: 6,
+                    directionFn: ({idx}) => [float(sin(idx)).mul(float(TWO_PI)), float(cos(idx)).div(TWO_PI)],
+                    posOffsetFn: () => [0.0, 0, 0, 1],
+                    sizeFn: ({idx, lifePct}) => [float(lifePct).mul(float(0.1)), int(idx).mul(float(0.2))],
+                },
+                data:{
+                    memory: 32,
+                    initialCount:0,
+                    initialEnergy:1,
+                }
             }
         ]
     },
@@ -63,17 +72,22 @@ const roomData = {
             "abyss1":"uv",
             "abyss2":"uv"
         },
-        "particles":[
+        "layers":[
             {
-                draw: { shape: "circle", expantionFn: ({idx}) => (float(0.009).mul(idx).add(.001)), outlineFn: ({idx}) => (int(idx).mod(2).equal(1))},
-                maxParticles: 6,
-                initialSpawnCount:0,
-                initialEnergy:1,
-                lifespan: 0,
-                directionFn: ({idx, lifePct}) => [0,1],
-                audioFilter: {band:"all", threshold:0.3},
-                posOffsetFn: () => [0.0, 0.25],
-                sizeFn: ({idx, lifePct}) => [float(1).add(sin(idx)).mul(0.03), float(100)],
+                audioFilter: { band:"all", threshold:0.3 },
+                draw: {
+                    shape: "circle",
+                    expantionFn: ({ idx }) => (float(0.009).mul(idx).add(.001)), outlineFn: ({ idx }) => (int(idx).mod(2).equal(1)),
+                    lifespan: 0,
+                    directionFn: ({ idx, lifePct }) => [0, 1],
+                    posOffsetFn: () => [0.0, 0.25],
+                    sizeFn: ({ idx, lifePct }) => [float(1).add(sin(idx)).mul(0.03), float(100)],
+                },
+                data:{
+                    memory: 6,
+                    initialCount:0,
+                    initialEnergy:1,
+                }
             },
         ]
     },
@@ -89,17 +103,21 @@ const roomData = {
             "abyss1":"uv",
             "abyss2":"uv"
         },
-        "particles":[
+        "layers":[
             {
-                draw: { shape: "circle"},
-                maxParticles: 8,
-                initialSpawnCount:0,
-                initialEnergy:0,
-                lifespan: 0,
-                directionFn: ({idx, lifePct}) => [hash(int(idx)), hash(int(idx).add(lifePct))],
                 audioFilter: { band: "mid-high", threshold: 0.1 },
-                posOffsetFn: () => [0.0, 0.5],
-                sizeFn: ({idx, lifePct}) => [float(idx).div(int(23)), float(.1).add(float(lifePct).oneMinus().div(int(22)))],
+                draw: {
+                    shape: "circle",
+                    lifespan: 0,
+                    directionFn: ({ idx, lifePct }) => [hash(int(idx)), hash(int(idx).add(lifePct))],
+                    posOffsetFn: () => [0.0, 0.5],
+                    sizeFn: ({ idx, lifePct }) => [float(idx).div(int(23)), float(.1).add(float(lifePct).oneMinus().div(int(22)))],
+                },
+                data: {
+                    memory: 8,
+                    initialCount: 0,
+                    initialEnergy: 0,
+                },
             }
         ]
     },
@@ -191,28 +209,38 @@ const roomData = {
             "abyss1":"uv",
             "abyss2":"uv"
         },
-        "particles":[
+        "layers":[
             {
-                draw: { shape: "box", expantionFn: ({idx}) => float(idx).mul(0.01) },
-                maxParticles: 8,
-                initialSpawnCount:0,
-                initialEnergy:0,
-                lifespan: 0,
-                directionFn: ({idx, lifePct}) => [atan(idx), atan(pow2(idx))],
                 audioFilter: { band: "mid-low", threshold: 0.5 },
-                posOffsetFn: () => [0, 0.5],
-                sizeFn: ({idx, lifePct}) => [0.01, 0.2],
+                draw: { 
+                    shape: "box",
+                    expantionFn: ({ idx }) => float(idx).mul(0.01),
+                    lifespan: 0,
+                    directionFn: ({ idx, lifePct }) => [atan(idx), atan(pow2(idx))],
+                    posOffsetFn: () => [0, 0.5],
+                    sizeFn: ({ idx, lifePct }) => [0.01, 0.2],
+                },
+                data: {
+                    memory: 8,
+                    initialCount:0,
+                    initialEnergy:0,
+                }
             },
             {
-                draw: { shape: "circle", expantionFn: ({idx}) => float(idx).mul(0.005) },
-                maxParticles: 4,
-                initialSpawnCount:0,
-                initialEnergy:0,
-                lifespan: 0,
-                directionFn: ({idx, lifePct}) => [cos(idx), sin(pow2(idx)).negate()],
                 audioFilter: { band: "mid-high", threshold: 0.05 },
-                posOffsetFn: () => [0, 0.5],
-                sizeFn: ({idx, lifePct}) => [0.02, 0.01],
+                draw: {
+                    shape: "circle",
+                    expantionFn: ({ idx }) => float(idx).mul(0.005),
+                    lifespan: 0,
+                    directionFn: ({ idx, lifePct }) => [cos(idx), sin(pow2(idx)).negate()],
+                    posOffsetFn: () => [0, 0.5],
+                    sizeFn: ({ idx, lifePct }) => [0.02, 0.01],
+                },
+                data: {
+                    memory: 4,
+                    initialCount: 0,
+                    initialEnergy: 0,
+                 }
             }
         ]
     },
