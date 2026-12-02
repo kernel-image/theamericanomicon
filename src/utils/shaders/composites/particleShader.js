@@ -3,6 +3,7 @@ import { getBehavior } from '../behaviorNodes/getBehavior.js';
 import { getPartiSystem } from '../../../sceneLoader';
 import { drawBox, drawCircle } from '../index.js';
 import { drawNoise } from '../generators/noise.js';
+import { drawCos } from '../generators/oscillator.js';
 
 const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, directionFn, drawFn, drawOptions, maxShapes = 6, lifespan = 2.0, compMode = 0}) => {
   const out = vec3(compMode).toVar();
@@ -69,6 +70,8 @@ const getDrawFn = (key) => {
     switch(key){
         case "noise":
           return drawNoise;
+        case "osc":
+          return drawCos;
         case "square":
         case "box":
             return drawBox;

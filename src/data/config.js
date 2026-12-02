@@ -1,4 +1,4 @@
-import {float, int, sin, cos, atan, TWO_PI, HALF_PI, hash, time, pow2, abs} from 'three/tsl';
+import {float, int, sin, cos, atan, TWO_PI, fract, hash, time, pow2, abs} from 'three/tsl';
 
 const roomData = {
     "1":{
@@ -94,7 +94,7 @@ const roomData = {
     "3":{
         "audio":"mp3/845943.mp3",
         "materials":{
-            "walls":"osc",
+            "walls":"particle",
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
@@ -105,16 +105,17 @@ const roomData = {
         },
         "layers":[
             {
-                audioFilter: { band: "mid-high", threshold: 0.1 },
+                audioFilter: { band: "mid-high", threshold: 0.2 },
                 draw: {
-                    shape: "circle",
+                    shape: "osc",
                     lifespan: 0,
-                    directionFn: ({ idx, lifePct }) => [hash(int(idx)), hash(int(idx).add(lifePct))],
-                    posOffsetFn: () => [0.0, 0.5],
-                    sizeFn: ({ idx, lifePct }) => [float(idx).div(int(23)), float(.1).add(float(lifePct).oneMinus().div(int(22)))],
+                    outlineFn: () => false, // maps to osc direction param
+                    expantionFn: () => fract(time), // maps to osc offset
+                    sizeFn: () => [sin(time).add(1), sin(time).add(1)],
+                    directionFn: () => [0,0]
                 },
                 data: {
-                    memory: 8,
+                    memory: 1,
                     initialCount: 0,
                     initialEnergy: 0,
                 },
