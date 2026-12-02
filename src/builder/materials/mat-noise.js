@@ -4,7 +4,7 @@ import { noiseShader } from "../../utils/shaders/generators/noise";
 
 const getNoiseMat = ()=>{
     const mat = new MeshBasicNodeMaterial();
-    const shade = noiseShader({scale: time.mod(100), offset: vec2(sin(time.mul(0.1)), cos(time.mul(-0.1)))});
+    const shade = noiseShader({scale: time.mul(0.5).mod(50), offset: vec2(time.mul(0.1), time.mul(-0.1))});
     mat.colorNode = shade;
     mat.emissiveNode = shade;
     return mat;

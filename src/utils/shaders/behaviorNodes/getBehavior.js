@@ -20,10 +20,10 @@ const getBehavior = (tipe, offsetFn) => {
         case 'direction':
             if (!offsetFn){
                 console.log(`invalid function provided for ${tipe}, using default`);
-                return Fn(({ idx, lifePct }) => {return vec2(0)});
+                return Fn(({}) => {return vec2(0)});
             }
-            return Fn(({ idx, lifePct }) => {
-                const [x, y] = offsetFn({ idx, lifePct });
+            return Fn(({ idx, lifePct, speed}) => {
+                const [x, y] = offsetFn({ idx, lifePct, speed });
                 return vec2(x, y);
             });
         case 'movement':
@@ -33,10 +33,10 @@ const getBehavior = (tipe, offsetFn) => {
         case 'expantion':
             if (!offsetFn){
                 console.log(`invalid function provided for ${tipe}, using default`);
-                return Fn(({ idx, lifePct }) => {return float(0.001)});
+                return Fn(({}) => {return float(0.001)});
             }
-            return Fn(({ idx, lifePct }) => {
-                return float(offsetFn({idx, lifePct}));
+            return Fn(({ idx, lifePct, speed }) => {
+                return float(offsetFn({idx, lifePct, speed}));
             });
         case 'outline':
             if (!offsetFn){

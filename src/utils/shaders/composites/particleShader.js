@@ -2,8 +2,10 @@ import {Fn, Loop, vec3, uv, time, If, float, debug, uniform} from 'three/tsl';
 import { getBehavior } from '../behaviorNodes/getBehavior.js';
 import { getPartiSystem } from '../../../sceneLoader';
 import { drawBox, drawCircle } from '../index.js';
+import { drawNoise } from '../generators/noise.js';
+import { drawCos } from '../generators/oscillator.js';
 
-const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, directionFn, drawFn, drawOptions, maxShapes = 6, lifespan = 2.0, compMode = 0}) => {
+const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, directionFn, drawFn, drawOptions, maxShapes = 6, lifespan = 2.0, compMode = 0}) => {
   const out = vec3(compMode).toVar();
   const st = uv().mod(1);
   const maxSpeed = 1;
@@ -17,7 +19,7 @@ const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, direct
   };
 
   Loop(maxShapes, ({ i }) => {
-    const particleData = spawnDataUniform.element(i);
+    const particleData = instanceDataUniform.element(i);
     const spawnTime = particleData.x;
     const spawnEnergy = particleData.y;
     const age = time.sub(spawnTime).add(1);
@@ -25,16 +27,16 @@ const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, direct
     
     If(float(lifespan).equal(0).and(float(spawnTime).greaterThanEqual(0.0)), () => {
       const pos = posFn({posOffsetFn, idx: i, lifePct: 1, maxShapes, st, speed, directionFn, age});
-      const size = sizeFn({ idx: i, lifePct: 1});
-      const expantion = drawOptions.expantionFn({idx: i, lifePct: 1});
+      const size = sizeFn({ idx: i, lifePct: 1, speed});
+      const expantion = drawOptions.expantionFn({idx: i, lifePct: 1, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct: 1});
       comp(pos, size, expantion, outline);
 
     }).ElseIf((age.greaterThanEqual(0.0).and(age.lessThan(lifespan))).or(float(lifespan).equal(-1)), () => {
       const lifePct = age.div(lifespan);
       const pos = posFn({posOffsetFn, idx: i, lifePct, maxShapes, st, speed, directionFn, age});
-      const size = sizeFn({ idx: i, lifePct});
-      const expantion = drawOptions.expantionFn({idx: i, lifePct});
+      const size = sizeFn({ idx: i, lifePct, speed});
+      const expantion = drawOptions.expantionFn({idx: i, lifePct, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct});
       comp(pos, size, expantion, outline);
     });
@@ -47,18 +49,18 @@ const particleShader = Fn(({spawnDataUniform, posFn, posOffsetFn, sizeFn, direct
 const getPartiShaders = (bands) => {
     return bands.map((band)=>{
         return particleShader({
-            spawnDataUniform: band.spawnDataUniform,
+            instanceDataUniform: band.data.instanceDataUniform,
             posFn: getBehavior("movement"),
-            posOffsetFn: getBehavior("layout", band.posOffsetFn),
-            sizeFn: getBehavior("size", band.sizeFn),
-            directionFn: getBehavior("direction", band.directionFn),
+            posOffsetFn: getBehavior("layout", band.draw.posOffsetFn),
+            sizeFn: getBehavior("size", band.draw.sizeFn),
+            directionFn: getBehavior("direction", band.draw.directionFn),
             drawFn: getDrawFn(band.draw.shape),
             drawOptions: {
               expantionFn: getBehavior("expantion", band.draw.expantionFn),
               outlineFn: getBehavior("outline", band.draw.outlineFn)
             },
-            maxShapes: band.particleData.length || 10,
-            lifespan: uniform(band.lifespan ?? 0.0),
+            maxShapes: band.data.instanceData.length || 10,
+            lifespan: uniform(band.draw.lifespan ?? 0.0),
             compMode: band.draw.compMode ?? 0
         })
     });
@@ -66,6 +68,10 @@ const getPartiShaders = (bands) => {
 
 const getDrawFn = (key) => {
     switch(key){
+        case "noise":
+          return drawNoise;
+        case "osc":
+          return drawCos;
         case "square":
         case "box":
             return drawBox;
