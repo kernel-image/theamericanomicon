@@ -1,9 +1,9 @@
 import { MeshBasicNodeMaterial } from "three/webgpu";
-import { addPartiShaders } from "../../utils/shaders/composites/particleShader";
+import { compLayers } from "../../utils/shaders/composites/particleShader";
 
 const getPartiMat = ()=>{
     const mat = new MeshBasicNodeMaterial();
-    const partiShader = addPartiShaders();
+    const partiShader = compLayers('darken');
     mat.colorNode = partiShader;
     mat.emissiveNode = partiShader;
     return mat;

@@ -1,4 +1,4 @@
-import {Fn, Loop, vec3, uv, time, If, float, debug, uniform} from 'three/tsl';
+import {Fn, Loop, vec3, uv, time, If, float, uniform, max, min} from 'three/tsl';
 import { getBehavior } from '../behaviorNodes/getBehavior.js';
 import { getPartiSystem } from '../../../sceneLoader';
 import { drawBox, drawCircle } from '../index.js';
@@ -82,15 +82,40 @@ const getDrawFn = (key) => {
     }
 }
 
-const addPartiShaders = () => {
-  const system = getPartiSystem();
-  const shaders = getPartiShaders(system);
+const compLayers = (method = 'brighten') => {
+  const shaders = getPartiShaders(getPartiSystem());
+  switch (method) {
+    case 'brighten':
+      return brightenShaders(shaders);
+    case 'darken':
+      return darkenShaders(shaders);
+    case 'add':
+      return addShaders(shaders);
+    case 'mul':
+      return mulShaders(shaders);
+    case 'sub':
+      return subShaders(shaders);
+  }
+}
+
+const addShaders = (shaders) => {
   return shaders.reduce((acc, cur) => acc.add(cur), vec3(0));
 };
 
-const multPartiShaders = () => {
-  const shaders = getPartiShaders(getPartiSystem());
+const mulShaders = (shaders) => {
   return shaders.reduce((acc, cur) => acc.mul(cur), vec3(1));
 }
 
-export {addPartiShaders, multPartiShaders}
+const subShaders = (shaders) => {
+  return shaders.reduce((acc, cur) => acc.sub(cur), vec3(1));
+}
+
+const brightenShaders = (shaders) => {
+  return shaders.reduce((acc, cur) => max(acc, cur), vec3(0));
+}
+
+const darkenShaders = (shaders) => {
+  return shaders.reduce((acc, cur) => min(acc, cur), vec3(1));
+}
+
+export {compLayers}
