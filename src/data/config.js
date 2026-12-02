@@ -1,4 +1,4 @@
-import {float, int, sin, cos, atan, TWO_PI, HALF_PI, hash, time, pow2, negate} from 'three/tsl';
+import {float, int, sin, cos, atan, TWO_PI, HALF_PI, hash, time, pow2, abs} from 'three/tsl';
 
 const roomData = {
     "1":{
@@ -115,28 +115,54 @@ const roomData = {
             "abyss1":"uv",
             "abyss2":"uv"
         },
-        "particles":[
+        "layers":[
             {
-                draw: {shape: "circle"},
-                maxParticles: 12,
-                initialSpawnCount:0,
-                initialEnergy:0,
-                lifespan: 0,
-                directionFn: ({idx, lifePct}) => [hash(int(idx)).add(sin(time)).div(2), hash(int(idx).add(lifePct)).add(cos(time)).div(2)],
-                audioFilter: { band: "all", threshold: 0.3 },
-                posOffsetFn: () => [0.5, 0.5, 0, 0.88],
-                sizeFn: ({idx, lifePct}) => [hash(int(idx)).add(sin(time)).div(60), hash(int(idx).add(lifePct)).add(cos(time)).div(20)],
+                draw: {
+                    shape: "noise",
+                    lifespan: 0,
+                    posOffsetFn: () => [0,0], // primary distribution
+                    directionFn: () => [1,1], // velocity
+                    sizeFn: ({}) => [10, abs(sin(time))], // scale
+
+                },
+                audioFilter: {band: "mid-high", threshold: 0.1},
+                data:{
+                    memory: 1, //maxParticles
+                    initialEnergy: 0,  // initialization value
+                    initialCount: 0, // num of active instances at construction
+                },
             },
             {
-                draw: {shape: "square"},
-                maxParticles: 12,
-                initialSpawnCount:0,
-                initialEnergy:0,
-                lifespan: 99,
-                directionFn: ({idx, lifePct}) => [hash(int(idx).sub(1)).add(sin(time)).div(-2), hash(int(idx).add(lifePct).sub(1)).add(sin(time)).div(-2)],
-                audioFilter: { band: "all", threshold: 0.2 },
-                posOffsetFn: () => [0, 0.5, 0, 0.88],
-                sizeFn: ({idx, lifePct}) => [hash(int(idx).sub(1)).add(sin(time)).div(20), hash(int(idx).add(lifePct).sub(1)).add(sin(time)).div(20)],
+                audioFilter: { band: "mid-low", threshold: 0.6 },
+                draw: {
+                    shape: "circle",
+                    lifespan: 0,
+                    expantionFn: ()=>0.05,
+                    directionFn: ({ idx, lifePct }) => [hash(int(idx)).add(sin(time)).div(2), hash(int(idx).add(lifePct)).add(cos(time)).div(2)],
+                    posOffsetFn: () => [0.5, 0.5, 0, 0.88],
+                    sizeFn: ({ idx, lifePct }) => [hash(int(idx)).add(sin(time)).div(60), hash(int(idx).add(lifePct)).add(cos(time)).div(20)],
+                },
+                data: {
+                    memory: 12,
+                    initialCount: 0,
+                    initialEnergy: 0,
+                },
+            },
+            {
+                audioFilter: { band: "high", threshold: 0.05 },
+                draw: {
+                    shape: "square",
+                    expantionFn: () => 0.15,
+                    lifespan: 0,
+                    directionFn: ({ idx, lifePct }) => [hash(int(idx).sub(1)).add(sin(time)).div(-2), hash(int(idx).add(lifePct).sub(1)).add(sin(time)).div(-2)],
+                    posOffsetFn: () => [0, 0.5, 0, 0.88],
+                    sizeFn: ({ idx, lifePct }) => [hash(int(idx).sub(1)).add(sin(time)).div(20), hash(int(idx).add(lifePct).sub(1)).add(sin(time)).div(20)],
+                },
+                data: {
+                    memory: 12,
+                    initialCount: 0,
+                    initialEnergy: 0,
+                }
             }
         ]
     },

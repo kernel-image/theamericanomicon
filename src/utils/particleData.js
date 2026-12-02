@@ -3,30 +3,10 @@ import { uniformArray } from 'three/tsl';
 import { getAudioFilter } from './audioProcessing';
 
 
-const loadParticleConfig = (partiConfigData) => {
-    return partiConfigData.map((el)=> {
-        const filter = el.audioFilter;
-        return {
-            audioFilter: getAudioFilter({band: filter?.band, threshold: filter?.threshold, method: filter?.method}),
-            draw: el.draw,
-            maxParticles: el.maxParticles,
-            initialSpawnCount: el.initialSpawnCount,
-            initialEnergy: el.initialEnergy,
-            lifespan: el.lifespan,
-            posOffsetFn: el.posOffsetFn,
-            sizeFn: el.sizeFn,
-            directionFn: el.directionFn,
-        }
-    });
-
-}
+const initializeLayers = (layers = [{ maxParticles: 100, initialSpawnCount: 0, initialEnergy: 1, audioFilter: null }]) => {
 
 
-const particleSystemMan = (bandConfiguarationObjects = [{ maxParticles: 100, initialSpawnCount: 0, initialEnergy: 1, audioFilter: null }]) => {
-
-    const bands = [];
-
-    const createSpawnData = (size, initialCount, initialEnergy = 1) => {
+    const createInstanceData = (size, initialCount, initialEnergy = 1) => {
         const data = Array.from({ length: size }, () => new THREE.Vector2(-999.0, 0));
         for (var i = 0; i < initialCount; i++) {
             data[i] = new THREE.Vector2(0, initialEnergy);
@@ -34,27 +14,23 @@ const particleSystemMan = (bandConfiguarationObjects = [{ maxParticles: 100, ini
         return data;
     };
 
-    bandConfiguarationObjects.forEach((config) => {
+    return layers.map((config) => {
 
-        const spawnData = createSpawnData(config.maxParticles, config.initialSpawnCount, config.initialEnergy);
-
-        bands.push({
-            draw: config.draw,
-            //maxParticles: spawnData.length,
-            particleData: spawnData,
-            spawnDataUniform: uniformArray(spawnData, 'vec2'),
-            lifespan: config.lifespan,
-            nextSlot: Number(config.initialSpawnCount) % (spawnData.length - 1),
-            lastTriggerTime: -999.0,
-            audioFilter: config.audioFilter,
-            posOffsetFn: config.posOffsetFn,
-            sizeFn: config.sizeFn,
-            directionFn: config.directionFn,
-        });
+        const spawnData = createInstanceData(config.data.memory, config.data.initialCount, config.data.initialEnergy);
+        const filter = config.audioFilter;
+        return {
+            ...config,
+            audioFilter: getAudioFilter({band: filter?.band, threshold: filter?.threshold, method: filter?.method}),
+            data:{...config.data,
+                instanceData: spawnData,
+                instanceDataUniform: uniformArray(spawnData, 'vec2'),
+                nextSlot: Number(config.data.initialCount) % spawnData.length,
+                lastTriggerTime: -999.0,
+            }
+            
+        };
 
     });
-    return bands;
-
 }
 
-export { particleSystemMan, loadParticleConfig }
+export { initializeLayers }
