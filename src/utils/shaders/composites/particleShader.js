@@ -30,7 +30,8 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
       const size = sizeFn({ idx: i, lifePct: 1, speed});
       const expantion = drawOptions.expantionFn({idx: i, lifePct: 1, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct: 1});
-      comp(pos, size, expantion, outline);
+      const bend = drawOptions.bendFn({st:pos, idx: i, lifePct: 1, speed})
+      comp(bend, size, expantion, outline);
 
     }).ElseIf((age.greaterThanEqual(0.0).and(age.lessThan(lifespan))).or(float(lifespan).equal(-1)), () => {
       const lifePct = age.div(lifespan);
@@ -38,7 +39,8 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
       const size = sizeFn({ idx: i, lifePct, speed});
       const expantion = drawOptions.expantionFn({idx: i, lifePct, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct});
-      comp(pos, size, expantion, outline);
+      const bend = drawOptions.bendFn({st:pos, idx: i, lifePct, speed})
+      comp(bend, size, expantion, outline);
     });
   });
 
@@ -57,7 +59,8 @@ const getPartiShaders = (bands) => {
             drawFn: getDrawFn(band.draw.shape),
             drawOptions: {
               expantionFn: getBehavior("expantion", band.draw.expantionFn),
-              outlineFn: getBehavior("outline", band.draw.outlineFn)
+              outlineFn: getBehavior("outline", band.draw.outlineFn),
+              bendFn: getBehavior("bend", band.draw.bendFn)
             },
             maxShapes: band.data.instanceData.length || 10,
             lifespan: uniform(band.draw.lifespan ?? 0.0),
