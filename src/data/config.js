@@ -88,7 +88,7 @@ const roomData = {
                     posOffsetFn: () => [0.0, 0.25],
                     sizeFn: ({ idx, lifePct }) => [float(1).add(sin(idx)).mul(0.03), float(1)],
                     maxDisp: 0.2,
-                    distortionFn: ({ p, k }) => mx_noise_float(p.mul(22).add(vec2(k.mul(7.3), k.mul(3.1).add(time))),
+                    distortionFn: ({ p, k }) => mx_noise_float(p.mul(22).add(vec2(k.mul(7.3), k.mul(21.1))),
                         p.x.mul(0.666),
                         0
                     )

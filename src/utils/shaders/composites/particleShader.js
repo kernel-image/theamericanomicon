@@ -12,10 +12,10 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
   const st = uv().mod(1);
   const maxSpeed = 1;
   const maxDisp = drawOptions.maxDisp;
-  const comp = (p, b, expantion, outline, idx) => {
+  const comp = (p, b, expantion, outline, idx, speed) => {
     const color = 
       maxDisp != 0 ? 
-      drawDeformedSDF({p, b, idx, drawFn, distortionFn: drawOptions.distortionFn, maxDisp, smoothness: drawOptions.smoothness, expantion, outline}) :
+      drawDeformedSDF({p, b, idx, drawFn, distortionFn: drawOptions.distortionFn, maxDisp, expantion, outline, speed}) :
       drawFn({p, b, expantion, outline});
 
     if (compMode === 1) {
@@ -38,7 +38,7 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
       const expantion = drawOptions.expantionFn({idx: i, lifePct: 1, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct: 1});
       const bend = drawOptions.bendFn({st:pos, idx: i, lifePct: 1, speed})
-      comp(bend, size, expantion, outline, i);
+      comp(bend, size, expantion, outline, i, speed);
 
     }).ElseIf((age.greaterThanEqual(0.0).and(age.lessThan(lifespan))).or(float(lifespan).equal(-1)), () => {
       const lifePct = age.div(lifespan);
@@ -47,7 +47,7 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
       const expantion = drawOptions.expantionFn({idx: i, lifePct, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct});
       const bend = drawOptions.bendFn({st:pos, idx: i, lifePct, speed})
-      comp(bend, size, expantion, outline, i);
+      comp(bend, size, expantion, outline, i, speed);
     });
   });
 
