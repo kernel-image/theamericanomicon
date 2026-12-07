@@ -81,16 +81,15 @@ const roomData = {
                 audioFilter: { band:"all", threshold:0.3 },
                 draw: {
                     shape: "circle",
-                    expantionFn: ({ idx }) => (float(0.009).mul(idx).add(.001)), 
+                    expantionFn: ({ idx }) => float(idx).mul(.01), 
                     outlineFn: ({ idx }) => (int(idx).mod(2).equal(1)),
                     lifespan: 0,
                     directionFn: ({ idx, lifePct }) => [0, 1],
                     posOffsetFn: () => [0.0, 0.25],
                     sizeFn: ({ idx, lifePct }) => [float(1).add(sin(idx)).mul(0.03), float(1)],
                     maxDisp: 0.2,
-                    smoothness: 0.001,
-                    distortionFn: ({ p, k }) => mx_noise_float(p.mul(120).add(vec2(k.mul(7.3), k.mul(3.1))),
-                        0.005,
+                    distortionFn: ({ p, k }) => mx_noise_float(p.mul(22).add(vec2(k.mul(7.3), k.mul(3.1).add(time))),
+                        p.x.mul(0.666),
                         0
                     )
                 },
