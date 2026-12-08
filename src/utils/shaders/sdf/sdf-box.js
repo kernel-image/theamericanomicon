@@ -17,7 +17,7 @@ const drawBox = /*@__PURE__*/ Fn(([ p, b = vec2(0.5),  expantion = 0.001, outlin
 const renderBox = /*@__PURE__*/ Fn(({ p, b = vec2(0.5), insideColor = vec3(1.0), outsideColor = vec3(1.0), bgColor = vec3(0), outline = false, expantion = 0.001, echosAmt = 0.0, echosFreq = 1.0 }) => {
     const d = box({p, b});
     return drawSDF({d, insideColor, outsideColor, bgColor, outline, expantion, echosAmt, echosFreq});
-}, {p:'vec2', b:'vec2', insideColor:'vec3', outsideColor:'vec3', bgColor:'vec3', outline:'bool', expantion:'float', echosAmt:'float', echosFreq:'float', return:'vec3'});
+}, {p:'vec2', b:'vec2', insideColor:'vec3', outsideColor:'vec3', bgColor:'vec3', outline:'bool', expantion:'float', echosAmt:'float', echosFreq:'float', return:'float'});
 
 
 export {box, drawBox, renderBox}
