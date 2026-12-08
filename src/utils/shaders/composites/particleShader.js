@@ -1,16 +1,23 @@
 import {Fn, Loop, vec3, uv, time, If, float, uniform, max, min} from 'three/tsl';
 import { getBehavior } from '../behaviorNodes/getBehavior.js';
 import { getPartiSystem } from '../../../sceneLoader';
-import { drawBox, drawCircle } from '../index.js';
 import { drawNoise } from '../generators/noise.js';
 import { drawCos } from '../generators/oscillator.js';
+import { renderCircle, circle } from '../sdf/sdf-circle.js';
+import { renderBox, box } from '../sdf/sdf-box.js';
+import { drawDeformedSDF } from '../sdf/deformSDF.js';
 
 const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, directionFn, drawFn, drawOptions, maxShapes = 6, lifespan = 2.0, compMode = 0}) => {
   const out = vec3(compMode).toVar();
   const st = uv().mod(1);
   const maxSpeed = 1;
-  const comp = (pos, size, expantion, outline) => {
-    const color = drawFn(pos, size, expantion, outline);
+  const maxDisp = drawOptions.maxDisp;
+  const comp = (p, b, expantion, outline, idx, speed) => {
+    const color = 
+      maxDisp != 0 ? 
+      drawDeformedSDF({p, b, idx, drawFn, distortionFn: drawOptions.distortionFn, maxDisp, expantion, outline, speed}) :
+      drawFn({p, b, expantion, outline});
+
     if (compMode === 1) {
       out.mulAssign(color);
     } else {
@@ -30,7 +37,8 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
       const size = sizeFn({ idx: i, lifePct: 1, speed});
       const expantion = drawOptions.expantionFn({idx: i, lifePct: 1, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct: 1});
-      comp(pos, size, expantion, outline);
+      const bend = drawOptions.bendFn({st:pos, idx: i, lifePct: 1, speed})
+      comp(bend, size, expantion, outline, i, speed);
 
     }).ElseIf((age.greaterThanEqual(0.0).and(age.lessThan(lifespan))).or(float(lifespan).equal(-1)), () => {
       const lifePct = age.div(lifespan);
@@ -38,7 +46,8 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
       const size = sizeFn({ idx: i, lifePct, speed});
       const expantion = drawOptions.expantionFn({idx: i, lifePct, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct});
-      comp(pos, size, expantion, outline);
+      const bend = drawOptions.bendFn({st:pos, idx: i, lifePct, speed})
+      comp(bend, size, expantion, outline, i, speed);
     });
   });
 
@@ -54,19 +63,24 @@ const getPartiShaders = (bands) => {
             posOffsetFn: getBehavior("layout", band.draw.posOffsetFn),
             sizeFn: getBehavior("size", band.draw.sizeFn),
             directionFn: getBehavior("direction", band.draw.directionFn),
-            drawFn: getDrawFn(band.draw.shape),
+            drawFn: getDrawFn(band.draw.shape, (band.draw.maxDisp)),
             drawOptions: {
               expantionFn: getBehavior("expantion", band.draw.expantionFn),
-              outlineFn: getBehavior("outline", band.draw.outlineFn)
+              outlineFn: getBehavior("outline", band.draw.outlineFn),
+              bendFn: getBehavior("bend", band.draw.bendFn),
+              distortionFn: getBehavior("distortion", band.draw.distortionFn),
+              maxDisp: band.draw.maxDisp ?? 0,
+              smoothness: band.draw.smoothness ?? 1,
             },
-            maxShapes: band.data.instanceData.length || 10,
+            maxShapes: band.data.instanceData.length ?? 10,
             lifespan: uniform(band.draw.lifespan ?? 0.0),
             compMode: band.draw.compMode ?? 0
         })
     });
 };
 
-const getDrawFn = (key) => {
+const getDrawFn = (key, pureSDF=false) => {
+  console.log(`fetching ${key} draw fn in pure form: ${pureSDF ? true : false}`);
     switch(key){
         case "noise":
           return drawNoise;
@@ -74,11 +88,11 @@ const getDrawFn = (key) => {
           return drawCos;
         case "square":
         case "box":
-            return drawBox;
+            return pureSDF ? box :renderBox;
         case "circle":
-            return drawCircle;
+            return pureSDF ? circle : renderCircle;
         default:
-            return drawCircle;
+            return pureSDF ? circle : renderCircle;
     }
 }
 

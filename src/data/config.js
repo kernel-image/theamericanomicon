@@ -1,4 +1,4 @@
-import {float, int, sin, cos, atan, TWO_PI, fract, hash, time, pow2, abs} from 'three/tsl';
+import {float, int, sin, cos, atan, fract, hash, time, pow2, abs, mx_noise_float, vec2} from 'three/tsl';
 
 const roomData = {
     "1":{
@@ -36,8 +36,8 @@ const roomData = {
                     lifespan: 4,
                     directionFn: ({idx, speed}) => [0, float(-1).mul(speed ?? 1)],
                     posOffsetFn: () => [0.0, 0.5,1,1],
-                    sizeFn: ({speed}) => [float(0.01).mul(speed), 0.01],
-                    expantionFn: ({speed}) => float(speed).mul(.15)
+                    sizeFn: ({speed}) => [float(0.05).mul(speed), 0.01],
+                    expantionFn: ({speed, lifePct}) => float(speed).add(lifePct).mul(.1),
                 },
                 data: {
                     memory: 16,
@@ -46,16 +46,18 @@ const roomData = {
                 }
             },
             {
-                audioFilter: {band:"mid-high", threshold: 0.1, method:"max"},
+                audioFilter: {band:"mid-high", threshold: 0.001, method:"max"},
                 draw: { 
-                    shape: "circle",
-                    lifespan: 6,
-                    directionFn: ({idx}) => [float(sin(idx)).mul(float(TWO_PI)), float(cos(idx)).div(TWO_PI)],
-                    posOffsetFn: () => [0.0, 0, 0, 1],
-                    sizeFn: ({idx, lifePct}) => [float(lifePct).mul(float(0.1)), int(idx).mul(float(0.2))],
+                    shape: "osc",
+                    lifespan: -1,
+                    outlineFn: () => false, // maps to osc direction param
+                    expantionFn: () => 0, // maps to osc offset
+                    sizeFn: ({speed}) => [3, 3],
+                    directionFn: () => [0,0],
+                    bendFn: ({speed}) => float(speed).mul(-100)
                 },
                 data:{
-                    memory: 32,
+                    memory: 1,
                     initialCount:0,
                     initialEnergy:1,
                 }
@@ -79,11 +81,17 @@ const roomData = {
                 audioFilter: { band:"all", threshold:0.3 },
                 draw: {
                     shape: "circle",
-                    expantionFn: ({ idx }) => (float(0.009).mul(idx).add(.001)), outlineFn: ({ idx }) => (int(idx).mod(2).equal(1)),
+                    expantionFn: ({ idx }) => float(idx).mul(.01), 
+                    outlineFn: ({ idx }) => (int(idx).mod(2).equal(1)),
                     lifespan: 0,
                     directionFn: ({ idx, lifePct }) => [0, 1],
                     posOffsetFn: () => [0.0, 0.25],
-                    sizeFn: ({ idx, lifePct }) => [float(1).add(sin(idx)).mul(0.03), float(100)],
+                    sizeFn: ({ idx, lifePct }) => [float(1).add(sin(idx)).mul(0.03), float(1)],
+                    maxDisp: 0.2,
+                    distortionFn: ({ p, k }) => mx_noise_float(p.mul(22).add(vec2(k.mul(7.3), k.mul(21.1))),
+                        p.x.mul(0.666),
+                        0
+                    )
                 },
                 data:{
                     memory: 6,

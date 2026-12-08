@@ -1,4 +1,4 @@
-import { Fn, float, fract, vec2, bool } from 'three/tsl';
+import { Fn, float, fract, vec2, bool, mat2, sin, cos, mx_noise_float } from 'three/tsl';
 
 const getBehavior = (tipe, offsetFn) => {
 
@@ -46,6 +46,27 @@ const getBehavior = (tipe, offsetFn) => {
             return Fn(({ idx, lifePct }) => {
                 return bool(offsetFn({idx, lifePct}));
             });
+        case 'distortion':
+            if (!offsetFn){
+                console.log(`invalid function provided for ${tipe}, using default`);
+                return Fn(({p}) => { return mx_noise_float(p)});
+            }
+            return Fn(({p, k}) => {
+                return offsetFn({p, k})
+            });
+        case 'bend':
+            if (!offsetFn){
+                console.log(`invalid function provided for ${tipe}, using default`);
+                return Fn(({st}) => { return st});
+            }
+            return Fn(({st, idx, lifePct, speed}) => {
+                const k = offsetFn({idx, lifePct, speed});
+                const c = cos(float(st.x).mul(k));
+                const s = sin(float(st.x).mul(k));
+                const m = mat2(c, float(s).mul(-1), s, c)
+                const r = st.mul(m);
+                return r;
+            })
     }
 }
 
