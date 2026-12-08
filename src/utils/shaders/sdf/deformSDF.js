@@ -15,9 +15,9 @@ const deformSDF = Fn(({p, b, idx, drawFn, distortionFn, maxDisp, speed}) => {
    
 });
 
-const drawDeformedSDF = ({p, b, idx, drawFn, distortionFn, maxDisp, expantion, outline, speed}) => {
+const drawDeformedSDF = ({p, b, idx, drawFn, distortionFn, maxDisp, expantion, outline, speed, echoAmt, echoStrength, echoFreq}) => {
     const d = deformSDF({p, b, idx, drawFn, distortionFn, maxDisp, speed});
-    return drawSDF({d, expantion, outline});
+    return drawSDF({d, expantion, outline, echoAmt, echoStrength, echoFreq});
 }
 
 export { drawDeformedSDF }

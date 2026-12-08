@@ -14,6 +14,7 @@ const roomData = {
             "abyss2":"uv"
         },
         "layers":[
+            /*
             {
                 audioFilter: {band:"none"},
                 draw: {
@@ -30,6 +31,7 @@ const roomData = {
                     initialEnergy:0.1,
                 },
             },
+            */
             {
                 audioFilter: {band:"mid-low", threshold: 0.09, method:"max"},
                 draw: { shape: "circle",
@@ -38,7 +40,9 @@ const roomData = {
                     posOffsetFn: () => [0.0, 0.5,1,1],
                     sizeFn: ({speed}) => [float(0.08).mul(speed), 0.01],
                     expantionFn: ({speed, lifePct}) => float(speed).add(lifePct).mul(.16),
-                    fgColorFn: ({p, idx, lifePct, speed}) => vec3(p.y.add(float(lifePct).oneMinus()).mul(p.x), idx.div(16), p.y.add(lifePct).mul(p.x))
+                    fgColorFn: ({p, idx, lifePct, speed}) => vec3(p.y.add(float(lifePct).oneMinus()).mul(p.x), idx.div(16), p.y.add(lifePct).mul(p.x)),
+                    echoAmt:0.9,
+                    echoFreq:24
                 },
                 data: {
                     memory: 16,
@@ -93,8 +97,11 @@ const roomData = {
                         p.x.mul(0.666),
                         0
                     ),
-                    fgColorFn: ({p, idx, lifePct, speed})=> vec3(float(speed).div(p.x.add(.05)), 0, float(speed).oneMinus().div(p.x.add(.01))),
-                    bgColorFn: ({p}) => vec3(p.y.oneMinus(), 0, p.y)
+                    fgColorFn: ({p, idx, lifePct, speed})=> vec3(float(speed).div(p.x), 0, float(speed).mul(0.01).oneMinus()),
+                    bgColorFn: ({p}) => vec3(p.y.oneMinus(), 0, p.y),
+                    echoAmt: 7,
+                    echoStrength: 0.345,
+                    echoFreq:9
                 },
                 data:{
                     memory: 6,
