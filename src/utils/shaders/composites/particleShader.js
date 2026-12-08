@@ -14,11 +14,16 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
   const maxSpeed = 1;
   const maxDisp = drawOptions.maxDisp;
   const wrap = drawOptions.wrap;
+  const echoAmt = drawOptions.echoAmt;
+  const echoStrength = drawOptions.echoStrength;
+  const echoFreq = drawOptions.echoFreq;
+  const distortionFn = drawOptions.distortionFn;
+  console.log(`echo amt: ${echoAmt} echoFreq: ${echoFreq} echoStregth: ${echoStrength}`);
   const compFG = (p, b, expantion, outline, idx, speed, color) => {
     const value = 
       maxDisp != 0 ? 
-      drawDeformedSDF({p, b, idx, drawFn, distortionFn: drawOptions.distortionFn, maxDisp, expantion, outline, speed}) :
-      drawFn({p, b, expantion, outline});
+      drawDeformedSDF({p, b, idx, drawFn, distortionFn, maxDisp, expantion, outline, speed, echoAmt, echoStrength, echoFreq}) :
+      drawFn({p, b, expantion, outline, echoAmt, echoStrength, echoFreq});
 
     If(compMode.equal(1), () => {
       out.mulAssign(colorize(color, value));
@@ -89,7 +94,10 @@ const getPartiShaders = (bands) => {
               fgColor: band.draw.fgColor,
               bgColorFn: getBehavior("color", band.draw.bgColorFn),
               fgColorFn: getBehavior("color", band.draw.fgColorFn),
-              wrap: band.draw.wrap == "mirror" ? -1 : 1
+              wrap: band.draw.wrap == "mirror" ? -1 : 1,
+              echoAmt: band.draw.echoAmt ?? 0,
+              echoStrength: band.draw.echoStrength ?? 0,
+              echoFreq: band.draw.echoFreq ?? 12
             },
             maxShapes: band.data.instanceData.length ?? 10,
             lifespan: uniform(band.draw.lifespan ?? 0.0),
