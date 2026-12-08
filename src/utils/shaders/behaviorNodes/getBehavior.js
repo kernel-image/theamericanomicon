@@ -1,4 +1,4 @@
-import { Fn, float, fract, vec2, bool, mat2, sin, cos, mx_noise_float } from 'three/tsl';
+import { Fn, float, fract, vec2, bool, mat2, sin, cos, mx_noise_float, select, abs } from 'three/tsl';
 
 const getBehavior = (tipe, offsetFn) => {
 
@@ -16,6 +16,14 @@ const getBehavior = (tipe, offsetFn) => {
                 const [x, y, spreadX=1, spreadY=0] = offsetFn();
                 return vec2(spreadX, spreadY).mul(float(idx).div(maxShapes)).add(vec2(x, y));
             }, { idx: 'int', maxShapes: 'int', return: 'vec2' });
+        case 'color':
+            if (!offsetFn){
+                console.log(`invalid function provided for ${tipe}, using default`);
+                return undefined;
+            }
+            return Fn(({ p, idx, lifePct, speed}) => {
+                return offsetFn({ p, idx, lifePct, speed });
+            });
         case 'size':
         case 'direction':
             if (!offsetFn){
@@ -27,8 +35,9 @@ const getBehavior = (tipe, offsetFn) => {
                 return vec2(x, y);
             });
         case 'movement':
-            return Fn(({ posOffsetFn, idx, maxShapes, st, speed, directionFn, lifePct, age }) => {
-                return fract(st.sub((posOffsetFn(idx, maxShapes)).add(age.mul(speed).mul(directionFn({ idx, lifePct })))));
+            return Fn(({ posOffsetFn, idx, maxShapes, st, speed, directionFn, lifePct, age, wrap }) => {
+                const p = st.sub((posOffsetFn(idx, maxShapes)).add(age.mul(speed).mul(directionFn({ idx, lifePct }))));
+                return select(wrap.equal(-1), abs(fract(p.mul(0.5)).mul(2).sub(1)).oneMinus(), fract(p));
             });
         case 'expantion':
             if (!offsetFn){

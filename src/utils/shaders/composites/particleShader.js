@@ -1,4 +1,4 @@
-import {Fn, Loop, vec3, uv, time, If, float, uniform, max, min} from 'three/tsl';
+import {Fn, Loop, vec3, uv, time, If, float, uniform, max, min, mix, select, abs, luminance} from 'three/tsl';
 import { getBehavior } from '../behaviorNodes/getBehavior.js';
 import { getPartiSystem } from '../../../sceneLoader';
 import { drawNoise } from '../generators/noise.js';
@@ -8,22 +8,35 @@ import { renderBox, box } from '../sdf/sdf-box.js';
 import { drawDeformedSDF } from '../sdf/deformSDF.js';
 
 const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, directionFn, drawFn, drawOptions, maxShapes = 6, lifespan = 2.0, compMode = 0}) => {
-  const out = vec3(compMode).toVar();
-  const st = uv().mod(1);
+  const baseColor = vec3(compMode);
+  const out = baseColor.toVar();
+  const st = uv();
   const maxSpeed = 1;
   const maxDisp = drawOptions.maxDisp;
-  const comp = (p, b, expantion, outline, idx, speed) => {
-    const color = 
+  const wrap = drawOptions.wrap;
+  const compFG = (p, b, expantion, outline, idx, speed, color) => {
+    const value = 
       maxDisp != 0 ? 
       drawDeformedSDF({p, b, idx, drawFn, distortionFn: drawOptions.distortionFn, maxDisp, expantion, outline, speed}) :
       drawFn({p, b, expantion, outline});
 
-    if (compMode === 1) {
-      out.mulAssign(color);
-    } else {
-      out.addAssign(color);
-    }
+    If(compMode.equal(1), () => {
+      out.mulAssign(colorize(color, value));
+    }).Else(()=>{
+      out.addAssign(colorize(color, value));
+    });
   };
+
+  const compBG = () => {
+    const lum = luminance(out);
+    const mask = select(float(compMode).equal(1), lum.oneMinus(), lum);
+    const color = drawOptions.bgColorFn ? drawOptions.bgColorFn({p: st}) : drawOptions.bgColor ?? baseColor;
+    out.assign(mix(color, out, mask));
+  }
+
+  const colorize = (color, value) => {
+    return mix(color, baseColor, value);
+  }
 
   Loop(maxShapes, ({ i }) => {
     const particleData = instanceDataUniform.element(i);
@@ -33,24 +46,26 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
     const speed = spawnEnergy.mul(maxSpeed) ;
     
     If(float(lifespan).equal(0).and(float(spawnTime).greaterThanEqual(0.0)), () => {
-      const pos = posFn({posOffsetFn, idx: i, lifePct: 1, maxShapes, st, speed, directionFn, age});
+      const pos = posFn({posOffsetFn, idx: i, lifePct: 1, maxShapes, st, speed, directionFn, age, wrap});
       const size = sizeFn({ idx: i, lifePct: 1, speed});
       const expantion = drawOptions.expantionFn({idx: i, lifePct: 1, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct: 1});
       const bend = drawOptions.bendFn({st:pos, idx: i, lifePct: 1, speed})
-      comp(bend, size, expantion, outline, i, speed);
+      const color = drawOptions.fgColorFn ? drawOptions.fgColorFn({p: bend, idx: i, lifePct: 1, speed}) : drawOptions.fgColor ?? vec3(compMode.oneMinus());
+      compFG(bend, size, expantion, outline, i, speed, color);
 
     }).ElseIf((age.greaterThanEqual(0.0).and(age.lessThan(lifespan))).or(float(lifespan).equal(-1)), () => {
       const lifePct = age.div(lifespan);
-      const pos = posFn({posOffsetFn, idx: i, lifePct, maxShapes, st, speed, directionFn, age});
+      const pos = posFn({posOffsetFn, idx: i, lifePct, maxShapes, st, speed, directionFn, age, wrap});
       const size = sizeFn({ idx: i, lifePct, speed});
       const expantion = drawOptions.expantionFn({idx: i, lifePct, speed});
       const outline = drawOptions.outlineFn({idx: i, lifePct});
-      const bend = drawOptions.bendFn({st:pos, idx: i, lifePct, speed})
-      comp(bend, size, expantion, outline, i, speed);
+      const bend = drawOptions.bendFn({st:pos, idx: i, lifePct, speed});
+      const color = drawOptions.fgColorFn ? drawOptions.fgColorFn({p: bend, idx: i, lifePct, speed}) : drawOptions.fgColor ?? vec3(compMode.oneMinus());
+      compFG(bend, size, expantion, outline, i, speed, color);
     });
   });
-
+  compBG();
   return out;
 });
 
@@ -70,7 +85,11 @@ const getPartiShaders = (bands) => {
               bendFn: getBehavior("bend", band.draw.bendFn),
               distortionFn: getBehavior("distortion", band.draw.distortionFn),
               maxDisp: band.draw.maxDisp ?? 0,
-              smoothness: band.draw.smoothness ?? 1,
+              bgColor: band.draw.bgColor,
+              fgColor: band.draw.fgColor,
+              bgColorFn: getBehavior("color", band.draw.bgColorFn),
+              fgColorFn: getBehavior("color", band.draw.fgColorFn),
+              wrap: band.draw.wrap == "mirror" ? -1 : 1
             },
             maxShapes: band.data.instanceData.length ?? 10,
             lifespan: uniform(band.draw.lifespan ?? 0.0),

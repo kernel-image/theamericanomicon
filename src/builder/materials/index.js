@@ -3,7 +3,7 @@ import { matWireframe } from './mat-wireframe';
 import { unlitMetalMat } from './mat-metal'
 import { dirt } from './mat-dirt';
 import { simpleBoxes } from './mat-pattern-simpleBox';
-import { getPartiMat } from './mat-parti-proto';
+import { getPartiMat } from './mat-parti-unlit';
 import { getPartiMat as colorMask} from './mat-parti-mask'
 import { ceilingMat } from './mat-ceiling';
 import { getOscMat } from './mat-osc';
@@ -22,7 +22,14 @@ function matLookup(key){
         case "simpleBoxes":
             return simpleBoxes;
         case "particle":
+        case "brighten-layers":
             return getPartiMat();
+        case "add-layers":
+            return getPartiMat('add');
+        case "mul-layers":
+            return getPartiMat('mul');
+        case "darken-layers":
+            return getPartiMat('darken');
         case "ceiling":
             return ceilingMat;
         case "colors":
