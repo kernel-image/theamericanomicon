@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { applyCylindricalUVs } from '../utils/uvUnwrap/cylindarUV';
 import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js'
+import { boxUV } from '../utils/uvUnwrap/boxUV';
 
 const wallRes = 64;
 const roomScale = 2;
@@ -82,9 +83,11 @@ function buildPortalGeo(xOffset){
     beamLeft.translate(xOffset * -1,0,0);
     const beamRight = createBeam(portalHeight, portalThickness);
     beamRight.translate(xOffset,0,0);
-    const beamTop = createBeam(xOffset * 2 + portalThickness * (xOffset > 0 ? 1 : -1), portalThickness, 'x');
-    beamTop.translate(0,portalHeight/2 + portalThickness/2,0);
+    const beamLength = Math.abs(xOffset) * 2 + portalThickness; // avoid negative length so normals don't invert
+    const beamTop = createBeam(beamLength, portalThickness, 'x');
+    beamTop.translate(0, portalHeight / 2 + portalThickness / 2, 0);
     const combinedGeo = BufferGeometryUtils.mergeGeometries([beamLeft, beamRight, beamTop]);
+    boxUV(combinedGeo);
      
     return combinedGeo; 
 }
