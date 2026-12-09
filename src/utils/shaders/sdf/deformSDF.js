@@ -17,7 +17,8 @@ const deformSDF = Fn(({p, b, idx, drawFn, distortionFn, maxDisp, speed}) => {
 
 const drawDeformedSDF = ({p, b, idx, drawFn, distortionFn, maxDisp, expantion, outline, speed, echoAmt, echoStrength, echoFreq}) => {
     const d = deformSDF({p, b, idx, drawFn, distortionFn, maxDisp, speed});
-    return drawSDF({d, expantion, outline, echoAmt, echoStrength, echoFreq});
+    //omitting echoMinD default here since it causes interesting artifacts
+    return drawSDF({d, expantion, outline, echoAmt, echoStrength, echoFreq, /*echoMinD:0*/});
 }
 
 export { drawDeformedSDF }

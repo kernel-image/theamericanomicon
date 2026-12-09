@@ -13,11 +13,8 @@ const material = new THREE.MeshPhysicalMaterial({
 
 
 const unlitMetalMat = (() => {
-    const mat = new THREE.MeshStandardNodeMaterial();
-    const albedo = unlitMetal();
-    // mat.colorNode = albedo;
-    mat.emissiveNode = albedo;
-    // mat.metallic = ceilingAlbedo().oneMinus();
+    const mat = new THREE.MeshBasicNodeMaterial();
+    mat.colorNode = unlitMetal();
     return mat;
 })();
 

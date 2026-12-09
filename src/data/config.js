@@ -8,10 +8,10 @@ const roomData = {
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "portal1":"brick",
+            "portal2":"brick",
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
         "layers":[
             /*
@@ -76,10 +76,10 @@ const roomData = {
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "portal1":"brick",
+            "portal2":"brick",
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
         "layers":[
             {
@@ -118,10 +118,10 @@ const roomData = {
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "portal1":"brick",
+            "portal2":"brick",
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
         "layers":[
             {
@@ -165,10 +165,10 @@ const roomData = {
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "portal1":"brick",
+            "portal2":"brick",
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
         "layers":[
             {
@@ -233,14 +233,14 @@ const roomData = {
     "5":{
         "audio":"",
         "materials":{
-            "walls":"simpleBoxes",
+            "walls":"simplebox",
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "portal1":"brick",
+            "portal2":"brick",
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
     },
     "6":{
@@ -250,10 +250,10 @@ const roomData = {
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "portal1":"brick",
+            "portal2":"brick",
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
         "layers":[
             {
@@ -321,11 +321,11 @@ const roomData = {
         "audio":"",
         "materials":{
             "walls":"uv",
-            "floor":"wireframe",
-            "ceiling":"wireframe",
-            "gate":"wireframe",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
+            "floor":"uv",
+            "ceiling":"uv",
+            "gate":"uv",
+            "portal1":"uv",
+            "portal2":"uv",
             "abyss1":"uv",
             "abyss2":"uv"
         },
