@@ -12,9 +12,9 @@ const drawCircle = /*@__PURE__*/ Fn(([ p, b = vec2(0.2),  expantion = 0.001, out
     return vec3(smoothstep(0, expantion, domain).oneMinus());
 }, {p:'vec2', b:'vec2', expantion:'float', outline:'bool', return:'vec3'});
 
-const renderCircle = /*@__PURE__*/ Fn(({ p, b = vec2(0.5), outline = false, expantion = 0.001, echoAmt = 0.0, echoStrength = 0.0, echoFreq = 1.0 }) => {
+const renderCircle = /*@__PURE__*/ Fn(({ p, b = vec2(0.5), outline = false, expantion = 0.001, echoAmt = 0.0, echoStrength = 0.0, echoFreq = 1.0, echoMinD=0 }) => {
     const d = circle({p, b});
-    return drawSDF({d, outline, expantion, echoAmt, echoStrength, echoFreq});
-}, {p:'vec2', b:'vec2', outline:'bool', expantion:'float', echoAmt:'float', echoStrength: 'float', echoFreq:'float', return:'float'});
+    return drawSDF({d, outline, expantion, echoAmt, echoStrength, echoFreq, echoMinD});
+}, {p:'vec2', b:'vec2', outline:'bool', expantion:'float', echoAmt:'float', echoStrength: 'float', echoFreq:'float', echoMinD: 'float', return:'float'});
 
 export { circle, drawCircle, renderCircle };

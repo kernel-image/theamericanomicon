@@ -8,6 +8,7 @@ import { brickMat } from './mat-brick'
 import { ceilingMat } from './mat-ceiling';
 import { getOscMat } from './mat-osc';
 import { getNoiseMat } from './mat-noise';
+import { abyssMat } from './mat-abyss';
 
 function matLookup(key){
     switch(key){
@@ -23,6 +24,8 @@ function matLookup(key){
             return ceilingMat;
         case "brick":
             return brickMat;
+        case "abyss":
+            return abyssMat;
         case "simpleBoxes":
             return simpleBoxes;
         case "particle":

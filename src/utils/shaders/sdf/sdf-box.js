@@ -12,10 +12,10 @@ const drawBox = /*@__PURE__*/ Fn(([ p, b = vec2(0.5),  expantion = 0.001, outlin
     return vec3(smoothstep(0, expantion, domain).oneMinus());
 }, {p:'vec2', b:'vec2', expantion:'float', outline: 'bool', return:'vec3'});
 
-const renderBox = /*@__PURE__*/ Fn(({ p, b = vec2(0.5), outline = false, expantion = 0.001, echoAmt = 0.0, echoStrength = 0.0, echoFreq = 1.0 }) => {
+const renderBox = /*@__PURE__*/ Fn(({ p, b = vec2(0.5), outline = false, expantion = 0.001, echoAmt = 0.0, echoStrength = 0.0, echoFreq = 1.0, echoMinD=0}) => {
     const d = box({p, b});
-    return drawSDF({d, outline, expantion, echoAmt, echoStrength, echoFreq});
-}, {p:'vec2', b:'vec2', outline:'bool', expantion:'float', echoAmt:'float', echoStrength: 'float', echoFreq:'float', return:'float'});
+    return drawSDF({d, outline, expantion, echoAmt, echoStrength, echoFreq, echoMinD});
+}, {p:'vec2', b:'vec2', outline:'bool', expantion:'float', echoAmt:'float', echoStrength: 'float', echoFreq:'float', echoMinD: 'float', return:'float'});
 
 
 export {box, drawBox, renderBox}

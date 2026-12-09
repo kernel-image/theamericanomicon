@@ -10,8 +10,8 @@ const roomData = {
             "gate":"metal",
             "portal1":"brick",
             "portal2":"brick",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
         "layers":[
             /*
@@ -78,8 +78,8 @@ const roomData = {
             "gate":"metal",
             "portal1":"brick",
             "portal2":"brick",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
         "layers":[
             {
@@ -120,8 +120,8 @@ const roomData = {
             "gate":"metal",
             "portal1":"brick",
             "portal2":"brick",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
         "layers":[
             {
@@ -167,8 +167,8 @@ const roomData = {
             "gate":"metal",
             "portal1":"brick",
             "portal2":"brick",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
         "layers":[
             {
@@ -239,8 +239,8 @@ const roomData = {
             "gate":"metal",
             "portal1":"brick",
             "portal2":"brick",
-            "abyss1":"wireframe",
-            "abyss2":"wireframe"
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
     },
     "6":{
@@ -252,8 +252,8 @@ const roomData = {
             "gate":"metal",
             "portal1":"brick",
             "portal2":"brick",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "abyss1":"abyss",
+            "abyss2":"abyss"
         },
         "layers":[
             {
@@ -321,11 +321,11 @@ const roomData = {
         "audio":"",
         "materials":{
             "walls":"uv",
-            "floor":"wireframe",
-            "ceiling":"wireframe",
-            "gate":"wireframe",
-            "portal1":"brick",
-            "portal2":"brick",
+            "floor":"uv",
+            "ceiling":"uv",
+            "gate":"uv",
+            "portal1":"uv",
+            "portal2":"uv",
             "abyss1":"uv",
             "abyss2":"uv"
         },
