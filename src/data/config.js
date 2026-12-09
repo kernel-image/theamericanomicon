@@ -8,8 +8,8 @@ const roomData = {
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
+            "portal1":"brick",
+            "portal2":"brick",
             "abyss1":"uv",
             "abyss2":"uv"
         },
@@ -76,8 +76,8 @@ const roomData = {
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
+            "portal1":"brick",
+            "portal2":"brick",
             "abyss1":"uv",
             "abyss2":"uv"
         },
@@ -118,8 +118,8 @@ const roomData = {
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
+            "portal1":"brick",
+            "portal2":"brick",
             "abyss1":"uv",
             "abyss2":"uv"
         },
@@ -165,8 +165,8 @@ const roomData = {
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
+            "portal1":"brick",
+            "portal2":"brick",
             "abyss1":"uv",
             "abyss2":"uv"
         },
@@ -233,14 +233,14 @@ const roomData = {
     "5":{
         "audio":"",
         "materials":{
-            "walls":"simpleBoxes",
+            "walls":"simplebox",
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
-            "abyss1":"uv",
-            "abyss2":"uv"
+            "portal1":"brick",
+            "portal2":"brick",
+            "abyss1":"wireframe",
+            "abyss2":"wireframe"
         },
     },
     "6":{
@@ -250,8 +250,8 @@ const roomData = {
             "floor":"dirt",
             "ceiling":"ceiling",
             "gate":"metal",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
+            "portal1":"brick",
+            "portal2":"brick",
             "abyss1":"uv",
             "abyss2":"uv"
         },
@@ -324,8 +324,8 @@ const roomData = {
             "floor":"wireframe",
             "ceiling":"wireframe",
             "gate":"wireframe",
-            "portal1":"wireframe",
-            "portal2":"wireframe",
+            "portal1":"brick",
+            "portal2":"brick",
             "abyss1":"uv",
             "abyss2":"uv"
         },
