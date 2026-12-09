@@ -7,12 +7,11 @@ const noiseShader = Fn(({scale=1, offset=vec2(0), amp=1, pivot=0}) => {
 
 
 const drawNoise = Fn(({p, b, offset}) => {
-    return perlinNoise({p, b, offset }).oneMinus()
-})
+    return perlinNoise({p, b, offset }).oneMinus();
+});
 
 const perlinNoise = Fn(({ p, b=1, offset=vec2(0), amp=1, pivot=0}) => {
-    const noise = mx_noise_float(p.mul(b).add(offset), amp, pivot);
-    return noise;
-})
+    return mx_noise_float(p.mul(b).add(offset), amp, pivot);
+});
 
-export {noiseShader, drawNoise}
+export {noiseShader, drawNoise, perlinNoise}
