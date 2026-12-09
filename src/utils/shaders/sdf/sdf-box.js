@@ -1,12 +1,10 @@
-import { Fn, vec2, vec3, min, max, abs, length, smoothstep, select } from "three/tsl";
+import { Fn, vec2, vec3, min, max, abs, length, smoothstep, select, float } from "three/tsl";
 import { drawSDF } from "./drawSdf";
-import { SDF_CENTER } from "./center";
 
-
-const box = /*@__PURE__@*/ Fn(({p=vec2(0.5), b=vec2(0.5)})=>{
-    const d = abs(p.sub(SDF_CENTER)).sub(b);
+const box = /*@__PURE__@*/ Fn(({p=vec2(0.5), b=vec2(0.5), pt=vec2(0.5)})=>{
+    const d = abs(p.sub(pt)).sub(b);
     return length(max(d,0.0)).add(min(max(d.x,d.y),0.0));
-}, {p: 'vec2', b: 'vec2', return: 'float'});
+}, {p: 'vec2', b: 'vec2', pt: 'vec2', return: 'float'});
 
 const drawBox = /*@__PURE__*/ Fn(([ p, b = vec2(0.5),  expantion = 0.001, outline= false]) => {
     const d = box({p, b});

@@ -1,10 +1,9 @@
 import * as THREE from 'three';
 import { Fn, uv, smoothstep, vec3, vec2, length, abs, select } from 'three/tsl';
 import { drawSDF } from './drawSdf';
-import { SDF_CENTER } from './center';
 
-const circle = /*@__PURE__*/ Fn(({p, b}) => {
-  return length(p.sub(SDF_CENTER)).sub(b);
+const circle = /*@__PURE__*/ Fn(({p, b, pt=vec2(0.5)}) => {
+  return length(p.sub(pt)).sub(b);
 }, { p: "vec2", b: "vec2", return: "float"});
 
 const drawCircle = /*@__PURE__*/ Fn(([ p, b = vec2(0.2),  expantion = 0.001, outline = false]) => {
