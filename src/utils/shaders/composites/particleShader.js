@@ -6,6 +6,7 @@ import { drawCos } from '../generators/oscillator.js';
 import { renderCircle, circle } from '../sdf/sdf-circle.js';
 import { renderBox, box } from '../sdf/sdf-box.js';
 import { drawDeformedSDF } from '../sdf/deformSDF.js';
+import { compLayers } from './compLayers.js';
 
 const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, directionFn, drawFn, drawOptions, maxShapes = 6, lifespan = 2.0, compMode = 0}) => {
   const baseColor = vec3(compMode);
@@ -18,7 +19,7 @@ const particleShader = Fn(({instanceDataUniform, posFn, posOffsetFn, sizeFn, dir
   const echoStrength = drawOptions.echoStrength;
   const echoFreq = drawOptions.echoFreq;
   const distortionFn = drawOptions.distortionFn;
-  console.log(`echo amt: ${echoAmt} echoFreq: ${echoFreq} echoStregth: ${echoStrength}`);
+
   const compFG = (p, b, expantion, outline, idx, speed, color) => {
     const value = 
       maxDisp != 0 ? 
@@ -123,40 +124,9 @@ const getDrawFn = (key, pureSDF=false) => {
     }
 }
 
-const compLayers = (method = 'brighten') => {
+const compPartiLayers = (method="brighten") => {
   const shaders = getPartiShaders(getPartiSystem());
-  switch (method) {
-    case 'brighten':
-      return brightenShaders(shaders);
-    case 'darken':
-      return darkenShaders(shaders);
-    case 'add':
-      return addShaders(shaders);
-    case 'mul':
-      return mulShaders(shaders);
-    case 'sub':
-      return subShaders(shaders);
-  }
+  return compLayers(shaders, method);
 }
 
-const addShaders = (shaders) => {
-  return shaders.reduce((acc, cur) => acc.add(cur), vec3(0));
-};
-
-const mulShaders = (shaders) => {
-  return shaders.reduce((acc, cur) => acc.mul(cur), vec3(1));
-}
-
-const subShaders = (shaders) => {
-  return shaders.reduce((acc, cur) => acc.sub(cur), vec3(1));
-}
-
-const brightenShaders = (shaders) => {
-  return shaders.reduce((acc, cur) => max(acc, cur), vec3(0));
-}
-
-const darkenShaders = (shaders) => {
-  return shaders.reduce((acc, cur) => min(acc, cur), vec3(1));
-}
-
-export {compLayers}
+export {compPartiLayers}

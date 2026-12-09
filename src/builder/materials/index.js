@@ -4,7 +4,7 @@ import { unlitMetalMat } from './mat-metal'
 import { dirt } from './mat-dirt';
 import { simpleBoxes } from './mat-pattern-simpleBox';
 import { getPartiMat } from './mat-parti-unlit';
-import { getPartiMat as colorMask} from './mat-parti-mask'
+import { brickMat } from './mat-brick'
 import { ceilingMat } from './mat-ceiling';
 import { getOscMat } from './mat-osc';
 import { getNoiseMat } from './mat-noise';
@@ -19,6 +19,10 @@ function matLookup(key){
             return dirt;
         case "metal":
             return unlitMetalMat;
+        case "ceiling":
+            return ceilingMat;
+        case "brick":
+            return brickMat;
         case "simpleBoxes":
             return simpleBoxes;
         case "particle":
@@ -30,10 +34,6 @@ function matLookup(key){
             return getPartiMat('mul');
         case "darken-layers":
             return getPartiMat('darken');
-        case "ceiling":
-            return ceilingMat;
-        case "colors":
-            return colorMask({});
         case "osc":
             return getOscMat();
         case "noise":
