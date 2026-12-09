@@ -2,11 +2,15 @@ import { stateMan } from "./state";
 import { initScene } from "./sceneLoader";
 import { fadeIn, fadeOut } from "./utils/fadeInOut";
 import { resetPosition, animateCam2Portal } from "./animator";
-import { cancelAudioTrackProgressCapture, fadeOutAudio, startSceneAudio } from "./audioMan";
+import {
+    cancelAudioTrackProgressCapture,
+    fadeOutAudio,
+    startSceneAudio,
+} from "./audioMan";
 import { compileShaders, startRenderLoop, stopRenderLoop } from "./renderer";
 
 let selectedPortal = null;
-const portalIds = ['abyss1', 'abyss2'];
+const portalIds = ["abyss1", "abyss2"];
 
 function attemptNav() {
     if (selectedPortal) {
@@ -28,7 +32,7 @@ function swapScenes() {
     cancelAudioTrackProgressCapture();
     fadeOut();
     fadeOutAudio();
-    setTimeout(() => { 
+    setTimeout(() => {
         stopRenderLoop();
         initScene();
         resetPosition();
@@ -43,17 +47,17 @@ async function startScene() {
     startSceneAudio();
 }
 
-function setSelectedPortal(value){
-    if (portalIds.indexOf(value) >= 0){
+function setSelectedPortal(value) {
+    if (portalIds.indexOf(value) >= 0) {
         selectedPortal = value;
-    }else{
+    } else {
         //console.log(`invalid portal id: ${value}.  deselecting`);
         selectedPortal = null;
     }
 }
 
-function getSelectedPortal(){
-    return selectedPortal
+function getSelectedPortal() {
+    return selectedPortal;
 }
 
-export { getSelectedPortal, setSelectedPortal, attemptNav, startScene }
+export { getSelectedPortal, setSelectedPortal, attemptNav, startScene };

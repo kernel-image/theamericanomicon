@@ -4,4 +4,4 @@ import { initMuteButton } from "./muteButton";
 export const initUI = () => {
     initEnterButton();
     initMuteButton();
-}
+};

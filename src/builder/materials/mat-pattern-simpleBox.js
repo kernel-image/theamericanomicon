@@ -1,6 +1,13 @@
-import * as THREE from 'three/webgpu';
+import * as THREE from "three/webgpu";
 import { defaultWallShader } from "../../utils/shaders";
-import { positionLocal, normalLocal, mix, color, positionView, remapClamp } from 'three/tsl';
+import {
+    positionLocal,
+    normalLocal,
+    mix,
+    color,
+    positionView,
+    remapClamp,
+} from "three/tsl";
 
 const simpleBoxes = (() => {
     const mat = new THREE.MeshStandardNodeMaterial();
@@ -13,5 +20,4 @@ const simpleBoxes = (() => {
     return mat;
 })();
 
-
-export {simpleBoxes};
+export { simpleBoxes };

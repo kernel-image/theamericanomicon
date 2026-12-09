@@ -1,8 +1,8 @@
-import * as THREE from 'three/webgpu';
-import { defaultFloorShader } from '../../utils/shaders';
+import * as THREE from "three/webgpu";
+import { defaultFloorShader } from "../../utils/shaders";
 
 const material = new THREE.MeshBasicNodeMaterial({
-  colorNode: defaultFloorShader(),
+    colorNode: defaultFloorShader(),
 });
 
-export {material as dirt}
+export { material as dirt };

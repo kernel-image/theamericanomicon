@@ -1,24 +1,22 @@
-import * as THREE from 'three';
-import { buffer } from 'three/tsl';
+import * as THREE from "three";
+import { buffer } from "three/tsl";
 
 // Source - https://stackoverflow.com/a/54438304
 // Posted by Alex Khoroshylov
 // Retrieved 2026-11-05, License - CC BY-SA 4.0
 
 function _applyBoxUV(geom, transformMatrix, bbox, bbox_max_size) {
-
     let coords = [];
-    coords.length = 2 * geom.attributes.position.array.length / 3;
+    coords.length = (2 * geom.attributes.position.array.length) / 3;
 
     // geom.removeAttribute('uv');
     if (geom.attributes.uv === undefined) {
-        geom.addAttribute('uv', new THREE.Float32BufferAttribute(coords, 2));
+        geom.addAttribute("uv", new THREE.Float32BufferAttribute(coords, 2));
     }
 
     //maps 3 verts of 1 face on the better side of the cube
     //side of the cube can be XY, XZ or YZ
-    let makeUVs = function(v0, v1, v2) {
-
+    let makeUVs = function (v0, v1, v2) {
         //pre-rotate the model so that cube sides match world axis
         v0.applyMatrix4(transformMatrix);
         v1.applyMatrix4(transformMatrix);
@@ -45,8 +43,7 @@ function _applyBoxUV(geom, transformMatrix, bbox, bbox_max_size) {
 
             uv2.x = (v2.x - bbox.min.x) / bbox_max_size;
             uv2.y = (bbox.max.z - v2.z) / bbox_max_size;
-        } else
-        if (n.x > n.y && n.x > n.z) {
+        } else if (n.x > n.y && n.x > n.z) {
             uv0.x = (v0.z - bbox.min.z) / bbox_max_size;
             uv0.y = (v0.y - bbox.min.y) / bbox_max_size;
 
@@ -55,8 +52,7 @@ function _applyBoxUV(geom, transformMatrix, bbox, bbox_max_size) {
 
             uv2.x = (v2.z - bbox.min.z) / bbox_max_size;
             uv2.y = (v2.y - bbox.min.y) / bbox_max_size;
-        } else
-        if (n.z > n.y && n.z > n.x) {
+        } else if (n.z > n.y && n.z > n.x) {
             uv0.x = (v0.x - bbox.min.x) / bbox_max_size;
             uv0.y = (v0.y - bbox.min.y) / bbox_max_size;
 
@@ -70,11 +66,12 @@ function _applyBoxUV(geom, transformMatrix, bbox, bbox_max_size) {
         return {
             uv0: uv0,
             uv1: uv1,
-            uv2: uv2
+            uv2: uv2,
         };
     };
 
-    if (geom.index) { // is it indexed buffer geometry?
+    if (geom.index) {
+        // is it indexed buffer geometry?
         for (let vi = 0; vi < geom.index.array.length; vi += 3) {
             let idx0 = geom.index.array[vi];
             let idx1 = geom.index.array[vi + 1];
@@ -146,7 +143,6 @@ function _applyBoxUV(geom, transformMatrix, bbox, bbox_max_size) {
 }
 
 function applyBoxUV(bufferGeometry, transformMatrix, boxSize) {
-
     if (transformMatrix === undefined) {
         transformMatrix = new THREE.Matrix4();
     }
@@ -163,13 +159,15 @@ function applyBoxUV(bufferGeometry, transformMatrix, boxSize) {
         boxSize = Math.max(bbox_size_x, bbox_size_y, bbox_size_z);
     }
 
-    let uvBbox = new THREE.Box3(new THREE.Vector3(-boxSize / 2, -boxSize / 2, -boxSize / 2), new THREE.Vector3(boxSize / 2, boxSize / 2, boxSize / 2));
+    let uvBbox = new THREE.Box3(
+        new THREE.Vector3(-boxSize / 2, -boxSize / 2, -boxSize / 2),
+        new THREE.Vector3(boxSize / 2, boxSize / 2, boxSize / 2),
+    );
 
     _applyBoxUV(bufferGeometry, transformMatrix, uvBbox, boxSize);
-
 }
 
-function boxUV(bufferGeometry){
+function boxUV(bufferGeometry) {
     //find out the dimensions, to let texture size 100% fit without stretching
     bufferGeometry.computeBoundingBox();
     //modififying syntax here **PJK***
@@ -185,4 +183,4 @@ function boxUV(bufferGeometry){
     bufferGeometry.attributes.uv.needsUpdate = true;
 }
 
-export { boxUV }
+export { boxUV };

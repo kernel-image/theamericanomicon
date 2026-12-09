@@ -1,5 +1,5 @@
-import * as THREE from 'three/webgpu'
-import { abyss } from '../../utils/shaders/composites/abyssShader';
+import * as THREE from "three/webgpu";
+import { abyss } from "../../utils/shaders/composites/abyssShader";
 
 const abyssMat = (() => {
     const mat = new THREE.MeshBasicNodeMaterial();
@@ -7,4 +7,4 @@ const abyssMat = (() => {
     return mat;
 })();
 
-export {abyssMat}
+export { abyssMat };

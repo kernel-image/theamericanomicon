@@ -1,18 +1,18 @@
-import { matUv } from './mat-uv'
-import { matWireframe } from './mat-wireframe';
-import { unlitMetalMat } from './mat-metal'
-import { dirt } from './mat-dirt';
-import { simpleBoxes } from './mat-pattern-simpleBox';
-import { getPartiMat } from './mat-parti-unlit';
-import { brickMat } from './mat-brick'
-import { ceilingMat } from './mat-ceiling';
-import { getOscMat } from './mat-osc';
-import { getNoiseMat } from './mat-noise';
-import { abyssMat } from './mat-abyss';
+import { matUv } from "./mat-uv";
+import { matWireframe } from "./mat-wireframe";
+import { unlitMetalMat } from "./mat-metal";
+import { dirt } from "./mat-dirt";
+import { simpleBoxes } from "./mat-pattern-simpleBox";
+import { getPartiMat } from "./mat-parti-unlit";
+import { brickMat } from "./mat-brick";
+import { ceilingMat } from "./mat-ceiling";
+import { getOscMat } from "./mat-osc";
+import { getNoiseMat } from "./mat-noise";
+import { abyssMat } from "./mat-abyss";
 
-function matLookup(key){
-    switch(key){
-        case "uv": 
+function matLookup(key) {
+    switch (key) {
+        case "uv":
             return matUv;
         case "wireframe":
             return matWireframe;
@@ -32,11 +32,11 @@ function matLookup(key){
         case "brighten-layers":
             return getPartiMat();
         case "add-layers":
-            return getPartiMat('add');
+            return getPartiMat("add");
         case "mul-layers":
-            return getPartiMat('mul');
+            return getPartiMat("mul");
         case "darken-layers":
-            return getPartiMat('darken');
+            return getPartiMat("darken");
         case "osc":
             return getOscMat();
         case "noise":
@@ -45,6 +45,4 @@ function matLookup(key){
             return matWireframe;
     }
 }
-export {
-    matLookup, matWireframe as defaultMat  
-};
+export { matLookup, matWireframe as defaultMat };

@@ -1,35 +1,34 @@
-import * as THREE from 'three';
-import { getCameraData, getSceneData } from './data/config'
-import { roomBuilder } from './builder/room'
-import { stateMan } from './state';
-import { initializeLayers } from './utils/particleData';
+import * as THREE from "three";
+import { getCameraData, getSceneData } from "./data/config";
+import { roomBuilder } from "./builder/room";
+import { stateMan } from "./state";
+import { initializeLayers } from "./utils/particleData";
 
 let activeCam;
 let activeScene;
 let activePortals;
 let partiSystem;
 
-function sceneLoader(sceneData){
-    if (!sceneData){
+function sceneLoader(sceneData) {
+    if (!sceneData) {
         //throw Error("Invalid scene data");
         console.log("invalid scene data, skipping overrrides");
     }
     //init
     const scene = new THREE.Scene();
-    if (sceneData.layers){
+    if (sceneData.layers) {
         // must precede material assignment in roomBuilder
         partiSystem = initializeLayers(sceneData.layers);
     }
     //add base objects
     const room = roomBuilder();
-    for (var i in room)
-        scene.add(room[i]);
-    if (sceneData.geo){
+    for (var i in room) scene.add(room[i]);
+    if (sceneData.geo) {
         //add supplemental objects
     }
-    if (sceneData.lights){
+    if (sceneData.lights) {
         //add configured lights
-    }else{
+    } else {
         // scene.add(new THREE.AmbientLight());
         // scene.add(new THREE.PointLight());
     }
@@ -37,8 +36,8 @@ function sceneLoader(sceneData){
     return scene;
 }
 
-function cameraLoader(cameraData){
-    if (!cameraData){
+function cameraLoader(cameraData) {
+    if (!cameraData) {
         throw Error("Invalid camera data");
     }
     //construct camera from scene data
@@ -46,13 +45,13 @@ function cameraLoader(cameraData){
         cameraData.fov,
         cameraData.aspect,
         cameraData.near || 0.001,
-        cameraData.far || 50
-    )
-    if (cameraData?.position){
+        cameraData.far || 50,
+    );
+    if (cameraData?.position) {
         const position = new THREE.Vector3(
-            cameraData.position.x, 
+            cameraData.position.x,
             cameraData.position.y,
-            cameraData.position.z
+            cameraData.position.z,
         );
         if (position != camera.position)
             camera.translateOnAxis(position.normalize(), position.length());
@@ -60,66 +59,74 @@ function cameraLoader(cameraData){
     return camera;
 }
 
-function _getCamera(key){
-    const data = key ? getSceneData(key)?.camera || getCameraData() : getCameraData();
+function _getCamera(key) {
+    const data = key
+        ? getSceneData(key)?.camera || getCameraData()
+        : getCameraData();
     const cam = cameraLoader(data);
     return cam;
 }
 
-function _getScene(key){
+function _getScene(key) {
     const data = getSceneData(key || stateMan.getCurrentScene());
     const scene = sceneLoader(data);
     return scene;
 }
 
-function _setActivePortals(){
-    if (activeScene){
-        activePortals = activeScene.children.filter((x)=>x.name.startsWith('abyss'));
-    }else{
+function _setActivePortals() {
+    if (activeScene) {
+        activePortals = activeScene.children.filter((x) =>
+            x.name.startsWith("abyss"),
+        );
+    } else {
         console.log("no active scene, hence no portals");
     }
 }
 
-function _setCamera(sceneId=null){
+function _setCamera(sceneId = null) {
     activeCam = _getCamera(sceneId);
 }
 
-function _setScene(sceneId=null){
+function _setScene(sceneId = null) {
     activeScene = _getScene(sceneId);
 }
 
-function _setSceneFog(color=0xcccccc, amt=0.002){
-    activeScene.fog = new THREE.FogExp2( color, amt );
+function _setSceneFog(color = 0xcccccc, amt = 0.002) {
+    activeScene.fog = new THREE.FogExp2(color, amt);
 }
 
-function initScene(){
-    if (!activeCam)
-        _setCamera();
+function initScene() {
+    if (!activeCam) _setCamera();
     _setScene();
     //_setSceneFog();
     _setActivePortals();
 }
 
-
-function getCamera(){
+function getCamera() {
     return activeCam;
 }
 
-function getScene(){
+function getScene() {
     return activeScene;
 }
 
-function getPortals(){
+function getPortals() {
     return activePortals;
 }
 
-function getPartiSystem(){
+function getPartiSystem() {
     return partiSystem;
 }
 
-function getAudioPath(key = null){
-    
+function getAudioPath(key = null) {
     return getSceneData(key || stateMan.getCurrentScene())?.audio;
 }
 
-export {initScene, getCamera, getScene, getPortals, getPartiSystem, getAudioPath}
+export {
+    initScene,
+    getCamera,
+    getScene,
+    getPortals,
+    getPartiSystem,
+    getAudioPath,
+};

@@ -1,6 +1,6 @@
-import * as THREE from 'three';
-import { getCamera, getPortals } from './sceneLoader';
-import { setSelectedPortal, attemptNav } from './nav';
+import * as THREE from "three";
+import { getCamera, getPortals } from "./sceneLoader";
+import { setSelectedPortal, attemptNav } from "./nav";
 
 const raycastMan = () => {
     const raycaster = new THREE.Raycaster();
@@ -8,12 +8,12 @@ const raycastMan = () => {
     let isCooling = false;
     const cooldown = () => {
         isCooling = true;
-        setTimeout(resetCooldown, 300)
+        setTimeout(resetCooldown, 300);
     };
     let cooldownId;
     // console.log('hello raycaster');
 
-    window.addEventListener('pointermove', (event) => {
+    window.addEventListener("pointermove", (event) => {
         updatePointer(event.clientX, event.clientY);
         if (!isCooling) {
             cooldownId = cooldown();
@@ -22,7 +22,7 @@ const raycastMan = () => {
         //console.log(`moving pointer: (${pointer.x}, ${pointer.y})`);
     });
 
-    window.addEventListener('click', (event) => {
+    window.addEventListener("click", (event) => {
         if (isCooling) {
             clearTimeout(cooldownId);
             isCooling = false;
@@ -57,7 +57,6 @@ const raycastMan = () => {
         //console.log(`intersecting ${mesh.name}`);
         setSelectedPortal(mesh.name);
     }
-}
+};
 
-export {raycastMan}
-
+export { raycastMan };
