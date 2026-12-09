@@ -6,6 +6,7 @@ import {
     cancelAudioTrackProgressCapture,
     fadeOutAudio,
     startSceneAudio,
+    resumeAudioCtx
 } from "./audioMan";
 import { compileShaders, startRenderLoop, stopRenderLoop } from "./renderer";
 
@@ -42,6 +43,7 @@ function swapScenes() {
 
 async function startScene() {
     await compileShaders();
+    resumeAudioCtx();
     startRenderLoop();
     fadeIn();
     startSceneAudio();

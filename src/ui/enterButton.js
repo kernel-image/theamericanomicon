@@ -1,5 +1,6 @@
 import { startScene } from "../nav";
 import { showMuteButton } from "./muteButton";
+import { resumeAudioCtx } from "../audioMan";
 
 const enterButton = document.createElement("button");
 
@@ -17,6 +18,7 @@ const handleClick = () => {
     enterButton.style.visibility = "hidden";
     startScene();
     showMuteButton();
+    resumeAudioCtx();
 };
 
 export { initEnterButton };

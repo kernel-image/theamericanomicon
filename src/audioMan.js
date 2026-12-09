@@ -6,13 +6,14 @@ let analyzer, volume, progressCaptureId, fadeId, isMuted, freqData;
 const progressCaptureInterval = 7000;
 const trackProgress = {};
 
+const resumeAudioCtx = () => {
+    // check if context is in suspended state (autoplay policy)
+    if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+    }
+}
+
 const initAudio = () => {
-    document.body.addEventListener("click", () => {
-        // check if context is in suspended state (autoplay policy)
-        if (audioCtx.state === "suspended") {
-            audioCtx.resume();
-        }
-    });
 
     const initStream = (ctx, element, url) => {
         element.crossOrigin = "anonymous";
@@ -168,4 +169,5 @@ export {
     freqData,
     getElapsedTime,
     cancelAudioTrackProgressCapture,
+    resumeAudioCtx
 };
