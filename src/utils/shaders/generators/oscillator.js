@@ -26,13 +26,13 @@ const cosOsc = Fn(({ st, direction, freq, offset, amp = 1 }) => {
     return remappedVal;
 });
 
-const drawCos = Fn(({ p, b, expantion, outline }) => {
+const drawCos = Fn(({ p, b, feather, outline }) => {
     const useX = select(outline, 0, 1);
     const frequency = select(outline, b.x, b.y);
     return cosOsc({
         st: p,
         freq: frequency,
-        offset: expantion,
+        offset: feather,
         direction: useX,
     });
 });

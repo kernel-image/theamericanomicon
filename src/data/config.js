@@ -38,7 +38,7 @@ const roomData = {
                     directionFn: () => [-1, 0],
                     posOffsetFn: () => [0.2, 0.5],
                     sizeFn: () => [0.1/2.5, 0.1],
-                    expantionFn: () => 0.075
+                    featherFn: () => 0.075
                 },
                 data: {
                     memory: 6,
@@ -62,7 +62,7 @@ const roomData = {
                     ],
                     posOffsetFn: () => [0.0, 0.5, 1, 1],
                     sizeFn: ({ speed }) => [float(0.08).mul(speed), 0.01],
-                    expantionFn: ({ speed, lifePct }) =>
+                    featherFn: ({ speed, lifePct }) =>
                         float(speed).add(lifePct).mul(0.16),
                     fgColorFn: ({ p, idx, lifePct, speed }) =>
                         vec3(
@@ -89,7 +89,7 @@ const roomData = {
                     shape: "osc",
                     lifespan: -1,
                     outlineFn: () => false, // maps to osc direction param
-                    expantionFn: () => 0, // maps to osc offset
+                    featherFn: () => 0, // maps to osc offset
                     sizeFn: ({ speed }) => [3, 3],
                     directionFn: () => [0, 0],
                     bendFn: ({ speed }) => float(speed).mul(-100),
@@ -119,7 +119,7 @@ const roomData = {
                 audioFilter: { band: "all", threshold: 0.3 },
                 draw: {
                     shape: "circle",
-                    expantionFn: ({ idx }) => float(idx).mul(0.005),
+                    featherFn: ({ idx }) => float(idx).mul(0.005),
                     outlineFn: ({ idx }) => int(idx).mod(2).equal(1),
                     lifespan: 0,
                     directionFn: ({ idx, lifePct }) => [0, 1],
@@ -175,7 +175,7 @@ const roomData = {
                     shape: "osc",
                     lifespan: 0,
                     outlineFn: () => false, // maps to osc direction param
-                    expantionFn: () => fract(time), // maps to osc offset
+                    featherFn: () => fract(time), // maps to osc offset
                     sizeFn: () => [sin(time).add(1), sin(time).add(1)],
                     directionFn: () => [0, 0],
                 },
@@ -191,7 +191,7 @@ const roomData = {
                     shape: "osc",
                     lifespan: 0,
                     outlineFn: () => true, // maps to osc direction param
-                    expantionFn: () => 0, // maps to osc offset
+                    featherFn: () => 0, // maps to osc offset
                     sizeFn: ({ speed }) => [
                         float(speed).mul(20),
                         float(speed).mul(100),
@@ -243,7 +243,7 @@ const roomData = {
                 draw: {
                     shape: "circle",
                     lifespan: 2,
-                    expantionFn: () => 0.05,
+                    featherFn: () => 0.05,
                     directionFn: ({ idx, lifePct }) => [
                         hash(int(idx).add(lifePct))
                             .add(sin(time).mul(2))
@@ -269,7 +269,7 @@ const roomData = {
                 audioFilter: { band: "mid-high", threshold: 0.1 },
                 draw: {
                     shape: "square",
-                    expantionFn: () => 0.15,
+                    featherFn: () => 0.15,
                     lifespan: 0,
                     directionFn: ({ idx, lifePct }) => [
                         hash(int(idx).sub(1)).add(sin(time)).div(-2),
@@ -326,7 +326,7 @@ const roomData = {
                 audioFilter: { band: "mid-low", threshold: 0.5 },
                 draw: {
                     shape: "box",
-                    expantionFn: ({ idx }) => float(idx).mul(0.01),
+                    featherFn: ({ idx }) => float(idx).mul(0.01),
                     lifespan: 0,
                     directionFn: ({ idx, lifePct }) => [
                         atan(idx),
@@ -353,7 +353,7 @@ const roomData = {
                 audioFilter: { band: "mid-high", threshold: 0.05 },
                 draw: {
                     shape: "circle",
-                    expantionFn: ({ idx }) => float(idx).mul(0.005),
+                    featherFn: ({ idx }) => float(idx).mul(0.005),
                     lifespan: 0,
                     directionFn: ({ idx, lifePct }) => [
                         cos(idx),

@@ -10,15 +10,15 @@ const circle = /*@__PURE__*/ Fn(
 );
 
 const drawCircle = /*@__PURE__*/ Fn(
-    ([p, b = vec2(0.2), expantion = 0.001, outline = false]) => {
+    ([p, b = vec2(0.2), feather = 0.001, outline = false]) => {
         const d = circle({ p, b });
         const domain = select(outline, abs(d), d);
-        return vec3(smoothstep(0, expantion, domain).oneMinus());
+        return vec3(smoothstep(0, feather, domain).oneMinus());
     },
     {
         p: "vec2",
         b: "vec2",
-        expantion: "float",
+        feather: "float",
         outline: "bool",
         return: "vec3",
     },
@@ -29,7 +29,7 @@ const renderCircle = /*@__PURE__*/ Fn(
         p,
         b = vec2(0.5),
         outline = false,
-        expantion = 0.001,
+        feather = 0.001,
         echoAmt = 0.0,
         echoStrength = 0.0,
         echoFreq = 1.0,
@@ -39,7 +39,7 @@ const renderCircle = /*@__PURE__*/ Fn(
         return drawSDF({
             d,
             outline,
-            expantion,
+            feather,
             echoAmt,
             echoStrength,
             echoFreq,
@@ -50,7 +50,7 @@ const renderCircle = /*@__PURE__*/ Fn(
         p: "vec2",
         b: "vec2",
         outline: "bool",
-        expantion: "float",
+        feather: "float",
         echoAmt: "float",
         echoStrength: "float",
         echoFreq: "float",

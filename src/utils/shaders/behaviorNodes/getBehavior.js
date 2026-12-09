@@ -85,7 +85,7 @@ const getBehavior = (tipe, offsetFn) => {
                     );
                 },
             );
-        case "expantion":
+        case "feather":
             if (!offsetFn) {
                 console.log(
                     `invalid function provided for ${tipe}, using default`,

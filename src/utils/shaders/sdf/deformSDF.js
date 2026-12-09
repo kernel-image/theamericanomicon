@@ -20,7 +20,7 @@ const drawDeformedSDF = ({
     drawFn,
     distortionFn,
     maxDisp,
-    expantion,
+    feather,
     outline,
     speed,
     echoAmt,
@@ -31,7 +31,7 @@ const drawDeformedSDF = ({
     //omitting echoMinD default here since it causes interesting artifacts
     return drawSDF({
         d,
-        expantion,
+        feather,
         outline,
         echoAmt,
         echoStrength,

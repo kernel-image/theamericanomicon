@@ -47,7 +47,7 @@ const particleShader = Fn(
         const echoFreq = drawOptions.echoFreq;
         const distortionFn = drawOptions.distortionFn;
 
-        const compFG = (p, b, expantion, outline, idx, speed, color) => {
+        const compFG = (p, b, feather, outline, idx, speed, color) => {
             const value =
                 maxDisp != 0
                     ? drawDeformedSDF({
@@ -57,7 +57,7 @@ const particleShader = Fn(
                           drawFn,
                           distortionFn,
                           maxDisp,
-                          expantion,
+                          feather,
                           outline,
                           speed,
                           echoAmt,
@@ -67,7 +67,7 @@ const particleShader = Fn(
                     : drawFn({
                           p,
                           b,
-                          expantion,
+                          feather,
                           outline,
                           echoAmt,
                           echoStrength,
@@ -118,7 +118,7 @@ const particleShader = Fn(
                         wrap,
                     });
                     const size = sizeFn({ idx: i, lifePct: 1, speed });
-                    const expantion = drawOptions.expantionFn({
+                    const feather = drawOptions.featherFn({
                         idx: i,
                         lifePct: 1,
                         speed,
@@ -141,7 +141,7 @@ const particleShader = Fn(
                               speed,
                           })
                         : (drawOptions.fgColor ?? vec3(compMode.oneMinus()));
-                    compFG(bend, size, expantion, outline, i, speed, color);
+                    compFG(bend, size, feather, outline, i, speed, color);
                 },
             ).ElseIf(
                 age
@@ -162,7 +162,7 @@ const particleShader = Fn(
                         wrap,
                     });
                     const size = sizeFn({ idx: i, lifePct, speed });
-                    const expantion = drawOptions.expantionFn({
+                    const feather = drawOptions.featherFn({
                         idx: i,
                         lifePct,
                         speed,
@@ -182,7 +182,7 @@ const particleShader = Fn(
                               speed,
                           })
                         : (drawOptions.fgColor ?? vec3(compMode.oneMinus()));
-                    compFG(bend, size, expantion, outline, i, speed, color);
+                    compFG(bend, size, feather, outline, i, speed, color);
                 },
             );
         });
@@ -201,7 +201,7 @@ const getPartiShaders = (bands) => {
             directionFn: getBehavior("direction", band.draw.directionFn),
             drawFn: getDrawFn(band.draw.shape, band.draw.maxDisp),
             drawOptions: {
-                expantionFn: getBehavior("expantion", band.draw.expantionFn),
+                featherFn: getBehavior("feather", band.draw.featherFn),
                 outlineFn: getBehavior("outline", band.draw.outlineFn),
                 bendFn: getBehavior("bend", band.draw.bendFn),
                 distortionFn: getBehavior("distortion", band.draw.distortionFn),
