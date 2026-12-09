@@ -1,0 +1,24 @@
+{
+    "name": "theamericanomicon",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "devDependencies": {
+        "eslint": "^10.14.0",
+        "prettier": "^3.9.10",
+        "vite": "^8.3.6"
+    },
+    "dependencies": {
+        "motion": "^14.12.0",
+        "three": "^0.187.0"
+    }
+}
