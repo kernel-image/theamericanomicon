@@ -29,24 +29,6 @@ const roomData = {
             abyss2: "abyss",
         },
         layers: [
-            /*
-            {
-                audioFilter: {band:"none"},
-                draw: {
-                    shape: "circle", 
-                    lifespan: -1,
-                    directionFn: () => [-1, 0],
-                    posOffsetFn: () => [0.2, 0.5],
-                    sizeFn: () => [0.1/2.5, 0.1],
-                    featherFn: () => 0.075
-                },
-                data: {
-                    memory: 6,
-                    initialCount:6,
-                    initialEnergy:0.1,
-                },
-            },
-            */
             {
                 audioFilter: {
                     band: "mid-low",
@@ -56,15 +38,12 @@ const roomData = {
                 draw: {
                     shape: "circle",
                     lifespan: 3.3,
-                    directionFn: ({ idx, speed }) => [
-                        0,
-                        float(-1).mul(speed ?? 1),
-                    ],
+                    directionFn: ({ speed }) => [0, float(-1).mul(speed ?? 1)],
                     posOffsetFn: () => [0.0, 0.5, 1, 1],
                     sizeFn: ({ speed }) => [float(0.08).mul(speed), 0.01],
                     featherFn: ({ speed, lifePct }) =>
                         float(speed).add(lifePct).mul(0.16),
-                    fgColorFn: ({ p, idx, lifePct, speed }) =>
+                    fgColorFn: ({ p, idx, lifePct }) =>
                         vec3(
                             p.y.add(float(lifePct).oneMinus()).mul(p.x),
                             idx.div(16),
@@ -90,7 +69,7 @@ const roomData = {
                     lifespan: -1,
                     outlineFn: () => false, // maps to osc direction param
                     featherFn: () => 0, // maps to osc offset
-                    sizeFn: ({ speed }) => [3, 3],
+                    sizeFn: ({}) => [3, 3],
                     directionFn: () => [0, 0],
                     bendFn: ({ speed }) => float(speed).mul(-100),
                 },
@@ -122,9 +101,9 @@ const roomData = {
                     featherFn: ({ idx }) => float(idx).mul(0.005),
                     outlineFn: ({ idx }) => int(idx).mod(2).equal(1),
                     lifespan: 0,
-                    directionFn: ({ idx, lifePct }) => [0, 1],
+                    directionFn: ({}) => [0, 1],
                     posOffsetFn: () => [0.0, 0.25],
-                    sizeFn: ({ idx, lifePct }) => [
+                    sizeFn: ({ idx }) => [
                         float(1)
                             .add(sin(float(idx).mul(0.5)))
                             .mul(0.03),
@@ -137,7 +116,7 @@ const roomData = {
                             p.x.mul(0.666),
                             0,
                         ),
-                    fgColorFn: ({ p, idx, lifePct, speed }) =>
+                    fgColorFn: ({ p, speed }) =>
                         vec3(
                             float(speed).div(p.x),
                             0,
@@ -328,12 +307,9 @@ const roomData = {
                     shape: "box",
                     featherFn: ({ idx }) => float(idx).mul(0.01),
                     lifespan: 0,
-                    directionFn: ({ idx, lifePct }) => [
-                        atan(idx),
-                        atan(pow2(idx)),
-                    ],
+                    directionFn: ({ idx }) => [atan(idx), atan(pow2(idx))],
                     posOffsetFn: () => [time.mul(0.333), time.mul(0.667)],
-                    sizeFn: ({ idx, lifePct }) => [0.01, 0.05],
+                    sizeFn: ({}) => [0.01, 0.05],
                     maxDisp: 0.2,
                     distortionFn: ({ p, k }) =>
                         sin(p.x.mul(k).mul(time.mod(19)))
@@ -341,7 +317,6 @@ const roomData = {
                             .mul(0.11),
                     fgColor: color(0x991111),
                     bgColor: color(0x0000000),
-                    // compMode: 1
                 },
                 data: {
                     memory: 8,
@@ -355,12 +330,12 @@ const roomData = {
                     shape: "circle",
                     featherFn: ({ idx }) => float(idx).mul(0.005),
                     lifespan: 0,
-                    directionFn: ({ idx, lifePct }) => [
+                    directionFn: ({ idx }) => [
                         cos(idx),
                         sin(pow2(idx)).negate(),
                     ],
                     posOffsetFn: () => [time.mul(0.025), time.mul(0.00075)],
-                    sizeFn: ({ idx, lifePct }) => [
+                    sizeFn: ({ idx }) => [
                         sin(idx).mul(0.12),
                         sin(idx).mul(0.2),
                     ],
@@ -373,7 +348,6 @@ const roomData = {
                         ),
                     fgColor: color(0x111199),
                     bgColor: color(0x000000),
-                    // compMode: 1
                 },
                 data: {
                     memory: 12,

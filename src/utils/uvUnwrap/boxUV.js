@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { buffer } from "three/tsl";
 
 // Source - https://stackoverflow.com/a/54438304
 // Posted by Alex Khoroshylov

@@ -7,11 +7,8 @@ import {
     If,
     float,
     uniform,
-    max,
-    min,
     mix,
     select,
-    abs,
     luminance,
 } from "three/tsl";
 import { getBehavior } from "../behaviorNodes/getBehavior.js";

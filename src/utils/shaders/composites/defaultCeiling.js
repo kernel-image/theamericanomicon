@@ -1,13 +1,4 @@
-import {
-    Fn,
-    color,
-    smoothstep,
-    mix,
-    mx_noise_float,
-    uv,
-    vec2,
-    vec3,
-} from "three/tsl";
+import { Fn, color, mx_noise_float, uv, vec2 } from "three/tsl";
 import { drawCircle } from "../sdf/sdf-circle";
 
 const unlitMetal = /*@__PURE__*/ Fn(() => {

@@ -1,4 +1,4 @@
-import { Fn, abs, max, smoothstep, float, vec2, sqrt } from "three/tsl";
+import { Fn, abs, max, smoothstep, float } from "three/tsl";
 import { drawSDF } from "./drawSdf";
 import { SDF_CENTER } from "./center";
 

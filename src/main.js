@@ -1,5 +1,4 @@
 import "./style.css";
-import * as THREE from "three/webgpu";
 import { initScene } from "./sceneLoader";
 import { initFade } from "./utils/fadeInOut";
 import { stateMan } from "./state";

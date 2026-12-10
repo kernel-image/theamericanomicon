@@ -1,6 +1,6 @@
 import { MeshBasicNodeMaterial } from "three/webgpu";
 import { oscShader } from "../../utils/shaders/generators/oscillator";
-import { mix, color, time } from "three/tsl";
+import { time } from "three/tsl";
 
 const getOscMat = () => {
     const mat = new MeshBasicNodeMaterial();
