@@ -1,9 +1,8 @@
 import { animate, arc } from "motion";
 import { getCamera, getPortals } from "./sceneLoader";
 import { getCamTarget } from "./utils/camControl";
-import * as THREE from "three";
 
-function animateCam2Portal(portalID, duration = 1) {
+function animateCam2Portal(portalID) {
     const target = getPortalPosition(portalID);
     const cam = getCamera();
     const camTarget = getCamTarget();
@@ -24,7 +23,7 @@ function getPortalPosition(key) {
     return portal.geometry.boundingSphere.center;
 }
 
-function resetPosition(duration = 1) {
+function resetPosition() {
     const cam = getCamera();
     const target = getCamTarget();
     animate(target, { x: 0, y: 0, z: 0.01 }, { duration: 0.01 });

@@ -9,12 +9,11 @@ const initEnterButton = () => {
     enterButton.innerText = "invoke the americanomicon";
     enterButton.onclick = handleClick;
     enterButton.zIndex = "101";
-    const div = document.querySelector("div");
+    const div = document.querySelector(".overlay");
     div.appendChild(enterButton);
 };
 
 const handleClick = () => {
-    console.log("manifest doom");
     enterButton.style.visibility = "hidden";
     startScene();
     showMuteButton();

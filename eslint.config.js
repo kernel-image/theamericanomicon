@@ -20,6 +20,9 @@ export default [
                 Audio: "readonly",
                 AudioContext: "readonly",
                 DOMParser: "readonly",
+                ResizeObserver: "readonly",
+                requestAnimationFrame: "readonly",
+                cancelAnimationFrame: "readonly"
             },
         },
         rules: {
