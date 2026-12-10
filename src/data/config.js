@@ -278,7 +278,7 @@ const roomData = {
     5: {
         audio: "",
         materials: {
-            walls: "simplebox",
+            walls: "simpleBoxes",
             floor: "dirt",
             ceiling: "ceiling",
             gate: "metal",

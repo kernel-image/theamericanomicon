@@ -3,7 +3,7 @@ import { applyCylindricalUVs } from "../utils/uvUnwrap/cylindarUV";
 import * as BufferGeometryUtils from "three/addons/utils/BufferGeometryUtils.js";
 import { boxUV } from "../utils/uvUnwrap/boxUV";
 
-const wallRes = 1; //set high if using displacement shaders
+const wallRes = 1; //set high (~512) if using displacement shaders
 const roomScale = 2;
 const portalHeight = 1.5;
 const portalThickness = 0.1;
@@ -49,6 +49,7 @@ function createBeam(height = 3, thickness = 0.3, axis = "y") {
  */
 
 function buildWallGeo() {
+    console.log(`room resolution ${wallRes}`);
     //make planes
     const wallLeft = createPlane(roomScale, wallRes, "x");
     const wallRight = wallLeft.clone();
