@@ -1,5 +1,5 @@
 import { MeshBasicNodeMaterial } from "three/webgpu";
-import { mix, color, time, mod, sin, cos, vec2 } from "three/tsl";
+import { time, vec2 } from "three/tsl";
 import { noiseShader } from "../../utils/shaders/generators/noise";
 
 const getNoiseMat = () => {

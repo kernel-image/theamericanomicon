@@ -1,5 +1,4 @@
-import * as THREE from "three";
-import { Fn, uv, smoothstep, vec3, vec2, length, abs, select } from "three/tsl";
+import { Fn, smoothstep, vec3, vec2, length, abs, select } from "three/tsl";
 import { drawSDF } from "./drawSdf";
 
 const circle = /*@__PURE__*/ Fn(

@@ -8,7 +8,6 @@ import {
     length,
     smoothstep,
     select,
-    float,
 } from "three/tsl";
 import { drawSDF } from "./drawSdf";
 

@@ -1,8 +1,5 @@
 import * as THREE from "three/webgpu";
-import {
-    ceilingAlbedo,
-    ceilingRingLight,
-} from "@/utils/shaders/composites/defaultCeiling";
+import { ceilingAlbedo } from "@/utils/shaders/composites/defaultCeiling";
 
 const ceilingMat = (() => {
     const mat = new THREE.MeshBasicNodeMaterial();

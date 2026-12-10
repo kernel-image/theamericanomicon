@@ -7,11 +7,8 @@ import {
     If,
     float,
     uniform,
-    max,
-    min,
     mix,
     select,
-    abs,
     luminance,
 } from "three/tsl";
 import { getBehavior } from "../behaviorNodes/getBehavior.js";
@@ -223,9 +220,6 @@ const getPartiShaders = (bands) => {
 };
 
 const getDrawFn = (key, pureSDF = false) => {
-    console.log(
-        `fetching ${key} draw fn in pure form: ${pureSDF ? true : false}`,
-    );
     switch (key) {
         case "noise":
             return drawNoise;

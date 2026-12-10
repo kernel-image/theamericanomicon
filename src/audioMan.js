@@ -11,10 +11,9 @@ const resumeAudioCtx = () => {
     if (audioCtx.state === "suspended") {
         audioCtx.resume();
     }
-}
+};
 
 const initAudio = () => {
-
     const initStream = (ctx, element, url) => {
         element.crossOrigin = "anonymous";
         element.loop = false;
@@ -169,5 +168,5 @@ export {
     freqData,
     getElapsedTime,
     cancelAudioTrackProgressCapture,
-    resumeAudioCtx
+    resumeAudioCtx,
 };
