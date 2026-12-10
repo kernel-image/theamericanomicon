@@ -3,8 +3,8 @@ import { renderBox } from "../sdf/sdf-box";
 
 const abyss = Fn(
     ({
-        colorA = vec3(.00666, 0, 0),
-        colorB = vec3(0, 0, .00333),
+        colorA = vec3(0.00666, 0, 0),
+        colorB = vec3(0, 0, 0.00333),
         speed = 0.16,
         timeOffset = 0,
     }) => {
@@ -20,7 +20,7 @@ const abyss = Fn(
             echoMinD: -99.0,
         });
         return mix(
-            vec3(.5,0,.5),
+            vec3(0.5, 0, 0.5),
             mix(colorA, colorB, cos(p.x.mul(6.28)).mul(0.5).add(0.5)),
             box,
         );

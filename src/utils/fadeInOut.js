@@ -1,7 +1,6 @@
 const overlay = document.createElement("div");
 const viewport = document.querySelector("#app");
 
-
 function initFade() {
     overlay.className = "overlay";
     viewport.appendChild(overlay);

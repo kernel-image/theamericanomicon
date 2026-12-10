@@ -26,11 +26,11 @@ function scheduleResize() {
 }
 
 function resizeRenderer() {
-    const {width, height} = viewport.getBoundingClientRect();
+    const { width, height } = viewport.getBoundingClientRect();
     const camera = getCamera();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(width, height, false);//updateStyle=false
-    camera.aspect = width/height;
+    renderer.setSize(width, height, false); //updateStyle=false
+    camera.aspect = width / height;
     camera.updateProjectionMatrix();
     /*
     const overlay = document.querySelector(".overlay");

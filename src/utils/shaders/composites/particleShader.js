@@ -223,7 +223,6 @@ const getPartiShaders = (bands) => {
 };
 
 const getDrawFn = (key, pureSDF = false) => {
-
     switch (key) {
         case "noise":
             return drawNoise;

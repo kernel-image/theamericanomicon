@@ -1,8 +1,6 @@
-
 const _pointObservers = [];
 
 const pointerObserver = (domEl) => {
-    
     const activePointers = new Set();
     let gesture = null;
     let _domEl = null;
@@ -10,14 +8,13 @@ const pointerObserver = (domEl) => {
     const moveDelegate = [];
 
     function init(domEl) {
-
         if (domEl && !_domEl) {
             domEl.addEventListener("pointerdown", handlePointerDown);
             domEl.addEventListener("pointermove", handlePointerMove);
             domEl.addEventListener("pointerup", handlePointerUp);
             domEl.addEventListener("pointercancel", handleCancel);
             _domEl = domEl;
-        }else{
+        } else {
             throw new Error(`point observer initialization failed!
                 domEl: ${domEl}), _domEl: ${_domEl}`);
         }
@@ -32,7 +29,7 @@ const pointerObserver = (domEl) => {
             _domEl = null;
         }
     }
-    
+
     // maximum time (ms) pointer down to be considered tap
     const tapGestureTimeout = 500;
 
@@ -49,11 +46,7 @@ const pointerObserver = (domEl) => {
 
         // second finger cancels tap candidate, preventing
         // multi-touch gestures from activating a portal.
-        if (
-            activePointers.size > 1 ||
-            !event.isPrimary ||
-            invalidMouseButton
-        ) {
+        if (activePointers.size > 1 || !event.isPrimary || invalidMouseButton) {
             gesture = null;
             return;
         }
@@ -65,7 +58,7 @@ const pointerObserver = (domEl) => {
             startedAt: window.performance.now(),
             dragged: false,
         };
-    };
+    }
 
     function handlePointerMove(event) {
         if (!gesture || event.pointerId !== gesture.id) return;
@@ -81,7 +74,7 @@ const pointerObserver = (domEl) => {
             gesture.dragged = true;
         }
         broadcastMove(event);
-    };
+    }
 
     function handlePointerUp(event) {
         activePointers.delete(event.pointerId);
@@ -96,8 +89,7 @@ const pointerObserver = (domEl) => {
             event.clientY - finishedGesture.startY,
         );
 
-        const duration =
-            window.performance.now() - finishedGesture.startedAt;
+        const duration = window.performance.now() - finishedGesture.startedAt;
 
         const isTap =
             !finishedGesture.dragged &&
@@ -106,7 +98,7 @@ const pointerObserver = (domEl) => {
 
         if (!isTap) return;
         broadcastTap(event);
-    };
+    }
 
     function handleCancel(event) {
         activePointers.delete(event.pointerId);
@@ -114,21 +106,21 @@ const pointerObserver = (domEl) => {
         if (gesture?.id === event.pointerId) {
             gesture = null;
         }
-    };
+    }
 
     const subscribeToTap = (callback) => {
         subscribe(tapDelegate, callback);
-    }
+    };
     const unsubscribeToTap = (callback) => {
         unsubscribe(tapDelegate, callback);
-    }
+    };
 
     const subscribeToMove = (callback) => {
         subscribe(moveDelegate, callback);
-    }
+    };
     const unsubscribeToMove = (callback) => {
         unsubscribe(moveDelegate, callback);
-    }
+    };
 
     const subscribe = (delegate, callback) => {
         if (delegate.indexOf(callback === -1)) {
@@ -140,31 +132,31 @@ const pointerObserver = (domEl) => {
         if (delegate.indexOf(callback > -1)) {
             delegate.splice(delegate.indexOf(callback), 1);
         }
-    }
+    };
     const broadcastTap = (event) => {
         tapDelegate.forEach((x) => x(event));
-    }
+    };
 
     const broadcastMove = (event) => {
         moveDelegate.forEach((x) => x(event));
-    }
+    };
 
     const getEl = () => {
         return _domEl;
-    }
+    };
 
     init(domEl);
 
     return {
-        "publicMethods":{
+        publicMethods: {
             subscribeToTap,
             unsubscribeToTap,
             subscribeToMove,
             unsubscribeToMove,
         },
         cleanup,
-        getEl
-    }
+        getEl,
+    };
 };
 
 const getPointObserver = (domEl) => {
@@ -173,10 +165,10 @@ const getPointObserver = (domEl) => {
             return _pointObservers[observer].publicMethods;
         }
     }
-    const newObserver = pointerObserver(domEl)
+    const newObserver = pointerObserver(domEl);
     _pointObservers.push(newObserver);
     return newObserver.publicMethods;
-}
+};
 
 const removePointObserver = (domEl) => {
     for (var observer in _pointObservers) {
@@ -185,6 +177,6 @@ const removePointObserver = (domEl) => {
             _pointObservers.splice(observer, 1);
         }
     }
-}
+};
 
 export { getPointObserver, removePointObserver };

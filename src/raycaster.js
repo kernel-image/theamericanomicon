@@ -16,7 +16,7 @@ const raycastMan = () => {
         return setTimeout(resetCooldown, 300);
     };
 
-    const handlePointerMove =(event) => {
+    const handlePointerMove = (event) => {
         if (!isCooling) {
             cooldownId = cooldown();
             updatePointer(event.clientX, event.clientY);
@@ -40,19 +40,16 @@ const raycastMan = () => {
 
     function updatePointer(x, y) {
         const rect = canvas.getBoundingClientRect();
-        pointer.x =
-            ((x - rect.left) / rect.width) * 2 - 1;
+        pointer.x = ((x - rect.left) / rect.width) * 2 - 1;
 
-        pointer.y =
-            -((y - rect.top) / rect.height) * 2 + 1;
-
+        pointer.y = -((y - rect.top) / rect.height) * 2 + 1;
     }
 
     function checkIntersect(meshArray, callback) {
         raycaster.setFromCamera(pointer, getCamera());
         const intersects = raycaster.intersectObjects(meshArray);
         if (intersects.length > 0) {
-            intersects.sort((a,b) => a.distance - b.distance)
+            intersects.sort((a, b) => a.distance - b.distance);
             callback(intersects[0].object);
             return true;
         }
@@ -65,7 +62,7 @@ const raycastMan = () => {
         setSelectedPortal(mesh.name);
     }
 
-    function subscribeToPoint () {
+    function subscribeToPoint() {
         if (pointObserver) {
             pointObserver.subscribeToTap(handleTap);
             pointObserver.subscribeToMove(handlePointerMove);
@@ -77,7 +74,6 @@ const raycastMan = () => {
     }
 
     subscribeToPoint();
-    
 };
 
 export { raycastMan };

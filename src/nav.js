@@ -6,7 +6,7 @@ import {
     cancelAudioTrackProgressCapture,
     fadeOutAudio,
     startSceneAudio,
-    resumeAudioCtx
+    resumeAudioCtx,
 } from "./audioMan";
 import { compileShaders, startRenderLoop, stopRenderLoop } from "./renderer";
 

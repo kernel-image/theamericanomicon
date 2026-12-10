@@ -76,11 +76,11 @@ button {
     justify-content: center;
     position: absolute;
     inset: 0;
-    background-color: rgba(0, 0, 0, 1.0);
-    opacity:1;
+    background-color: rgba(0, 0, 0, 1);
+    opacity: 1;
     transition: background-color 1s ease-in-out;
-    pointer-events:auto;
-    z-index:100;
+    pointer-events: auto;
+    z-index: 100;
 }
 
 .enter {

@@ -29,12 +29,12 @@ Click button to satisfy the browser's autoplay policy, unlocking audio and enter
 
 ### Scripts
 
-| Script | Purpose |
-| --- | --- |
-| `npm run dev` | Vite dev server with HMR |
-| `npm run build` | production build to `dist/` |
-| `npm run preview` | serve the production build locally |
-| `npm run lint` / `lint:fix` | ESLint check / autofix |
+| Script                            | Purpose                               |
+| --------------------------------- | ------------------------------------- |
+| `npm run dev`                     | Vite dev server with HMR              |
+| `npm run build`                   | production build to `dist/`           |
+| `npm run preview`                 | serve the production build locally    |
+| `npm run lint` / `lint:fix`       | ESLint check / autofix                |
 | `npm run format` / `format:check` | Prettier write / check (4-space tabs) |
 
 ### Adding or editing a room
@@ -113,7 +113,7 @@ Rooms may optionally extend this with `geo` / `lights` keys (reserved; currently
 
 ## License
 
-**MIT** —  A `LICENSE` file is included; Note that the code license does **not** cover audio/visual assets
+**MIT** — A `LICENSE` file is included; Note that the code license does **not** cover audio/visual assets
 
 ## Acknowledgements
 
