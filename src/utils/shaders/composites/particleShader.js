@@ -223,9 +223,7 @@ const getPartiShaders = (bands) => {
 };
 
 const getDrawFn = (key, pureSDF = false) => {
-    console.log(
-        `fetching ${key} draw fn in pure form: ${pureSDF ? true : false}`,
-    );
+
     switch (key) {
         case "noise":
             return drawNoise;

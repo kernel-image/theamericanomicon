@@ -14,16 +14,15 @@ import {
 
 const getBehavior = (tipe, offsetFn) => {
     if (!tipe.trim()) {
-        console.log("please specifiy behavior type");
+        console.log("please specifiy requested behavior type");
     }
 
     switch (tipe) {
         case "layout":
             if (!offsetFn) {
-                console.log(
-                    `invalid function provided for ${tipe}, using default`,
-                );
-                return Fn(({ idx, maxShapes }) => {
+                // console.log(`${tipe}: using default`);
+
+                return Fn(({}) => {
                     return vec2(0);
                 });
             }
@@ -38,9 +37,8 @@ const getBehavior = (tipe, offsetFn) => {
             );
         case "color":
             if (!offsetFn) {
-                console.log(
-                    `invalid function provided for ${tipe}, using default`,
-                );
+                // console.log(`${tipe}: using default`);
+
                 return undefined;
             }
             return Fn(({ p, idx, lifePct, speed }) => {
@@ -49,9 +47,8 @@ const getBehavior = (tipe, offsetFn) => {
         case "size":
         case "direction":
             if (!offsetFn) {
-                console.log(
-                    `invalid function provided for ${tipe}, using default`,
-                );
+                // console.log(`${tipe}: using default`);
+
                 return Fn(({}) => {
                     return vec2(0);
                 });
@@ -87,9 +84,8 @@ const getBehavior = (tipe, offsetFn) => {
             );
         case "feather":
             if (!offsetFn) {
-                console.log(
-                    `invalid function provided for ${tipe}, using default`,
-                );
+                // console.log(`${tipe}: using default`);
+
                 return Fn(({}) => {
                     return float(0.001);
                 });
@@ -99,10 +95,9 @@ const getBehavior = (tipe, offsetFn) => {
             });
         case "outline":
             if (!offsetFn) {
-                console.log(
-                    `invalid function provided for ${tipe}, using default`,
-                );
-                return Fn(({ idx, lifePct }) => {
+                // console.log(`${tipe}: using default`);
+
+                return Fn(({}) => {
                     return bool(false);
                 });
             }
@@ -111,9 +106,8 @@ const getBehavior = (tipe, offsetFn) => {
             });
         case "distortion":
             if (!offsetFn) {
-                console.log(
-                    `invalid function provided for ${tipe}, using default`,
-                );
+                // console.log(`${tipe}: using default`);
+
                 return Fn(({ p }) => {
                     return mx_noise_float(p);
                 });
@@ -123,9 +117,8 @@ const getBehavior = (tipe, offsetFn) => {
             });
         case "bend":
             if (!offsetFn) {
-                console.log(
-                    `invalid function provided for ${tipe}, using default`,
-                );
+                // console.log(`${tipe}: using default`);
+
                 return Fn(({ st }) => {
                     return st;
                 });
