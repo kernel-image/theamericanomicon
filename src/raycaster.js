@@ -1,52 +1,59 @@
 import * as THREE from "three";
 import { getCamera, getPortals } from "./sceneLoader";
 import { setSelectedPortal, attemptNav } from "./nav";
+import { getPointObserver } from "./utils/pointerObserver";
 
 const raycastMan = () => {
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    const canvas = document.querySelector("canvas");
+    const pointObserver = getPointObserver(canvas);
     let isCooling = false;
+    let cooldownId;
+
     const cooldown = () => {
         isCooling = true;
-        setTimeout(resetCooldown, 300);
+        return setTimeout(resetCooldown, 300);
     };
-    let cooldownId;
-    // console.log('hello raycaster');
 
-    window.addEventListener("pointermove", (event) => {
-        updatePointer(event.clientX, event.clientY);
+    const handlePointerMove =(event) => {
         if (!isCooling) {
             cooldownId = cooldown();
+            updatePointer(event.clientX, event.clientY);
             checkIntersect(getPortals(), handleIntersect);
         }
-        //console.log(`moving pointer: (${pointer.x}, ${pointer.y})`);
-    });
+    };
 
-    window.addEventListener("click", (event) => {
+    const handleTap = (event) => {
         if (isCooling) {
             clearTimeout(cooldownId);
             isCooling = false;
         }
+        updatePointer(event.clientX, event.clientY);
         checkIntersect(getPortals(), handleIntersect);
         attemptNav();
-    });
+    };
 
     function resetCooldown() {
         isCooling = false;
     }
 
     function updatePointer(x, y) {
-        pointer.x = (x / window.innerWidth) * 2 - 1;
-        pointer.y = (y / window.innerHeight) * -2 + 1;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x =
+            ((x - rect.left) / rect.width) * 2 - 1;
+
+        pointer.y =
+            -((y - rect.top) / rect.height) * 2 + 1;
+
     }
 
     function checkIntersect(meshArray, callback) {
         raycaster.setFromCamera(pointer, getCamera());
         const intersects = raycaster.intersectObjects(meshArray);
         if (intersects.length > 0) {
-            for (var i in intersects) {
-                callback(intersects[i].object);
-            }
+            intersects.sort((a,b) => a.distance - b.distance)
+            callback(intersects[0].object);
             return true;
         }
         setSelectedPortal(null);
@@ -57,6 +64,20 @@ const raycastMan = () => {
         //console.log(`intersecting ${mesh.name}`);
         setSelectedPortal(mesh.name);
     }
+
+    function subscribeToPoint () {
+        if (pointObserver) {
+            pointObserver.subscribeToTap(handleTap);
+            pointObserver.subscribeToMove(handlePointerMove);
+            return true;
+        } else {
+            console.log("pointObserver not accessible to raycaster");
+            return false;
+        }
+    }
+
+    subscribeToPoint();
+    
 };
 
 export { raycastMan };

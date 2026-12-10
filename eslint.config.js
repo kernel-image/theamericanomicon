@@ -22,7 +22,7 @@ export default [
                 DOMParser: "readonly",
                 ResizeObserver: "readonly",
                 requestAnimationFrame: "readonly",
-                cancelAnimationFrame: "readonly"
+                cancelAnimationFrame: "readonly",
             },
         },
         rules: {
