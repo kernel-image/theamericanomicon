@@ -8,7 +8,7 @@ const triangle = /*@_PURE_@*/ Fn(( { p, b, pt=vec2(0.5) } ) =>
     p.y.assign(p.y.add(float(b).div(k)));
     If( p.x.add(k.mul(p.y)).greaterThan(0.0), 
         () => { p.assign(vec2(p.x.sub(k.mul(p.y)),
-            (p.x.mul(-1).mul(k).sub(p.y)).div(2.0)));
+            (p.x.mul(-1).mul(k).sub(p.y))).div(2.0));
         });
     p.x.subAssign(clamp( p.x, b.mul(-2.0), 0.0 ));
     return length(p).mul(sign(p.y)).mul(-1);
