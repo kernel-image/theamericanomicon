@@ -395,7 +395,7 @@ const roomData = {
             abyss1: "a",
             abyss2: "a",
         },
-    }
+    },
 };
 
 const cameraData = {

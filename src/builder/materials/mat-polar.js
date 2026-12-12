@@ -8,4 +8,4 @@ const polarMat = (() => {
     return mat;
 })();
 
-export { polarMat }
+export { polarMat };

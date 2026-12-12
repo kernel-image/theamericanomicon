@@ -11,7 +11,7 @@ import {
     min,
     TWO_PI,
     If,
-    mix
+    mix,
 } from "three/tsl";
 import { box } from "../sdf/sdf-box";
 import { triangle } from "../sdf/sdf-triangle";
@@ -68,6 +68,10 @@ export const polyArrayShader = Fn(
                 }),
             ),
         );
-        return mix(mix(vec3(1,0,0), vec3(0,0,1), out), mix(vec3(0,0,1,), vec3(1,0,0), out), fract(time.mul(0.1)));
+        return mix(
+            mix(vec3(1, 0, 0), vec3(0, 0, 1), out),
+            mix(vec3(0, 0, 1), vec3(1, 0, 0), out),
+            fract(time.mul(0.1)),
+        );
     },
 );
