@@ -20,7 +20,7 @@ const simpleBoxes = (() => {
     // const displacedNormalView = normalize(cross(dFdx(positionView), dFdy(positionView)));
     // const albedo = (squares.x.add(0.15)).mul(remapClamp(displacedNormalView, -1, 1, 0.1, 1));
     mat.emissiveNode = squares;
-    
+
     return mat;
 })();
 
