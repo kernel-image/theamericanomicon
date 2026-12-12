@@ -25,7 +25,15 @@ export const defaultWallShader = Fn(
     ({ maxShapes = 2, size = 0.04, roundness = 0.1, speed = 0.1 }) => {
         const st = fract(uv());
         let out = float(1e6).toVar();
-        const bg = mirrorGrid({ p:st, drawFn: box, s:0.13, aspect:vec2(1, 1), gapPct:0.5, theta:0.6, ppTheta: time.mul(0.5) });
+        const bg = mirrorGrid({
+            p: st.add(vec2(time.mul(0.072), 0)),
+            drawFn: box,
+            s: 0.33,
+            aspect: vec2(1, 1),
+            gapPct: 0.5,
+            theta: 0.6,
+            ppTheta: time.mul(0.5),
+        });
         out.assign(min(out, bg));
         /*
         Loop(maxShapes, ({ i }) => {
@@ -62,7 +70,7 @@ export const defaultWallShader = Fn(
         out.assign(
             smoothstep(
                 0,
-                0.001,
+                0.021,
                 roundCornerSDF({
                     d: out,
                     amt: getRoundessFromNormalizedInput({

@@ -2,8 +2,9 @@ import * as THREE from "three";
 import { applyCylindricalUVs } from "../utils/uvUnwrap/cylindarUV";
 import * as BufferGeometryUtils from "three/addons/utils/BufferGeometryUtils.js";
 import { boxUV } from "../utils/uvUnwrap/boxUV";
+import { flipTriangles } from "../utils/uvUnwrap/flipTriangles";
 
-const wallRes = 1; //set high (~512) if using displacement shaders
+const wallRes = 256; //set high (~512) if using displacement shaders
 const roomScale = 2;
 const portalHeight = 1.5;
 const portalThickness = 0.1;
