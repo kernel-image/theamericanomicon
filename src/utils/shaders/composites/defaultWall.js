@@ -15,6 +15,7 @@ import {
 import { box } from "../sdf/sdf-box";
 import { triangle } from "../sdf/sdf-triangle";
 import { polarArray } from "../generators/polarArray";
+import { mirrorGrid } from "../generators/grid";
 import {
     roundCornerSDF,
     getRoundessFromNormalizedInput,
@@ -24,6 +25,9 @@ export const defaultWallShader = Fn(
     ({ maxShapes = 2, size = 0.04, roundness = 0.1, speed = 0.1 }) => {
         const st = fract(uv());
         let out = float(1e6).toVar();
+        const bg = mirrorGrid({ p:st, drawFn: box, s:0.13, aspect:vec2(1, 1), gapPct:0.5, theta:0.6, ppTheta: time.mul(0.5) });
+        out.assign(min(out, bg));
+        /*
         Loop(maxShapes, ({ i }) => {
             const x = fract(float(i).div(maxShapes).add(time.mul(speed)));
             const pt = vec2(x, 0.5);
@@ -54,6 +58,7 @@ export const defaultWallShader = Fn(
                 out.assign(min(out, d));
             });
         });
+        */
         out.assign(
             smoothstep(
                 0,
