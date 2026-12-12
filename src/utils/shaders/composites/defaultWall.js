@@ -10,7 +10,7 @@ import {
     smoothstep,
     min,
     TWO_PI,
-    If
+    If,
 } from "three/tsl";
 import { box } from "../sdf/sdf-box";
 import { triangle } from "../sdf/sdf-triangle";
@@ -38,10 +38,10 @@ export const defaultWallShader = Fn(
                     n: 8,
                     center: pt,
                     theta,
-                    ppTheta: theta
+                    ppTheta: theta,
                 });
                 out.assign(min(out, d));
-            }).Else( () => {
+            }).Else(() => {
                 const d = polarArray({
                     sdf: box,
                     p: st,
@@ -49,17 +49,25 @@ export const defaultWallShader = Fn(
                     n: 8,
                     center: pt,
                     theta,
-                    ppTheta: theta
+                    ppTheta: theta,
                 });
                 out.assign(min(out, d));
             });
-            
         });
-        out.assign(smoothstep(0, 0.001, 
-            roundCornerSDF({
-                d:out, 
-                amt:getRoundessFromNormalizedInput({input: roundness, size, sides: 3})
-            })));
+        out.assign(
+            smoothstep(
+                0,
+                0.001,
+                roundCornerSDF({
+                    d: out,
+                    amt: getRoundessFromNormalizedInput({
+                        input: roundness,
+                        size,
+                        sides: 3,
+                    }),
+                }),
+            ),
+        );
         return vec3(out.oneMinus());
     },
 );

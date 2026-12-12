@@ -9,17 +9,17 @@ import {
     smoothstep,
     select,
     If,
-    float
+    float,
 } from "three/tsl";
 import { rotateCoords } from "../behaviorNodes/rotation";
 import { drawSDF } from "./drawSdf";
 
 const box = /*@__PURE__@*/ Fn(
-    ({ p, b = vec2(0.5), pt = vec2(0.5), theta = 0.0  }) => {
+    ({ p, b = vec2(0.5), pt = vec2(0.5), theta = 0.0 }) => {
         p = p.sub(pt).toVar();
-        If(float(theta).equal(0).not(), 
-            () => { p.assign(rotateCoords({ p, theta })); }
-        );
+        If(float(theta).equal(0).not(), () => {
+            p.assign(rotateCoords({ p, theta }));
+        });
         p.assign(abs(p).sub(b));
         return length(max(p, 0.0)).add(min(max(p.x, p.y), 0.0));
     },
