@@ -1,4 +1,4 @@
-import * as THREE from "three";
+// import * as THREE from "three";
 
 export function flipTriangles(plane) {
     plane.setIndex([0, 2, 3, 0, 3, 1]);

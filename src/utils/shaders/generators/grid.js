@@ -1,4 +1,4 @@
-import { Fn, vec2, round, select, int, float, If } from "three/tsl";
+import { Fn, vec2, round, select, int, float } from "three/tsl";
 import { rotateCoords } from "../behaviorNodes/rotation";
 
 const mirrorGrid = Fn(
