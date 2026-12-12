@@ -8,15 +8,22 @@ import {
     length,
     smoothstep,
     select,
+    If,
+    float
 } from "three/tsl";
+import { rotateCoords } from "../behaviorNodes/rotation";
 import { drawSDF } from "./drawSdf";
 
 const box = /*@__PURE__@*/ Fn(
-    ({ p = vec2(0.5), b = vec2(0.5), pt = vec2(0.5) }) => {
-        const d = abs(p.sub(pt)).sub(b);
-        return length(max(d, 0.0)).add(min(max(d.x, d.y), 0.0));
+    ({ p, b = vec2(0.5), pt = vec2(0.5), theta = 0.0  }) => {
+        p = p.sub(pt).toVar();
+        If(float(theta).equal(0).not(), 
+            () => { p.assign(rotateCoords({ p, theta })); }
+        );
+        p.assign(abs(p).sub(b));
+        return length(max(p, 0.0)).add(min(max(p.x, p.y), 0.0));
     },
-    { p: "vec2", b: "vec2", pt: "vec2", return: "float" },
+    { p: "vec2", b: "vec2", pt: "vec2", theta: "float", return: "float" },
 );
 
 const drawBox = /*@__PURE__*/ Fn(
