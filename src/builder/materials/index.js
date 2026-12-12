@@ -9,6 +9,7 @@ import { ceilingMat } from "./mat-ceiling";
 import { getOscMat } from "./mat-osc";
 import { getNoiseMat } from "./mat-noise";
 import { abyssMat } from "./mat-abyss";
+import { polarMat } from "./mat-polar";
 
 function matLookup(key) {
     switch (key) {
@@ -41,6 +42,8 @@ function matLookup(key) {
             return getOscMat();
         case "noise":
             return getNoiseMat();
+        case "polar":
+            return polarMat;
         default:
             return matWireframe;
     }

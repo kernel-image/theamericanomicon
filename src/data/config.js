@@ -383,6 +383,19 @@ const roomData = {
             abyss2: "uv",
         },
     },
+    9: {
+        audio: "",
+        materials: {
+            walls: "polar",
+            floor: "wireframe",
+            ceiling: "a",
+            gate: "a",
+            portal1: "a",
+            portal2: "a",
+            abyss1: "a",
+            abyss2: "a",
+        },
+    }
 };
 
 const cameraData = {
