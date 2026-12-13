@@ -13,6 +13,7 @@ import {
     vec2,
     vec3,
     color,
+    TWO_PI,
 } from "three/tsl";
 
 const roomData = {
@@ -396,6 +397,59 @@ const roomData = {
             abyss2: "a",
         },
     },
+    10: {
+        audio: "",
+        materials: {
+            walls: "particle",
+            floor: "dirt",
+            ceiling: "ceiling",
+            gate: "metal",
+            portal1: "brick",
+            portal2: "brick",
+            abyss1: "abyss",
+            abyss2: "abyss",
+        },
+        layers: [
+            {
+                audioFilter: {
+                    band: "none",
+                },
+                draw: {
+                    shape: "triangle",
+                    lifespan: -1,
+                    rotationFn: ({idx}) => time.add(idx),
+                    posOffsetFn: () => [0.666, 0.333, 0, 1],
+                    sizeFn: ({ idx }) => [float(0.01).mul(idx).add(0.04), 0.01],
+                    roundness: 0.3,
+                    // maxDisp: 0.2
+                },
+                data: {
+                    memory: 2,
+                    initialCount: 2,
+                    initialEnergy: 1,
+                },
+            },
+            {
+                audioFilter: {
+                    band: "none",
+                },
+                draw: {
+                    shape: "square",
+                    lifespan: -1,
+                    rotationFn: ({idx}) => time.add(idx),
+                    posOffsetFn: () => [0.333, 0.333, 0, 1],
+                    sizeFn: ({ idx }) => [float(0.01).mul(idx).add(0.04), 0.01],
+                    roundness: 0.1,
+                    maxDisp: 0.2
+                },
+                data: {
+                    memory: 2,
+                    initialCount: 2,
+                    initialEnergy: 1,
+                },
+            },
+        ]
+    }
 };
 
 const cameraData = {
