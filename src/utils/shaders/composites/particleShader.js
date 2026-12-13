@@ -10,7 +10,6 @@ import {
     mix,
     select,
     luminance,
-    debug,
 } from "three/tsl";
 import { getBehavior } from "../behaviorNodes/getBehavior.js";
 import { getPartiSystem } from "../../../sceneLoader";

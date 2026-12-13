@@ -13,7 +13,6 @@ import {
     vec2,
     vec3,
     color,
-    TWO_PI,
 } from "three/tsl";
 
 const roomData = {
