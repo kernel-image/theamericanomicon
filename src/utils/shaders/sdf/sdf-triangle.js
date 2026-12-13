@@ -1,5 +1,7 @@
 import { Fn, abs, length, sign, If, sqrt, float, clamp, vec2 } from "three/tsl";
 import { rotateCoords } from "../behaviorNodes/rotation";
+import { getRoundessFromNormalizedInput } from "../behaviorNodes/roundCorners";
+import { drawSDF } from "./drawSdf";
 
 const triangle = /*@_PURE_@*/ Fn(
     ({ p, b, pt = vec2(0.5), theta = 0.0 }) => {
@@ -27,4 +29,48 @@ const triangle = /*@_PURE_@*/ Fn(
     },
 );
 
-export { triangle };
+const renderTriangle = /*@__PURE__*/ Fn(
+    ({
+        p,
+        b = vec2(0.5),
+        outline = false,
+        feather = 0.001,
+        echoAmt = 0.0,
+        echoStrength = 0.0,
+        echoFreq = 1.0,
+        echoMinD = 0,
+        roundness = 0,
+        theta = 0,
+    }) => {
+        const rounding = getRoundessFromNormalizedInput({
+            input: roundness,
+            size: b,
+            sides: 4,
+        });
+        const d = triangle({ p, b, theta }).sub(rounding);
+        return drawSDF({
+            d,
+            outline,
+            feather,
+            echoAmt,
+            echoStrength,
+            echoFreq,
+            echoMinD,
+        });
+    },
+    {
+        p: "vec2",
+        b: "vec2",
+        outline: "bool",
+        feather: "float",
+        echoAmt: "float",
+        echoStrength: "float",
+        echoFreq: "float",
+        echoMinD: "float",
+        roundness: "float",
+        theta: "float",
+        return: "float",
+    },
+);
+
+export { triangle, renderTriangle };
