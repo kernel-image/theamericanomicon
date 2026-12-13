@@ -93,6 +93,17 @@ const getBehavior = (tipe, offsetFn) => {
             return Fn(({ idx, lifePct, speed }) => {
                 return float(offsetFn({ idx, lifePct, speed }));
             });
+        case "rotation":
+            if (!offsetFn) {
+                // console.log(`${tipe}: using default`);
+
+                return Fn(({}) => {
+                    return float(0);
+                });
+            }
+            return Fn(({ idx, lifePct, speed, maxShapes }) => {
+                return float(offsetFn({ idx, lifePct, speed, maxShapes }));
+            });
         case "outline":
             if (!offsetFn) {
                 // console.log(`${tipe}: using default`);
