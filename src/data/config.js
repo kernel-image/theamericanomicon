@@ -417,7 +417,7 @@ const roomData = {
                 draw: {
                     shape: "triangle",
                     lifespan: -1,
-                    rotationFn: ({idx}) => time.add(idx),
+                    rotationFn: ({ idx }) => time.add(idx),
                     posOffsetFn: () => [0.666, 0.333, 0, 1],
                     sizeFn: ({ idx }) => [float(0.01).mul(idx).add(0.04), 0.01],
                     roundness: 0.3,
@@ -425,7 +425,7 @@ const roomData = {
                     echoAmt: 23,
                     echoMinD: -999,
                     echoStrength: 0.645,
-                    outlineFn: ({}) => true
+                    outlineFn: ({}) => true,
                 },
                 data: {
                     memory: 2,
@@ -440,11 +440,11 @@ const roomData = {
                 draw: {
                     shape: "square",
                     lifespan: -1,
-                    rotationFn: ({idx}) => time.add(idx),
+                    rotationFn: ({ idx }) => time.add(idx),
                     posOffsetFn: () => [0.333, 0.333, 0, 1],
                     sizeFn: ({ idx }) => [float(0.01).mul(idx).add(0.04), 0.01],
                     roundness: 0.1,
-                    maxDisp: 0.2
+                    maxDisp: 0.2,
                 },
                 data: {
                     memory: 2,
@@ -452,8 +452,8 @@ const roomData = {
                     initialEnergy: 1,
                 },
             },
-        ]
-    }
+        ],
+    },
 };
 
 const cameraData = {

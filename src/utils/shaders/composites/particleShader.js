@@ -10,7 +10,7 @@ import {
     mix,
     select,
     luminance,
-    debug
+    debug,
 } from "three/tsl";
 import { getBehavior } from "../behaviorNodes/getBehavior.js";
 import { getPartiSystem } from "../../../sceneLoader";
@@ -66,7 +66,7 @@ const particleShader = Fn(
                           echoFreq,
                           echoMinD,
                           roundness,
-                          theta
+                          theta,
                       })
                     : drawFn({
                           p,
@@ -78,7 +78,7 @@ const particleShader = Fn(
                           echoFreq,
                           echoMinD,
                           roundness,
-                          theta
+                          theta,
                       });
 
             If(compMode.equal(1), () => {
@@ -125,7 +125,12 @@ const particleShader = Fn(
                         age,
                         wrap,
                     });
-                    const rotation = rotationFn({idx:i, lifePct: 1, speed, maxShapes});
+                    const rotation = rotationFn({
+                        idx: i,
+                        lifePct: 1,
+                        speed,
+                        maxShapes,
+                    });
                     const size = sizeFn({ idx: i, lifePct: 1, speed });
                     const feather = drawOptions.featherFn({
                         idx: i,
@@ -150,7 +155,16 @@ const particleShader = Fn(
                               speed,
                           })
                         : (drawOptions.fgColor ?? vec3(compMode.oneMinus()));
-                    compFG(bend, size, feather, outline, i, speed, color, rotation);
+                    compFG(
+                        bend,
+                        size,
+                        feather,
+                        outline,
+                        i,
+                        speed,
+                        color,
+                        rotation,
+                    );
                 },
             ).ElseIf(
                 age
@@ -171,7 +185,12 @@ const particleShader = Fn(
                         age,
                         wrap,
                     });
-                    const rotation = rotationFn({idx: i, lifePct, speed, maxShapes});
+                    const rotation = rotationFn({
+                        idx: i,
+                        lifePct,
+                        speed,
+                        maxShapes,
+                    });
                     const size = sizeFn({ idx: i, lifePct, speed });
                     const feather = drawOptions.featherFn({
                         idx: i,
@@ -193,7 +212,16 @@ const particleShader = Fn(
                               speed,
                           })
                         : (drawOptions.fgColor ?? vec3(compMode.oneMinus()));
-                    compFG(bend, size, feather, outline, i, speed, color, rotation);
+                    compFG(
+                        bend,
+                        size,
+                        feather,
+                        outline,
+                        i,
+                        speed,
+                        color,
+                        rotation,
+                    );
                 },
             );
         });

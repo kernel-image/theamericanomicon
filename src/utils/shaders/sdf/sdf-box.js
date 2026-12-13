@@ -55,8 +55,11 @@ const renderBox = /*@__PURE__*/ Fn(
         roundness = 0,
         theta = 0,
     }) => {
-        const rounding = getRoundessFromNormalizedInput(
-            {input:roundness, size: b, sides: 4});
+        const rounding = getRoundessFromNormalizedInput({
+            input: roundness,
+            size: b,
+            sides: 4,
+        });
         const d = box({ p, b, theta }).sub(rounding);
         return drawSDF({
             d,
