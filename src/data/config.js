@@ -422,6 +422,10 @@ const roomData = {
                     sizeFn: ({ idx }) => [float(0.01).mul(idx).add(0.04), 0.01],
                     roundness: 0.3,
                     // maxDisp: 0.2
+                    echoAmt: 23,
+                    echoMinD: -999,
+                    echoStrength: 0.645,
+                    outlineFn: ({}) => true
                 },
                 data: {
                     memory: 2,
