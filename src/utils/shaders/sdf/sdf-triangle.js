@@ -10,7 +10,7 @@ const triangle = /*@_PURE_@*/ Fn(
         If(float(theta).equal(0).not(), () => {
             p.assign(rotateCoords({ p, theta }));
         });
-        p.x.assign(abs(p.x).sub(b));
+        p.x.assign(abs(p.x).sub(float(b)));
         p.y.assign(p.y.add(float(b).div(k)));
         If(p.x.add(k.mul(p.y)).greaterThan(0.0), () => {
             p.assign(
@@ -22,7 +22,7 @@ const triangle = /*@_PURE_@*/ Fn(
     },
     {
         p: "vec2",
-        b: "float",
+        b: "vec2",
         pt: "vec2",
         theta: "float",
         return: "float",
@@ -33,6 +33,8 @@ const renderTriangle = /*@__PURE__*/ Fn(
     ({
         p,
         b = vec2(0.5),
+        pt = vec2(0.5),
+        theta = 0,
         outline = false,
         feather = 0.001,
         echoAmt = 0.0,
@@ -40,14 +42,13 @@ const renderTriangle = /*@__PURE__*/ Fn(
         echoFreq = 1.0,
         echoMinD = 0,
         roundness = 0,
-        theta = 0,
     }) => {
         const rounding = getRoundessFromNormalizedInput({
             input: roundness,
             size: b,
-            sides: 4,
+            sides: 3,
         });
-        const d = triangle({ p, b, theta }).sub(rounding);
+        const d = triangle({ p, b, pt, theta }).sub(rounding);
         return drawSDF({
             d,
             outline,
@@ -61,6 +62,8 @@ const renderTriangle = /*@__PURE__*/ Fn(
     {
         p: "vec2",
         b: "vec2",
+        pt: "vec2",
+        theta: "float",
         outline: "bool",
         feather: "float",
         echoAmt: "float",
@@ -68,7 +71,6 @@ const renderTriangle = /*@__PURE__*/ Fn(
         echoFreq: "float",
         echoMinD: "float",
         roundness: "float",
-        theta: "float",
         return: "float",
     },
 );

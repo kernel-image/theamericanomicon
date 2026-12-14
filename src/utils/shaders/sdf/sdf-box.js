@@ -46,6 +46,8 @@ const renderBox = /*@__PURE__*/ Fn(
     ({
         p,
         b = vec2(0.5),
+        pt = vec2(0.5),
+        theta = 0,
         outline = false,
         feather = 0.001,
         echoAmt = 0.0,
@@ -53,14 +55,14 @@ const renderBox = /*@__PURE__*/ Fn(
         echoFreq = 1.0,
         echoMinD = 0,
         roundness = 0,
-        theta = 0,
+
     }) => {
         const rounding = getRoundessFromNormalizedInput({
             input: roundness,
             size: b,
             sides: 4,
         });
-        const d = box({ p, b, theta }).sub(rounding);
+        const d = box({ p, b, pt, theta }).sub(rounding);
         return drawSDF({
             d,
             outline,
@@ -74,6 +76,8 @@ const renderBox = /*@__PURE__*/ Fn(
     {
         p: "vec2",
         b: "vec2",
+        pt: "vec2",
+        theta: "float",
         outline: "bool",
         feather: "float",
         echoAmt: "float",
@@ -81,7 +85,6 @@ const renderBox = /*@__PURE__*/ Fn(
         echoFreq: "float",
         echoMinD: "float",
         roundness: "float",
-        theta: "float",
         return: "float",
     },
 );
