@@ -1,13 +1,10 @@
 import {
     Fn,
     vec2,
-    vec3,
     min,
     max,
     abs,
     length,
-    smoothstep,
-    select,
     If,
     float,
 } from "three/tsl";
@@ -25,21 +22,6 @@ const box = /*@__PURE__@*/ Fn(
         return length(max(p, 0.0)).add(min(max(p.x, p.y), 0.0));
     },
     { p: "vec2", b: "vec2", pt: "vec2", theta: "float", return: "float" },
-);
-
-const drawBox = /*@__PURE__*/ Fn(
-    ([p, b = vec2(0.5), feather = 0.001, outline = false]) => {
-        const d = box({ p, b });
-        const domain = select(outline, abs(d), d);
-        return vec3(smoothstep(0, feather, domain).oneMinus());
-    },
-    {
-        p: "vec2",
-        b: "vec2",
-        feather: "float",
-        outline: "bool",
-        return: "vec3",
-    },
 );
 
 const renderBox = /*@__PURE__*/ Fn(
@@ -89,4 +71,4 @@ const renderBox = /*@__PURE__*/ Fn(
     },
 );
 
-export { box, drawBox, renderBox };
+export { box, renderBox };
