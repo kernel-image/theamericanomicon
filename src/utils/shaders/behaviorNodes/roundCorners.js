@@ -13,6 +13,9 @@ const roundCornerSDF = Fn(
         echoFreq,
         echoMinD,
         roundness,
+        ppTheta,
+        ppb,
+        particleCount,
         drawFn,
     }) => {
         const rounding = getRoundessFromNormalizedInput({
@@ -33,6 +36,9 @@ const roundCornerSDF = Fn(
             echoStrength,
             echoFreq,
             echoMinD,
+            ppTheta,
+            ppb,
+            particleCount,
         });
         return d.sub(rounding);
     },

@@ -5,8 +5,12 @@ import { roundCornerSDF } from "../behaviorNodes/roundCorners";
 import { rotateCoords } from "../behaviorNodes/rotation";
 
 const deformSDF = Fn(
-    ({ p, b, idx, drawFn, distortionFn, maxDisp, speed, roundness, theta }) => {
-        const d = roundCornerSDF({ drawFn, p, b, theta, roundness });
+    ({ p, b, idx, drawFn, distortionFn, maxDisp, speed, roundness, theta, ppTheta,
+    ppb,
+    particleCount, }) => {
+        const d = roundCornerSDF({ drawFn, p, b, theta, roundness, ppTheta,
+    ppb,
+    particleCount, });
 
         const local = rotateCoords({ p: p.sub(SDF_CENTER), theta });
         const A = distortionFn({ p: local, k: float(idx).add(speed) });
@@ -33,6 +37,9 @@ const drawDeformedSDF = ({
     echoMinD,
     roundness,
     theta,
+    ppTheta,
+    ppb,
+    particleCount,
 }) => {
     const d = deformSDF({
         p,
@@ -44,6 +51,9 @@ const drawDeformedSDF = ({
         speed,
         roundness,
         theta,
+        ppTheta,
+        ppb,
+        particleCount,
     });
     return drawSDF({
         d,

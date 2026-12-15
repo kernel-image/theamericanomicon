@@ -455,7 +455,7 @@ const roomData = {
     9: {
         audio: "",
         materials: {
-            walls: "polar",
+            walls: "particle",
             floor: "wireframe",
             ceiling: "a",
             gate: "a",
@@ -464,6 +464,64 @@ const roomData = {
             abyss1: "a",
             abyss2: "a",
         },
+        layers:  [          
+            {
+                audioFilter: {
+                    band: "none",
+                },
+                draw: {
+                    shape: "circle",
+                    lifespan: -1,
+                    fgColorFn: ({ p, idx }) => vec3(p.y.oneMinus().mul(float(idx).add(1).mul(0.111)), 0, 0),
+                    rotationFn: ({idx}) => time.mul(0.666).add(idx),
+                    posOffsetFn: () => [0, 0, 0, 0],
+                    sizeFn: () => [time.mul(0.15).mod(0.333), 0.25],
+                    ppSizeFn: () => [0.05, 0.05],
+                    // ppRotationFn: ({idx}) => time.mul(3).add(idx),
+                    // particleCountFn: ({}) => round(time).mod(19).add(3),
+                    // roundnessFn: () => time.mod(2),
+                    maxDisp: 0.45,
+                    distortionFn: ({ p, k }) =>
+                        mx_noise_float(
+                            p.mul(time.div(6).add(k).mod(10)),
+                            abs(sin(time.mul(0.1))),
+                        ),
+                },
+                data: {
+                    memory: 3,
+                    initialCount: 1,
+                    initialEnergy: 1,
+                },
+            },
+            {
+                audioFilter: {
+                    band: "none",
+                },
+                draw: {
+                    shape: "circle-ring",
+                    lifespan: -1,
+                    fgColorFn: ({ p, idx }) => vec3(float(idx).div(8), 0, p.y),
+                    rotationFn: ({idx}) => time.mul(0.666).add(idx),
+                    posOffsetFn: () => [0, 0, 0, 0],
+                    sizeFn: () => [time.mul(0.15).mod(0.333), 0.25],
+                    ppSizeFn: () => [0.05, 0.05],
+                    ppRotationFn: ({idx}) => time.mul(3).add(idx),
+                    particleCountFn: ({}) => round(time).mod(19).add(3),
+                    // roundnessFn: () => time.mod(2),
+                    maxDisp: 0.05,
+                    distortionFn: ({ p, k }) =>
+                        mx_noise_float(
+                            p.mul(time.div(6).add(k).mod(10)),
+                            abs(sin(time.mul(0.1))),
+                        ),
+                },
+                data: {
+                    memory: 4,
+                    initialCount: 1,
+                    initialEnergy: 1,
+                },
+            },
+        ],
     },
     10: {
         audio: "",
