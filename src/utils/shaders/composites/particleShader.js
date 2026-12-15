@@ -21,7 +21,7 @@ import { drawDeformedSDF } from "../sdf/deformSDF.js";
 import { compLayers } from "./compLayers.js";
 import { renderTriangle, triangle } from "../sdf/sdf-triangle.js";
 import { composeGridLayer } from "../generators/grid.js";
-import { composePolarArray, polarArray } from "../generators/polarArray.js";
+import { composePolarArray } from "../generators/polarArray.js";
 
 const particleShader = Fn(
     ({
@@ -60,7 +60,7 @@ const particleShader = Fn(
             theta,
             ppTheta,
             ppb,
-            particleCount
+            particleCount,
         ) => {
             const value =
                 maxDisp != 0
@@ -81,7 +81,7 @@ const particleShader = Fn(
                           roundness,
                           theta,
                           ppTheta,
-                          ppb, 
+                          ppb,
                           particleCount,
                       })
                     : drawFn({
@@ -160,9 +160,14 @@ const particleShader = Fn(
                         idx: i,
                         lifePct: 1,
                     });
-                    const roundness = drawOptions.roundnessFn ?
-                        drawOptions.roundnessFn({ idx: i, lifePct: 1, speed, maxShapes }) :
-                        drawOptions.roundness;
+                    const roundness = drawOptions.roundnessFn
+                        ? drawOptions.roundnessFn({
+                              idx: i,
+                              lifePct: 1,
+                              speed,
+                              maxShapes,
+                          })
+                        : drawOptions.roundness;
 
                     const bend = drawOptions.bendFn({
                         st: pos,
@@ -178,13 +183,23 @@ const particleShader = Fn(
                               speed,
                           })
                         : (drawOptions.fgColor ?? vec3(compMode.oneMinus()));
-                    
+
                     const ppTheta = drawOptions.ppRotationFn({
                         lifePct: 1,
                         speed,
                     });
-                    const ppb = drawOptions.ppSizeFn({idx:i, maxShapes, lifePct: 1, speed});
-                    const particleCount = drawOptions.particleCountFn({idx:i, maxShapes, lifePct: 1, speed});
+                    const ppb = drawOptions.ppSizeFn({
+                        idx: i,
+                        maxShapes,
+                        lifePct: 1,
+                        speed,
+                    });
+                    const particleCount = drawOptions.particleCountFn({
+                        idx: i,
+                        maxShapes,
+                        lifePct: 1,
+                        speed,
+                    });
 
                     compFG(
                         bend,
@@ -233,9 +248,14 @@ const particleShader = Fn(
                         speed,
                     });
                     const outline = drawOptions.outlineFn({ idx: i, lifePct });
-                    const roundness = drawOptions.roundnessFn ?
-                        drawOptions.roundnessFn({ idx: i, lifePct, speed, maxShapes }) :
-                        drawOptions.roundness;
+                    const roundness = drawOptions.roundnessFn
+                        ? drawOptions.roundnessFn({
+                              idx: i,
+                              lifePct,
+                              speed,
+                              maxShapes,
+                          })
+                        : drawOptions.roundness;
                     const bend = drawOptions.bendFn({
                         st: pos,
                         idx: i,
@@ -254,8 +274,18 @@ const particleShader = Fn(
                         lifePct,
                         speed,
                     });
-                    const ppb = drawOptions.ppSizeFn({idx:i, maxShapes, lifePct, speed});
-                    const particleCount = drawOptions.particleCountFn({idx:i, maxShapes, lifePct, speed});
+                    const ppb = drawOptions.ppSizeFn({
+                        idx: i,
+                        maxShapes,
+                        lifePct,
+                        speed,
+                    });
+                    const particleCount = drawOptions.particleCountFn({
+                        idx: i,
+                        maxShapes,
+                        lifePct,
+                        speed,
+                    });
                     compFG(
                         bend,
                         size,
@@ -308,7 +338,10 @@ const getPartiShaders = (bands) => {
                 roundnessFn: getBehavior("roundness", band.draw.roundnessFn),
                 ppRotationFn: getBehavior("rotation", band.draw.ppRotationFn),
                 ppSizeFn: getBehavior("size", band.draw.ppSizeFn),
-                particleCountFn: getBehavior("count", band.draw.particleCountFn),
+                particleCountFn: getBehavior(
+                    "count",
+                    band.draw.particleCountFn,
+                ),
             },
             maxShapes: band.data.instanceData.length ?? 10,
             lifespan: uniform(band.draw.lifespan ?? 0.0),

@@ -43,7 +43,14 @@ const renderTriangle = /*@__PURE__*/ Fn(
         echoMinD = 0,
         roundness = 0,
     }) => {
-        const d = roundCornerSDF({ drawFn: triangle, p, b, pt, theta, roundness });
+        const d = roundCornerSDF({
+            drawFn: triangle,
+            p,
+            b,
+            pt,
+            theta,
+            roundness,
+        });
         return drawSDF({
             d,
             outline,

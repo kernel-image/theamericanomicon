@@ -32,10 +32,10 @@ const polarArray = /*@__PURE__*/ Fn(
 
         return min(
             sdf({
-                p: r1.sub(radialOffset), 
-                b, 
-                pt: vec2(0), 
-                theta: ppTheta, 
+                p: r1.sub(radialOffset),
+                b,
+                pt: vec2(0),
+                theta: ppTheta,
                 outline,
                 feather,
                 echoAmt,
@@ -45,10 +45,10 @@ const polarArray = /*@__PURE__*/ Fn(
                 roundness,
             }),
             sdf({
-                p: r2.sub(radialOffset), 
-                b, 
-                pt: vec2(0), 
-                theta: ppTheta, 
+                p: r2.sub(radialOffset),
+                b,
+                pt: vec2(0),
+                theta: ppTheta,
                 outline,
                 feather,
                 echoAmt,
@@ -77,14 +77,13 @@ const composePolarArray = (drawFn) =>
             theta,
             ppTheta,
             ppb,
-            particleCount
+            particleCount,
         }) =>
             polarArray({
-
                 sdf: drawFn,
                 p,
                 n: particleCount,
-                b: (ppb),
+                b: ppb,
                 center: pt,
                 radius: float(b),
                 outline,

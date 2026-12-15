@@ -70,7 +70,7 @@ const roomData = {
                     lifespan: -1,
                     outlineFn: () => false, // maps to osc direction param
                     featherFn: () => 0, // maps to osc offset
-                    sizeFn: ({ }) => [3, 3],
+                    sizeFn: ({}) => [3, 3],
                     directionFn: () => [0, 0],
                     bendFn: ({ speed }) => float(speed).mul(-100),
                 },
@@ -102,7 +102,7 @@ const roomData = {
                     featherFn: ({ idx }) => float(idx).mul(0.005),
                     outlineFn: ({ idx }) => int(idx).mod(2).equal(1),
                     lifespan: 0,
-                    directionFn: ({ }) => [0, 1],
+                    directionFn: ({}) => [0, 1],
                     posOffsetFn: () => [0.0, 0.25],
                     sizeFn: ({ idx }) => [
                         float(1)
@@ -206,7 +206,7 @@ const roomData = {
                     lifespan: 0,
                     posOffsetFn: () => [0, 0], // primary distribution
                     directionFn: () => [1, 1], // velocity
-                    sizeFn: ({ }) => [10, abs(sin(time))], // scale
+                    sizeFn: ({}) => [10, abs(sin(time))], // scale
                     compMode: 1,
                     fgColor: vec3(0, 0, 1),
                     bgColor: vec3(1, 0, 0),
@@ -296,18 +296,15 @@ const roomData = {
                 draw: {
                     shape: "tri-grid",
                     lifespan: -1,
-                    fgColorFn: ({p}) => vec3(p.y, 0, p.x),
+                    fgColorFn: ({ p }) => vec3(p.y, 0, p.x),
                     ppRotationFn: ({}) => 0,
                     posOffsetFn: () => [0, 0, 0, 0],
-                    sizeFn: () => [.1, 0.25],
+                    sizeFn: () => [0.1, 0.25],
                     roundnessFn: () => time.mod(2),
                     outlineFn: () => time.mul(6).round().mod(2).equal(0),
                     maxDisp: 0.9,
-                    distortionFn: ({p, k}) =>
-                        mx_noise_float(
-                            p.add(time),
-                            abs(sin(time.mul(0.25))),
-                        ),
+                    distortionFn: ({ p }) =>
+                        mx_noise_float(p.add(time), abs(sin(time.mul(0.25)))),
                 },
                 data: {
                     memory: 1,
@@ -322,10 +319,10 @@ const roomData = {
                 draw: {
                     shape: "tri-grid",
                     lifespan: -1,
-                    fgColorFn: ({p}) => vec3(p.y.add(sin(time)), 0, p.x),
+                    fgColorFn: ({ p }) => vec3(p.y.add(sin(time)), 0, p.x),
                     ppRotationFn: ({}) => 0,
                     posOffsetFn: () => [0, 0, 0, 0],
-                    sizeFn: () => [.1, 0.25],
+                    sizeFn: () => [0.1, 0.25],
                     roundnessFn: () => time.mod(2),
                     outlineFn: () => time.mul(3).round().mod(2).equal(0),
                 },
@@ -342,13 +339,13 @@ const roomData = {
                 draw: {
                     shape: "box-ring",
                     lifespan: -1,
-                    fgColorFn: ({p}) => vec3(0, 0, p.y.mul(2)),
+                    fgColorFn: ({ p }) => vec3(0, 0, p.y.mul(2)),
                     rotationFn: ({}) => time.mul(0.666),
                     ppRotationFn: ({}) => time.mul(0.555),
                     posOffsetFn: () => [0, 0, 0, 0],
-                    sizeFn: () => [time.mul(0.15).mod(.333), 0.25],
-                    ppSizeFn: () => [.05,.05],
-                    ppRotationFn: ()=> time.mul(3),
+                    sizeFn: () => [time.mul(0.15).mod(0.333), 0.25],
+                    ppSizeFn: () => [0.05, 0.05],
+                    ppRotationFn: () => time.mul(3),
                     particleCountFn: () => round(time).mod(19).add(3),
                     roundnessFn: () => time.mod(2),
                 },
@@ -358,7 +355,7 @@ const roomData = {
                     initialEnergy: 1,
                 },
             },
-        ]
+        ],
     },
     6: {
         audio: "https://cdn.freesound.org/previews/845/845946_2524442-lq.mp3", //"mp3/845946.mp3",
@@ -381,7 +378,7 @@ const roomData = {
                     lifespan: 0,
                     directionFn: ({ idx }) => [atan(idx), atan(pow2(idx))],
                     posOffsetFn: () => [time.mul(0.333), time.mul(0.667)],
-                    sizeFn: ({ }) => [0.01, 0.05],
+                    sizeFn: ({}) => [0.01, 0.05],
                     maxDisp: 0.2,
                     distortionFn: ({ p, k }) =>
                         sin(p.x.mul(k).mul(time.mod(19)))
@@ -496,7 +493,7 @@ const roomData = {
                     echoAmt: 23,
                     echoMinD: -999,
                     echoStrength: 0.645,
-                    outlineFn: ({ }) => true,
+                    outlineFn: ({}) => true,
                 },
                 data: {
                     memory: 2,
@@ -547,12 +544,12 @@ const roomData = {
                     lifespan: -1,
                     ppRotationFn: ({}) => time.mul(0.1),
                     posOffsetFn: () => [0, 0, 0, 0],
-                    sizeFn: () => [.1, 0.1], // grid uses b.x for cell size and b.y for gap as % of cell
-                    fgColor: vec3(1,0,1),
+                    sizeFn: () => [0.1, 0.1], // grid uses b.x for cell size and b.y for gap as % of cell
+                    fgColor: vec3(1, 0, 1),
                     outlineFn: () => true,
                     featherFn: () => 0.01,
                     maxDisp: 0.2,
-                    distortionFn: ({p}) =>
+                    distortionFn: ({ p }) =>
                         mx_noise_float(
                             p.add(time.mod(60)),
                             abs(sin(time.mul(0.1))),
@@ -564,7 +561,7 @@ const roomData = {
                     initialEnergy: 1,
                 },
             },
-                        {
+            {
                 audioFilter: {
                     band: "none",
                 },
@@ -572,15 +569,15 @@ const roomData = {
                     shape: "circle-grid",
                     lifespan: -1,
                     posOffsetFn: () => [0, 0, 0, 0],
-                    sizeFn: () => [.1, 0.1],
-                    fgColor: vec3(0,0,1),
+                    sizeFn: () => [0.1, 0.1],
+                    fgColor: vec3(0, 0, 1),
                     echoAmt: 3,
                     echoStrength: 1,
                     echoMinD: -999,
                     outlineFn: () => true,
                     featherFn: () => 0.02,
                     maxDisp: 0.2,
-                    distortionFn: ({p, k}) =>
+                    distortionFn: ({ p, k }) =>
                         mx_noise_float(
                             p.add(time.mul(0.1).mod(50)).add(k),
                             abs(sin(time.mul(0.1))),
@@ -599,15 +596,15 @@ const roomData = {
                 draw: {
                     shape: "box-grid",
                     lifespan: -1,
-                    fgColor: vec3(1,0,0),
+                    fgColor: vec3(1, 0, 0),
                     ppRotationFn: ({}) => time.mul(0.3),
                     posOffsetFn: () => [0, 0, 0, 0],
-                    sizeFn: () => [.1, 0.1],
+                    sizeFn: () => [0.1, 0.1],
                     roundness: 0.05,
                     outlineFn: () => true,
                     featherFn: () => 0.1,
                     maxDisp: 0.2,
-                    distortionFn: ({p}) =>
+                    distortionFn: ({ p }) =>
                         mx_noise_float(
                             p.sub(time.mod(40)),
                             abs(sin(time.mul(0.1))),

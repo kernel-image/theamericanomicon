@@ -6,8 +6,7 @@ import { rotateCoords } from "../behaviorNodes/rotation";
 
 const deformSDF = Fn(
     ({ p, b, idx, drawFn, distortionFn, maxDisp, speed, roundness, theta }) => {
-        
-        const d = roundCornerSDF({drawFn, p, b, theta, roundness });
+        const d = roundCornerSDF({ drawFn, p, b, theta, roundness });
 
         const local = rotateCoords({ p: p.sub(SDF_CENTER), theta });
         const A = distortionFn({ p: local, k: float(idx).add(speed) });
