@@ -288,7 +288,33 @@ const roomData = {
             abyss2: "abyss",
         },
         layers: [
-                  {
+            {
+                audioFilter: {
+                    band: "none",
+                },
+                draw: {
+                    shape: "tri-grid",
+                    lifespan: -1,
+                    fgColorFn: ({p}) => vec3(p.y, 0, p.x),
+                    ppRotationFn: ({}) => 0,
+                    posOffsetFn: () => [0, 0, 0, 0],
+                    sizeFn: () => [.1, 0.25],
+                    roundnessFn: () => time.mod(2),
+                    outlineFn: () => time.mul(3).round().mod(2).equal(0),
+                    maxDisp: 0.9,
+                    distortionFn: ({p, k}) =>
+                        mx_noise_float(
+                            p.add(time),
+                            abs(sin(time.mul(0.25))),
+                        ),
+                },
+                data: {
+                    memory: 1,
+                    initialCount: 1,
+                    initialEnergy: 1,
+                },
+            },
+            {
                 audioFilter: {
                     band: "none",
                 },
@@ -299,7 +325,7 @@ const roomData = {
                     ppRotationFn: ({}) => 0,
                     posOffsetFn: () => [0, 0, 0, 0],
                     sizeFn: () => [.1, 0.25],
-                    roundness: 0.75,
+                    roundnessFn: () => time.mod(2),
                     outlineFn: () => time.mul(3).round().mod(2).equal(0),
                 },
                 data: {
