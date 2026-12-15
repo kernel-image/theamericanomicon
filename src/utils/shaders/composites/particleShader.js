@@ -48,7 +48,17 @@ const particleShader = Fn(
         const echoMinD = drawOptions.echoMinD;
         const roundness = drawOptions.roundness;
         const distortionFn = drawOptions.distortionFn;
-        const compFG = (p, b, feather, outline, idx, speed, color, theta, ppTheta) => {
+        const compFG = (
+            p,
+            b,
+            feather,
+            outline,
+            idx,
+            speed,
+            color,
+            theta,
+            ppTheta,
+        ) => {
             const value =
                 maxDisp != 0
                     ? drawDeformedSDF({
@@ -82,7 +92,7 @@ const particleShader = Fn(
                           theta,
                           ppTheta,
                       });
-                      
+
             If(compMode.equal(1), () => {
                 out.mulAssign(colorize(color, value));
             }).Else(() => {
@@ -157,7 +167,10 @@ const particleShader = Fn(
                               speed,
                           })
                         : (drawOptions.fgColor ?? vec3(compMode.oneMinus()));
-                    const ppTheta = drawOptions.ppRotationFn({lifePct: 1, speed});
+                    const ppTheta = drawOptions.ppRotationFn({
+                        lifePct: 1,
+                        speed,
+                    });
                     compFG(
                         bend,
                         size,
@@ -167,7 +180,7 @@ const particleShader = Fn(
                         speed,
                         color,
                         rotation,
-                        ppTheta
+                        ppTheta,
                     );
                 },
             ).ElseIf(
@@ -216,7 +229,10 @@ const particleShader = Fn(
                               speed,
                           })
                         : (drawOptions.fgColor ?? vec3(compMode.oneMinus()));
-                    const ppTheta = drawOptions.ppRotationFn({lifePct, speed});
+                    const ppTheta = drawOptions.ppRotationFn({
+                        lifePct,
+                        speed,
+                    });
 
                     compFG(
                         bend,
@@ -227,7 +243,7 @@ const particleShader = Fn(
                         speed,
                         color,
                         rotation,
-                        ppTheta
+                        ppTheta,
                     );
                 },
             );
@@ -281,11 +297,17 @@ const getDrawFn = (key, pureSDF = false) => {
             return drawCos;
         case "tri-grid":
         case "triangle-grid":
-            return pureSDF ? composeGridLayer(triangle) : composeGridLayer(renderTriangle);
+            return pureSDF
+                ? composeGridLayer(triangle)
+                : composeGridLayer(renderTriangle);
         case "box-grid":
-            return pureSDF ? composeGridLayer(box) : composeGridLayer(renderBox);
+            return pureSDF
+                ? composeGridLayer(box)
+                : composeGridLayer(renderBox);
         case "circle-grid":
-            return pureSDF ? composeGridLayer(circle) : composeGridLayer(renderCircle);
+            return pureSDF
+                ? composeGridLayer(circle)
+                : composeGridLayer(renderCircle);
         case "triangle":
             return pureSDF ? triangle : renderTriangle;
         case "square":

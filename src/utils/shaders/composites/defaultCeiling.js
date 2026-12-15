@@ -1,5 +1,5 @@
 import { Fn, color, mx_noise_float, uv, vec2 } from "three/tsl";
-import { drawCircle } from "../sdf/sdf-circle";
+import { renderCircle } from "../sdf/sdf-circle";
 
 const unlitMetal = /*@__PURE__*/ Fn(() => {
     const baseColor = color(0x303031);
@@ -12,7 +12,12 @@ const unlitMetal = /*@__PURE__*/ Fn(() => {
 });
 
 const ceilingRingLight = /*@_PURE_@*/ Fn(() => {
-    return drawCircle(uv(), 0.333, 0.01, true);
+    return renderCircle({
+        p: uv(),
+        b: 0.333,
+        feather: 0.01,
+        outline: true,
+    }).oneMinus();
 });
 
 const ceilingAlbedo = /*@__PURE__*/ Fn(() => {
