@@ -13,6 +13,7 @@ import {
     vec2,
     vec3,
     color,
+    round,
 } from "three/tsl";
 
 const roomData = {
@@ -300,7 +301,7 @@ const roomData = {
                     posOffsetFn: () => [0, 0, 0, 0],
                     sizeFn: () => [.1, 0.25],
                     roundnessFn: () => time.mod(2),
-                    outlineFn: () => time.mul(3).round().mod(2).equal(0),
+                    outlineFn: () => time.mul(6).round().mod(2).equal(0),
                     maxDisp: 0.9,
                     distortionFn: ({p, k}) =>
                         mx_noise_float(
@@ -327,6 +328,29 @@ const roomData = {
                     sizeFn: () => [.1, 0.25],
                     roundnessFn: () => time.mod(2),
                     outlineFn: () => time.mul(3).round().mod(2).equal(0),
+                },
+                data: {
+                    memory: 1,
+                    initialCount: 1,
+                    initialEnergy: 1,
+                },
+            },
+            {
+                audioFilter: {
+                    band: "none",
+                },
+                draw: {
+                    shape: "box-ring",
+                    lifespan: -1,
+                    fgColorFn: ({p}) => vec3(0, 0, p.y.mul(2)),
+                    rotationFn: ({}) => time.mul(0.666),
+                    ppRotationFn: ({}) => time.mul(0.555),
+                    posOffsetFn: () => [0, 0, 0, 0],
+                    sizeFn: () => [time.mul(0.15).mod(.333), 0.25],
+                    ppSizeFn: () => [.05,.05],
+                    ppRotationFn: ()=> time.mul(3),
+                    particleCountFn: () => round(time).mod(19).add(3),
+                    roundnessFn: () => time.mod(2),
                 },
                 data: {
                     memory: 1,
