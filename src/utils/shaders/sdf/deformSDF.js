@@ -1,17 +1,13 @@
 import { Fn, abs, max, smoothstep, float } from "three/tsl";
 import { drawSDF } from "./drawSdf";
 import { SDF_CENTER } from "./center";
-import { getRoundessFromNormalizedInput } from "../behaviorNodes/roundCorners";
+import { roundCornerSDF } from "../behaviorNodes/roundCorners";
 import { rotateCoords } from "../behaviorNodes/rotation";
 
 const deformSDF = Fn(
     ({ p, b, idx, drawFn, distortionFn, maxDisp, speed, roundness, theta }) => {
-        const rounding = getRoundessFromNormalizedInput({
-            input: roundness,
-            size: b,
-            sides: 3,
-        });
-        const d = drawFn({ p, b, theta }).sub(rounding ?? 0);
+        
+        const d = roundCornerSDF({drawFn, p, b, theta, roundness });
 
         const local = rotateCoords({ p: p.sub(SDF_CENTER), theta });
         const A = distortionFn({ p: local, k: float(idx).add(speed) });
