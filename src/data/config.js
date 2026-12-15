@@ -464,7 +464,7 @@ const roomData = {
             abyss1: "a",
             abyss2: "a",
         },
-        layers:  [          
+        layers: [
             {
                 audioFilter: {
                     band: "none",
@@ -472,8 +472,13 @@ const roomData = {
                 draw: {
                     shape: "circle",
                     lifespan: -1,
-                    fgColorFn: ({ p, idx }) => vec3(p.y.oneMinus().mul(float(idx).add(1).mul(0.111)), 0, 0),
-                    rotationFn: ({idx}) => time.mul(0.666).add(idx),
+                    fgColorFn: ({ p, idx }) =>
+                        vec3(
+                            p.y.oneMinus().mul(float(idx).add(1).mul(0.111)),
+                            0,
+                            0,
+                        ),
+                    rotationFn: ({ idx }) => time.mul(0.666).add(idx),
                     posOffsetFn: () => [0, 0, 0, 0],
                     sizeFn: () => [time.mul(0.15).mod(0.333), 0.25],
                     ppSizeFn: () => [0.05, 0.05],
@@ -501,11 +506,11 @@ const roomData = {
                     shape: "circle-ring",
                     lifespan: -1,
                     fgColorFn: ({ p, idx }) => vec3(float(idx).div(8), 0, p.y),
-                    rotationFn: ({idx}) => time.mul(0.666).add(idx),
+                    rotationFn: ({ idx }) => time.mul(0.666).add(idx),
                     posOffsetFn: () => [0, 0, 0, 0],
                     sizeFn: () => [time.mul(0.15).mod(0.333), 0.25],
                     ppSizeFn: () => [0.05, 0.05],
-                    ppRotationFn: ({idx}) => time.mul(3).add(idx),
+                    ppRotationFn: ({ idx }) => time.mul(3).add(idx),
                     particleCountFn: ({}) => round(time).mod(19).add(3),
                     // roundnessFn: () => time.mod(2),
                     maxDisp: 0.05,
