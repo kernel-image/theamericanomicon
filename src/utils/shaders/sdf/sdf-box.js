@@ -1,13 +1,4 @@
-import {
-    Fn,
-    vec2,
-    min,
-    max,
-    abs,
-    length,
-    If,
-    float,
-} from "three/tsl";
+import { Fn, vec2, min, max, abs, length, If, float } from "three/tsl";
 import { rotateCoords } from "../behaviorNodes/rotation";
 import { drawSDF } from "./drawSdf";
 import { getRoundessFromNormalizedInput } from "../behaviorNodes/roundCorners";
@@ -37,7 +28,6 @@ const renderBox = /*@__PURE__*/ Fn(
         echoFreq = 1.0,
         echoMinD = 0,
         roundness = 0,
-
     }) => {
         const rounding = getRoundessFromNormalizedInput({
             input: roundness,

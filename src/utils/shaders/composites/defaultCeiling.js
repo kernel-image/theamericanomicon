@@ -12,7 +12,12 @@ const unlitMetal = /*@__PURE__*/ Fn(() => {
 });
 
 const ceilingRingLight = /*@_PURE_@*/ Fn(() => {
-    return renderCircle({p: uv(), b: 0.333, feather: 0.01, outline: true}).oneMinus();
+    return renderCircle({
+        p: uv(),
+        b: 0.333,
+        feather: 0.01,
+        outline: true,
+    }).oneMinus();
 });
 
 const ceilingAlbedo = /*@__PURE__*/ Fn(() => {
