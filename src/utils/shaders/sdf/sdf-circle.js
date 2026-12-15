@@ -1,4 +1,4 @@
-import { Fn, smoothstep, vec3, vec2, length, abs, select, float } from "three/tsl";
+import { Fn, vec2, length, float } from "three/tsl";
 import { drawSDF } from "./drawSdf";
 
 const circle = /*@__PURE__*/ Fn(
@@ -6,21 +6,6 @@ const circle = /*@__PURE__*/ Fn(
         return length(p.sub(pt)).sub(float(b));
     },
     { p: "vec2", b: "vec2", pt: "vec2", return: "float" },
-);
-
-const drawCircle = /*@__PURE__*/ Fn(
-    ([p, b = vec2(0.2), feather = 0.001, outline = false]) => {
-        const d = circle({ p, b });
-        const domain = select(outline, abs(d), d);
-        return vec3(smoothstep(0, feather, domain).oneMinus());
-    },
-    {
-        p: "vec2",
-        b: "vec2",
-        feather: "float",
-        outline: "bool",
-        return: "vec3",
-    },
 );
 
 const renderCircle = /*@__PURE__*/ Fn(
@@ -60,4 +45,4 @@ const renderCircle = /*@__PURE__*/ Fn(
     },
 );
 
-export { circle, drawCircle, renderCircle };
+export { circle, renderCircle };
