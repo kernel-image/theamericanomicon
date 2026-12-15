@@ -143,6 +143,17 @@ const getBehavior = (tipe, offsetFn) => {
                 const r = st.mul(m);
                 return r;
             });
+        case "count":
+            if (!offsetFn) {
+                // console.log(`${tipe}: using default`);
+
+                return Fn(({}) => {
+                    return float(3);
+                });
+            }
+            return Fn(({ idx, lifePct, speed, maxShapes }) => {
+                return float(offsetFn({ idx, lifePct, speed, maxShapes }));
+            });
     }
 };
 

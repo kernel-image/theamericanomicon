@@ -21,6 +21,7 @@ import { drawDeformedSDF } from "../sdf/deformSDF.js";
 import { compLayers } from "./compLayers.js";
 import { renderTriangle, triangle } from "../sdf/sdf-triangle.js";
 import { composeGridLayer } from "../generators/grid.js";
+import { composePolarArray, polarArray } from "../generators/polarArray.js";
 
 const particleShader = Fn(
     ({
@@ -58,6 +59,8 @@ const particleShader = Fn(
             roundness,
             theta,
             ppTheta,
+            ppb,
+            particleCount
         ) => {
             const value =
                 maxDisp != 0
@@ -78,6 +81,8 @@ const particleShader = Fn(
                           roundness,
                           theta,
                           ppTheta,
+                          ppb, 
+                          particleCount,
                       })
                     : drawFn({
                           p,
@@ -91,6 +96,8 @@ const particleShader = Fn(
                           roundness,
                           theta,
                           ppTheta,
+                          ppb,
+                          particleCount,
                       });
 
             If(compMode.equal(1), () => {
@@ -176,6 +183,9 @@ const particleShader = Fn(
                         lifePct: 1,
                         speed,
                     });
+                    const ppb = drawOptions.ppSizeFn({idx:i, maxShapes, lifePct: 1, speed});
+                    const particleCount = drawOptions.particleCountFn({idx:i, maxShapes, lifePct: 1, speed});
+
                     compFG(
                         bend,
                         size,
@@ -187,6 +197,8 @@ const particleShader = Fn(
                         roundness,
                         rotation,
                         ppTheta,
+                        ppb,
+                        particleCount,
                     );
                 },
             ).ElseIf(
@@ -242,7 +254,8 @@ const particleShader = Fn(
                         lifePct,
                         speed,
                     });
-
+                    const ppb = drawOptions.ppSizeFn({idx:i, maxShapes, lifePct, speed});
+                    const particleCount = drawOptions.particleCountFn({idx:i, maxShapes, lifePct, speed});
                     compFG(
                         bend,
                         size,
@@ -254,6 +267,8 @@ const particleShader = Fn(
                         roundness,
                         rotation,
                         ppTheta,
+                        ppb,
+                        particleCount,
                     );
                 },
             );
@@ -292,6 +307,8 @@ const getPartiShaders = (bands) => {
                 roundness: band.draw.roundness ?? 0,
                 roundnessFn: getBehavior("roundness", band.draw.roundnessFn),
                 ppRotationFn: getBehavior("rotation", band.draw.ppRotationFn),
+                ppSizeFn: getBehavior("size", band.draw.ppSizeFn),
+                particleCountFn: getBehavior("count", band.draw.particleCountFn),
             },
             maxShapes: band.data.instanceData.length ?? 10,
             lifespan: uniform(band.draw.lifespan ?? 0.0),
@@ -306,6 +323,19 @@ const getDrawFn = (key, pureSDF = false) => {
             return drawNoise;
         case "osc":
             return drawCos;
+        case "tri-ring":
+        case "triangle-ring":
+            return pureSDF
+                ? composePolarArray(triangle)
+                : composePolarArray(renderTriangle);
+        case "box-ring":
+            return pureSDF
+                ? composePolarArray(box)
+                : composePolarArray(renderBox);
+        case "circle-ring":
+            return pureSDF
+                ? composePolarArray(circle)
+                : composePolarArray(renderCircle);
         case "tri-grid":
         case "triangle-grid":
             return pureSDF
