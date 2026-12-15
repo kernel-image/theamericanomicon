@@ -46,7 +46,6 @@ const particleShader = Fn(
         const echoStrength = drawOptions.echoStrength;
         const echoFreq = drawOptions.echoFreq;
         const echoMinD = drawOptions.echoMinD;
-        const roundness = drawOptions.roundness;
         const distortionFn = drawOptions.distortionFn;
         const compFG = (
             p,
@@ -56,6 +55,7 @@ const particleShader = Fn(
             idx,
             speed,
             color,
+            roundness,
             theta,
             ppTheta,
         ) => {
@@ -153,6 +153,10 @@ const particleShader = Fn(
                         idx: i,
                         lifePct: 1,
                     });
+                    const roundness = drawOptions.roundnessFn ?
+                        drawOptions.roundnessFn({ idx: i, lifePct: 1, speed, maxShapes }) :
+                        drawOptions.roundness;
+
                     const bend = drawOptions.bendFn({
                         st: pos,
                         idx: i,
@@ -167,6 +171,7 @@ const particleShader = Fn(
                               speed,
                           })
                         : (drawOptions.fgColor ?? vec3(compMode.oneMinus()));
+                    
                     const ppTheta = drawOptions.ppRotationFn({
                         lifePct: 1,
                         speed,
@@ -179,6 +184,7 @@ const particleShader = Fn(
                         i,
                         speed,
                         color,
+                        roundness,
                         rotation,
                         ppTheta,
                     );
@@ -215,6 +221,9 @@ const particleShader = Fn(
                         speed,
                     });
                     const outline = drawOptions.outlineFn({ idx: i, lifePct });
+                    const roundness = drawOptions.roundnessFn ?
+                        drawOptions.roundnessFn({ idx: i, lifePct, speed, maxShapes }) :
+                        drawOptions.roundness;
                     const bend = drawOptions.bendFn({
                         st: pos,
                         idx: i,
@@ -242,6 +251,7 @@ const particleShader = Fn(
                         i,
                         speed,
                         color,
+                        roundness,
                         rotation,
                         ppTheta,
                     );
@@ -280,6 +290,7 @@ const getPartiShaders = (bands) => {
                 echoFreq: band.draw.echoFreq ?? 12,
                 echoMinD: band.draw.echoMinD ?? 0,
                 roundness: band.draw.roundness ?? 0,
+                roundnessFn: getBehavior("roundness", band.draw.roundnessFn),
                 ppRotationFn: getBehavior("rotation", band.draw.ppRotationFn),
             },
             maxShapes: band.data.instanceData.length ?? 10,

@@ -35,6 +35,7 @@ const getBehavior = (tipe, offsetFn) => {
                 },
                 { idx: "int", maxShapes: "int", return: "vec2" },
             );
+        case "roundness":
         case "color":
             if (!offsetFn) {
                 // console.log(`${tipe}: using default`);
