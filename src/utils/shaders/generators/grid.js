@@ -10,6 +10,13 @@ const mirrorGrid = Fn(
         gapPct = 0.1,
         theta = 0.0,
         ppTheta = 0.0,
+        outline = false, 
+        feather = 0.001, 
+        echoAmt = 0, 
+        echoStrength = 0, 
+        echoFreq = 12, 
+        echoMinD = 0, 
+        roundness = 0,
     }) => {
         p = rotateCoords({ p, theta }).toVar(); // global grid rotation
         const cell = aspect.mul(s);
@@ -23,10 +30,12 @@ const mirrorGrid = Fn(
             ),
         );
         // per particle rotation
-        p.assign(rotateCoords({ p, theta: ppTheta }));
-        const b = cell.div(2).mul(float(gapPct).oneMinus());
-        return drawFn({ p, b, pt: vec2(0), theta: 0 });
+        p.assign(rotateCoords({ p, theta: ppTheta })); //TODO: provide option for id multiplier
+        const b = cell.div(2).mul(float(gapPct).oneMinus()); //TODO: provide option for id multiplier
+        return drawFn({ p, b, pt: vec2(0), theta: 0, outline, feather, echoAmt, echoStrength, echoFreq, echoMinD, roundness });
     },
 );
 
-export { mirrorGrid };
+const composeGridLayer = (drawFn) => Fn(({p, b, outline, feather, echoAmt, echoStrength, echoFreq, echoMinD, roundness, theta, ppTheta}) => mirrorGrid({p, drawFn, s: b.x, gapPct: b.y, outline, feather, echoAmt, echoStrength, echoFreq, echoMinD, roundness, theta, ppTheta}));
+
+export { mirrorGrid, composeGridLayer };
