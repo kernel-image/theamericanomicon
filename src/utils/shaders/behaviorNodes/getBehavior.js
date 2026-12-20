@@ -33,7 +33,7 @@ const getBehavior = (tipe, offsetFn) => {
                         .mul(float(idx).div(maxShapes))
                         .add(vec2(x, y));
                 },
-                { idx: "int", maxShapes: "int", return: "vec2" },
+                // { idx: "int", maxShapes: "int", return: "vec2" },
             );
         case "roundness":
         case "color":
@@ -54,9 +54,8 @@ const getBehavior = (tipe, offsetFn) => {
                     return vec2(0);
                 });
             }
-            return Fn(({ idx, lifePct, speed }) => {
-                const [x, y] = offsetFn({ idx, lifePct, speed });
-                return vec2(x, y);
+            return Fn(({ idx, maxShapes, lifePct, speed }) => {
+                return offsetFn({ idx, maxShapes, lifePct, speed });
             });
         case "movement":
             return Fn(
@@ -72,8 +71,8 @@ const getBehavior = (tipe, offsetFn) => {
                     wrap,
                 }) => {
                     const p = st.sub(
-                        posOffsetFn(idx, maxShapes).add(
-                            age.mul(speed).mul(directionFn({ idx, lifePct })),
+                        posOffsetFn({idx, maxShapes}).add(
+                            age.mul(speed).mul(directionFn({ idx, maxShapes, lifePct, speed })),
                         ),
                     );
                     return select(
