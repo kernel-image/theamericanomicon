@@ -3,20 +3,42 @@ import { defaultWallShader } from "../../utils/shaders";
 import {
     positionLocal,
     normalLocal,
-    mix,
-    color,
+    normalize,
+    dFdx,
+    dFdy,
+    cross,
     positionView,
     remapClamp,
+    vec3,
+    abs,
 } from "three/tsl";
 
 const simpleBoxes = (() => {
     const mat = new THREE.MeshStandardNodeMaterial();
-    const depthFactor = remapClamp(positionView.z.negate(), 0.1, 1.5, 0.0, 1.0);
-    const albedo = mix(color(0x111111), color(0x332233), depthFactor);
-    mat.colorNode = albedo;
-    mat.emissiveNode = albedo;
-    const displaceAmount = defaultWallShader().x.clamp().mul(0.2);
+    const squares = defaultWallShader({});
+    const displaceAmount = squares.x.mul(0.12);
     mat.positionNode = positionLocal.add(normalLocal.mul(displaceAmount));
+    // recalculate normals
+    const displacedNormalView = normalize(
+        cross(dFdx(positionView), dFdy(positionView)),
+    );
+    const albedo = squares.x
+        .add(0.15)
+        .mul(
+            remapClamp(
+                vec3(
+                    abs(displacedNormalView.x),
+                    displacedNormalView.y,
+                    displacedNormalView.z,
+                ),
+                -1,
+                1,
+                0,
+                1,
+            ),
+        ).zxx;
+    mat.emissiveNode = albedo;
+
     return mat;
 })();
 

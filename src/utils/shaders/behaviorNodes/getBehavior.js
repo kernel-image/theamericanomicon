@@ -33,8 +33,9 @@ const getBehavior = (tipe, offsetFn) => {
                         .mul(float(idx).div(maxShapes))
                         .add(vec2(x, y));
                 },
-                { idx: "int", maxShapes: "int", return: "vec2" },
+                // { idx: "int", maxShapes: "int", return: "vec2" },
             );
+        case "roundness":
         case "color":
             if (!offsetFn) {
                 // console.log(`${tipe}: using default`);
@@ -53,9 +54,8 @@ const getBehavior = (tipe, offsetFn) => {
                     return vec2(0);
                 });
             }
-            return Fn(({ idx, lifePct, speed }) => {
-                const [x, y] = offsetFn({ idx, lifePct, speed });
-                return vec2(x, y);
+            return Fn(({ idx, maxShapes, lifePct, speed }) => {
+                return offsetFn({ idx, maxShapes, lifePct, speed });
             });
         case "movement":
             return Fn(
@@ -71,8 +71,8 @@ const getBehavior = (tipe, offsetFn) => {
                     wrap,
                 }) => {
                     const p = st.sub(
-                        posOffsetFn(idx, maxShapes).add(
-                            age.mul(speed).mul(directionFn({ idx, lifePct })),
+                        posOffsetFn({idx, maxShapes}).add(
+                            age.mul(speed).mul(directionFn({ idx, maxShapes, lifePct, speed })),
                         ),
                     );
                     return select(
@@ -92,6 +92,17 @@ const getBehavior = (tipe, offsetFn) => {
             }
             return Fn(({ idx, lifePct, speed }) => {
                 return float(offsetFn({ idx, lifePct, speed }));
+            });
+        case "rotation":
+            if (!offsetFn) {
+                // console.log(`${tipe}: using default`);
+
+                return Fn(({}) => {
+                    return float(0);
+                });
+            }
+            return Fn(({ idx, lifePct, speed, maxShapes }) => {
+                return float(offsetFn({ idx, lifePct, speed, maxShapes }));
             });
         case "outline":
             if (!offsetFn) {
@@ -130,6 +141,17 @@ const getBehavior = (tipe, offsetFn) => {
                 const m = mat2(c, float(s).mul(-1), s, c);
                 const r = st.mul(m);
                 return r;
+            });
+        case "count":
+            if (!offsetFn) {
+                // console.log(`${tipe}: using default`);
+
+                return Fn(({}) => {
+                    return float(3);
+                });
+            }
+            return Fn(({ idx, lifePct, speed, maxShapes }) => {
+                return float(offsetFn({ idx, lifePct, speed, maxShapes }));
             });
     }
 };

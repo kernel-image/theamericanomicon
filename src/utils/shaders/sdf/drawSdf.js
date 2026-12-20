@@ -55,7 +55,7 @@ export const drawEcho = Fn(
         echoMinD = 0,
     }) => {
         const ringSpace = TWO_PI.div(float(echoFreq).mul(100)).mul(echoAmt);
-        const mask = smoothstep(0, max(feather, 0.001), d).mul(
+        const mask = smoothstep(0, max(feather, 0.001), abs(d)).mul(
             smoothstep(ringSpace.sub(feather), ringSpace, d).oneMinus(),
         );
         const pd = smoothstep(

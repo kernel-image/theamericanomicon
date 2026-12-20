@@ -12,7 +12,7 @@ import { initUI } from "./ui";
 
 async function init() {
     initFade();
-    console.log(`initializing: scene ${stateMan.nextScene()}`);
+    stateMan.nextScene();
     initScene();
     initAudio();
     await initRenderer();

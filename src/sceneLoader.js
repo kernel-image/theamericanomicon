@@ -10,12 +10,11 @@ let activePortals;
 let partiSystem;
 
 function sceneLoader(sceneData) {
-    if (!sceneData) {
-        //throw Error("Invalid scene data");
-        console.log("invalid scene data, skipping overrrides");
-    }
     //init
     const scene = new THREE.Scene();
+    if (!sceneData) {
+        throw Error("Invalid scene data");
+    }
     if (sceneData.layers) {
         // must precede material assignment in roomBuilder
         partiSystem = initializeLayers(sceneData.layers);
@@ -28,11 +27,7 @@ function sceneLoader(sceneData) {
     }
     if (sceneData.lights) {
         //add configured lights
-    } else {
-        // scene.add(new THREE.AmbientLight());
-        // scene.add(new THREE.PointLight());
     }
-
     return scene;
 }
 

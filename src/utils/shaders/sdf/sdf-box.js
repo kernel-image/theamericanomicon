@@ -1,51 +1,35 @@
-import {
-    Fn,
-    vec2,
-    vec3,
-    min,
-    max,
-    abs,
-    length,
-    smoothstep,
-    select,
-} from "three/tsl";
+import { Fn, vec2, min, max, abs, length, If, float } from "three/tsl";
+import { rotateCoords } from "../behaviorNodes/rotation";
 import { drawSDF } from "./drawSdf";
+import { roundCornerSDF } from "../behaviorNodes/roundCorners";
 
 const box = /*@__PURE__@*/ Fn(
-    ({ p = vec2(0.5), b = vec2(0.5), pt = vec2(0.5) }) => {
-        const d = abs(p.sub(pt)).sub(b);
-        return length(max(d, 0.0)).add(min(max(d.x, d.y), 0.0));
+    ({ p, b = vec2(0.5), pt = vec2(0.5), theta = 0.0 }) => {
+        p = p.sub(pt).toVar();
+        If(float(theta).equal(0).not(), () => {
+            p.assign(rotateCoords({ p, theta }));
+        });
+        p.assign(abs(p).sub(b));
+        return length(max(p, 0.0)).add(min(max(p.x, p.y), 0.0));
     },
-    { p: "vec2", b: "vec2", pt: "vec2", return: "float" },
-);
-
-const drawBox = /*@__PURE__*/ Fn(
-    ([p, b = vec2(0.5), feather = 0.001, outline = false]) => {
-        const d = box({ p, b });
-        const domain = select(outline, abs(d), d);
-        return vec3(smoothstep(0, feather, domain).oneMinus());
-    },
-    {
-        p: "vec2",
-        b: "vec2",
-        feather: "float",
-        outline: "bool",
-        return: "vec3",
-    },
+    { p: "vec2", b: "vec2", pt: "vec2", theta: "float", return: "float" },
 );
 
 const renderBox = /*@__PURE__*/ Fn(
     ({
         p,
         b = vec2(0.5),
+        pt = vec2(0.5),
+        theta = 0,
         outline = false,
         feather = 0.001,
         echoAmt = 0.0,
         echoStrength = 0.0,
         echoFreq = 1.0,
         echoMinD = 0,
+        roundness = 0,
     }) => {
-        const d = box({ p, b });
+        const d = roundCornerSDF({ p, b, pt, theta, drawFn: box, roundness });
         return drawSDF({
             d,
             outline,
@@ -59,14 +43,17 @@ const renderBox = /*@__PURE__*/ Fn(
     {
         p: "vec2",
         b: "vec2",
+        pt: "vec2",
+        theta: "float",
         outline: "bool",
         feather: "float",
         echoAmt: "float",
         echoStrength: "float",
         echoFreq: "float",
         echoMinD: "float",
+        roundness: "float",
         return: "float",
     },
 );
 
-export { box, drawBox, renderBox };
+export { box, renderBox };
