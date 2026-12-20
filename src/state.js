@@ -1,7 +1,7 @@
 const stateMan = (() => {
     let currentScene;
     // define sequence here
-    const sceneIds = ["9", "5", "11", "1", "2", "3", "4", "6"];
+    const sceneIds = ["11", "9", "3", "1", "4", "2", "5", "6"];
     const getNextSceneId = () => {
         if (sceneIds?.length > 0) {
             const idx = sceneIds.indexOf(currentScene);
